@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Latent Partner Leads Collector</title>
-<meta name="theme-color" content="#6D28D9">
+<meta name="theme-color" content="#092D5F">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,7 +13,6 @@
 :root{--bg:#F5F3FF;--surface:#fff;--ink:#1E1B3A;--muted:#6B6890;--line:#E4E0F5;--field:#FAF9FF;
 --g1:#6D28D9;--g2:#DB2777;--g3:#F97316;--accent:#FFC425;--ok:#10B981;--warn:#E11D48;--chip:#EDE9FE;--chip-ink:#5B21B6;
 --yes:#10B981;--maybe:#F59E0B;--no:#EF4444;--head:"Baloo 2","Trebuchet MS",Arial,sans-serif;--body:"Nunito Sans","Segoe UI",Roboto,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#120F24;--surface:#1C1836;--ink:#EEEBFF;--muted:#A7A2C9;--line:#322C57;--field:#16132C;--chip:#2E2560;--chip-ink:#DDD6FE}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
 header{position:sticky;top:0;z-index:5;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));color:#fff;padding:14px 16px}
@@ -87,16 +86,39 @@ h2{font:800 17px var(--head);margin:8px 0}
 .tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;color:#fff;height:fit-content;white-space:nowrap}
 .empty{text-align:center;color:var(--muted);padding:20px}
 .setup{background:#FEF3C7;color:#78350F;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px;font-weight:600}
+
+:root{--bg:#F4F7FB;--surface:#fff;--ink:#0B1F3A;--muted:#4A6285;--line:#DCE6F2;--field:#F8FBFE;
+--g1:#092D5F;--g2:#0A74B9;--g3:#0A74B9;--accent:#5FEAFF;--chip:#E3F2FD;--chip-ink:#092D5F;color-scheme:light}
+header{background:#092D5F!important;padding:16px 14px 12px!important}
+header::after{display:none}
+.brand{text-align:center}
+.brand img{display:block;width:min(78%,340px);height:auto;margin:0 auto}
+.brand .lt{color:#5FEAFF;font:800 15px var(--head);letter-spacing:.06em;margin-top:6px;line-height:1.1}
+.brand .who{color:#fff;opacity:.9;font-size:13px}
+nav{background:rgba(255,255,255,.12)!important}
+nav button.on{color:#092D5F!important}
+.inst{position:static!important;display:block;margin:10px auto 0;background:#5FEAFF!important;color:#092D5F!important;box-shadow:none!important}
+.inst[hidden]{display:none!important}
+.ic{background:#0A74B9!important}
+.card{box-shadow:0 8px 24px rgba(9,45,95,.10)!important}
+.ftitle{color:#092D5F}
+.save{background:#092D5F!important;box-shadow:0 8px 18px rgba(9,45,95,.25)!important}
+.pick button{border-color:#0A74B9!important}
+.pick button:first-child{background:#092D5F!important;border-color:#092D5F!important}
+.btn2{background:#0A74B9!important}
+.stepper button{background:#092D5F!important}
+#tat .on{background:#0A74B9!important}
+.shot{border-color:#0A74B9!important}
+.k1{background:#092D5F!important}.k2{background:#0A74B9!important}.k3{background:#1E88C8!important}.k4{background:#0B4F8A!important}
+.fill{background:#0A74B9!important}
+.pin{border-left-color:#0A74B9}
 </style>
 </head>
 <body>
 <header><div class="hin">
-  <div class="top">
-    <div class="logo"><img src="icon-192.png" alt="Valmo" width="46" height="46"></div>
-    <div><h1>Partner leads</h1><div class="who">Latent · Partner Leads Collector</div></div>
-    <button class="inst" id="instBtn" hidden>⬇ Install app</button>
-  </div>
+  <div class="brand"><img src="logo.png" alt="Valmo"><div class="lt">LATENT</div><div class="who">Partner Leads Collector</div></div>
   <nav><button class="on" data-v="add">Add partner</button><button data-v="pin">Pincodes</button><button data-v="sum">Summary</button></nav>
+  <button class="inst" id="instBtn" hidden>⬇ Install app</button>
 </div></header>
 
 <main>
