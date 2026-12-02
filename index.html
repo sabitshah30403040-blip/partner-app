@@ -106,7 +106,7 @@ nav.tabs button.on{color:var(--navy);background:#E9F0FB}
 .pin .pc{font:800 17px var(--f)}.pin .cn{margin-left:auto;display:flex;gap:5px}
 .pr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.pr small{display:block;color:var(--muted);font-size:12px}
 .empty{text-align:center;color:var(--muted);padding:18px 6px}
-.hide{display:none!important}
+.hide{display:none!important}#awbs{padding-bottom:100px}
 .acct{display:flex;align-items:center;gap:12px}.av{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 18px var(--f)}
 .mods{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .setup{background:#FFF6DC;color:#6B4A00;border-radius:12px;padding:12px;font-weight:600;font-size:14px;margin-bottom:12px}
@@ -152,6 +152,26 @@ nav.tabs button{position:relative}
 .rchip{font-weight:600}.awbno{font-weight:700}
 .toast{border-radius:10px;font-weight:600}
 input,select{font-size:15.5px}
+.awb.sus{border-left-color:var(--red);background:#FFF5F4;border-color:#F6C9C4}
+.susTag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.08em;padding:3px 9px;border-radius:6px}
+.susNote{margin-top:8px;background:#fff;border:1px solid #F6C9C4;border-radius:10px;padding:10px 12px;font-size:13px;color:#7A1C12;line-height:1.5}
+.susNote b{color:var(--red)}.susNote .path{display:inline-block;margin:4px 0;font-weight:700;color:var(--ink);background:#FDECEA;border-radius:6px;padding:2px 8px}
+.awb.susok{border-left-color:var(--ok);background:var(--okbg);border-color:#BFE5CD}
+.susTag.ok{background:var(--ok)}.susNote.ok{border-color:#BFE5CD;color:#0E5C33}.susNote .why{display:block;margin-bottom:6px;font-weight:700;color:var(--ink)}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 10px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.crumb button{border:0;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px var(--f);color:var(--navy)}
+.crumb .sep{opacity:.5}.crumb b{color:var(--ink)}
+.ccard{display:block;width:100%;text-align:left;background:#fff;border:1px solid #E4E9F1;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.05)}
+.ccard .t{display:flex;align-items:center;gap:8px}.ccard .t b{font-size:16px}.ccard .t small{color:var(--muted);font-weight:500;font-size:12.5px}
+.ccard .t .go{margin-left:auto;color:#9AA6B8;font-size:20px;line-height:1}
+.ccard .track{margin:10px 0 8px;height:8px}
+.cstats{display:flex;gap:6px;flex-wrap:wrap}
+.cs{font:600 12px var(--f);padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.cs.p{background:var(--amberbg);color:#8A5A00}.cs.d{background:var(--okbg);color:var(--ok)}.cs.s{background:var(--redbg);color:var(--red)}.cs.sd{background:#E7F0FD;color:var(--navy)}
+.stat{margin-top:8px;font:600 13px var(--f);border-radius:10px;padding:8px 10px}
+.stat.ok{background:#fff;border:1px solid #BFE5CD;color:#0E5C33}.stat.pend{background:#fff;border:1px dashed #E8C766;color:#8A5A00}
+.rchip .sb{background:#fff;color:var(--red);border:1.5px solid var(--red);margin-left:4px}
+.rchip.on .sb{background:#fff}
 </style>
 </head>
 <body>
@@ -201,6 +221,16 @@ input,select{font-size:15.5px}
   </div>
   <div class="card hide" id="rCard"><label>2. Select rider</label><div class="riders" id="riders"></div></div>
   <div id="awbs"></div>
+</section>
+
+<!-- CENTERS -->
+<section class="view" id="v-centers">
+  <div class="crumb" id="crumb"></div>
+  <div class="card" id="cHead">
+    <div class="kpis"><div class="kpi"><b id="cT">–</b><span>UNDEL</span></div><div class="kpi ok"><b id="cU">–</b><span>Called</span></div><div class="kpi warn"><b id="cP">–</b><span>Pending</span></div></div>
+    <input id="cq" placeholder="Search DC or rider" autocomplete="off" autocapitalize="characters" style="margin-top:12px">
+  </div>
+  <div id="cList"><div class="empty">Loading…</div></div>
 </section>
 
 <!-- LEADS -->
@@ -277,10 +307,10 @@ input,select{font-size:15.5px}
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
 <div class="toast" id="toast"></div>
 
+<script src="config.js"></script>
 <script>
-// ====== PASTE YOUR WEB APP URL BETWEEN THE QUOTES ======
-var API = "https://script.google.com/macros/s/AKfycbzebDfvv98h4SWsSHQ4fxfMN5m6EpWQUeVp4uiJ7GrviTMVFp9XCRECC7JmRf2TN0PS/exec";
-// =======================================================
+// The Web app URL lives in config.js (made once). No need to edit this file.
+var API = window.LO_API || "PASTE_WEB_APP_URL_HERE";
 var $=function(i){return document.getElementById(i)};
 var READY=/^https:\/\/script\.google\.com\//.test(API);
 var ME={name:"",modules:["UNDEL"]},TOKEN=store("loToken");
@@ -295,12 +325,13 @@ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
 camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
 image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'};
 function svg(n){return '<svg class="svg" viewBox="0 0 24 24">'+(IC[n]||"")+'</svg>'}
 function greet(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 document.querySelectorAll("[data-i]").forEach(function(e){e.insertAdjacentHTML("afterbegin",svg(e.dataset.i))});
 (function(){try{$("today").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}catch(e){}})();
-var MODS={HOME:{i:"home",t:"Home"},UNDEL:{i:"phone",t:"UNDEL",d:"Update calling results",c:"#E7F0FD"},LEADS:{i:"users",t:"Leads",d:"Add & track partners",c:"#E8F6EE"},ACCT:{i:"user",t:"Account"}};
+var MODS={HOME:{i:"home",t:"Home"},UNDEL:{i:"phone",t:"UNDEL",d:"Update calling results",c:"#E7F0FD"},LEADS:{i:"users",t:"Leads",d:"Add & track partners",c:"#E8F6EE"},CENTERS:{i:"grid",t:"Centers",d:"DC & rider-wise calling status",c:"#FFF6DC"},ACCT:{i:"user",t:"Account"}};
 function store(k,v){try{if(v===null)localStorage.removeItem(k);else if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)||""}catch(e){return ""}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function digits(v){return String(v||"").replace(/\D/g,"")}
@@ -312,22 +343,22 @@ function has(m){return ME.modules.indexOf(m)>-1}
 
 // ---------- navigation ----------
 var VIEW="home";
-function tabsList(){var l=["HOME","UNDEL"];if(has("LEADS"))l.push("LEADS");l.push("ACCT");return l}
+function tabsList(){var l=["HOME","UNDEL"];if(has("CENTERS"))l.push("CENTERS");if(has("LEADS"))l.push("LEADS");l.push("ACCT");return l}
 function drawTabs(){var box=$("tabs");box.innerHTML="";tabsList().forEach(function(k){var b=el("button",VIEW===k.toLowerCase()?"on":"");
   var ii=el("span","i");ii.innerHTML=svg(MODS[k].i);b.appendChild(ii);b.appendChild(el("span",null,MODS[k].t));b.onclick=function(){go(k.toLowerCase())};box.appendChild(b)});
-  var t=$("tiles");t.innerHTML="";["UNDEL","LEADS"].forEach(function(k){var ok=has(k),b=el("button","tile"+(ok?"":" lock"));
+  var t=$("tiles");t.innerHTML="";["UNDEL","CENTERS","LEADS"].forEach(function(k){var ok=has(k),b=el("button","tile"+(ok?"":" lock"));
     var i=el("div","ic");i.innerHTML=svg(ok?MODS[k].i:"lock");i.style.background=MODS[k].c;b.appendChild(i);b.appendChild(el("b",null,MODS[k].t));b.appendChild(el("span",null,ok?MODS[k].d:"Team login needed"));
     b.onclick=function(){go(ok?k.toLowerCase():"acct")};t.appendChild(b)})}
 function go(v){VIEW=v;document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});drawTabs();
   $("uBar").classList.toggle("hide",!(v==="undel"&&FE));window.scrollTo(0,0);
-  if(v==="home")loadHome();if(v==="leads")leadsOpen();if(v==="acct")drawAcct()}
+  if(v==="home")loadHome();if(v==="leads")leadsOpen();if(v==="centers")cOpen();if(v==="acct")drawAcct()}
 $("rf").onclick=function(){$("rf").style.transform="rotate(360deg)";$("rf").style.transition=".5s";setTimeout(function(){$("rf").style.transform="";$("rf").style.transition=""},500);
-  if(VIEW==="undel")undelInit(true);else if(VIEW==="leads")leadsOpen(true);else loadHome()};
+  if(VIEW==="undel")undelInit(true);else if(VIEW==="centers")cOpen(true);else if(VIEW==="leads")leadsOpen(true);else loadHome()};
 
 // ---------- user ----------
 function setUser(u){if(u&&u.token){TOKEN=u.token;store("loToken",TOKEN)}if(!u){TOKEN="";store("loToken",null);ME={name:"",modules:["UNDEL"]}}else ME={name:u.name,modules:u.modules};
   $("hello").textContent=ME.name?greet()+", "+ME.name.split(" ")[0]:greet();$("sub").textContent=ME.name?ME.name:"LM operations";
-  if(!has("LEADS")&&VIEW==="leads")VIEW="home";drawTabs();drawAcct()}
+  if((!has("LEADS")&&VIEW==="leads")||(!has("CENTERS")&&VIEW==="centers"))VIEW="home";drawTabs();drawAcct()}
 function drawAcct(){$("loginCard").classList.toggle("hide",!!ME.name);$("meCard").classList.toggle("hide",!ME.name);
   if(ME.name){$("meName").textContent=ME.name;$("av").textContent=ME.name.charAt(0).toUpperCase();var m=$("meMods");m.innerHTML="";ME.modules.forEach(function(x){m.appendChild(el("span","pill y",MODS[x]?MODS[x].t:x))})}}
 $("lBtn").onclick=function(){var b=this,m=digits($("lm").value);if(m.length!==10){$("loginMsg").className="msg err";$("loginMsg").textContent="Enter 10-digit mobile";return}
@@ -364,21 +395,30 @@ function undelInit(keep){if(!READY)return;var i=$("dc");
 function pickDc(keepFe){var v=$("dc").value.trim().toUpperCase(),x=DCS[v],dc=x?x.dc:"";if(dc===CUR&&!keepFe)return;CUR=dc;FE="";
   $("awbs").innerHTML="";$("uBar").classList.add("hide");$("riders").innerHTML="";$("dcHint").className="fhint";
   if(!dc){$("rCard").classList.add("hide");$("dcK").classList.add("hide");$("dcHint").textContent=v?"No UNDEL today for "+v+" – check the code":"Type your DC code, e.g. L5W";return}
-  $("dc").value=dc;store("lastDc",dc);$("dcHint").className="fhint good";$("dcHint").textContent="✓ DC "+dc;$("rCard").classList.remove("hide");$("riders").textContent="Loading riders…";drawDcK();
+  $("dc").value=dc;store("lastDc",dc);$("dcHint").className="fhint good";$("dcHint").textContent="✓ DC "+dc+(x.sus?"  ·  ⚠ "+x.sus+" suspicious AWB":"");$("rCard").classList.remove("hide");$("riders").textContent="Loading riders…";drawDcK();
   get("action=riders&dc="+encodeURIComponent(dc)).then(function(r){RIDERS=r;drawRiders();if(keepFe&&r.some(function(y){return y.fe===keepFe}))pickFe(keepFe)})}
 function drawDcK(){var d=DCS[CUR.toUpperCase()];if(!d)return;$("dcK").classList.remove("hide");$("dT").textContent=d.total;$("dU").textContent=d.total-d.pending;$("dP").textContent=d.pending}
-function drawRiders(){var b=$("riders");b.innerHTML="";RIDERS.forEach(function(x){var c=el("button","rchip"+(x.pending?"":" zero")+(x.fe===FE?" on":""),x.fe);c.appendChild(el("small",null,String(x.pending)));c.onclick=function(){pickFe(x.fe)};b.appendChild(c)})}
+function drawRiders(){var b=$("riders");b.innerHTML="";RIDERS.forEach(function(x){var c=el("button","rchip"+(x.pending?"":" zero")+(x.fe===FE?" on":""),x.fe);if(x.total||!x.sus)c.appendChild(el("small",null,String(x.pending)));if(x.sus)c.appendChild(el("small","sb","⚠ "+x.sus));c.onclick=function(){pickFe(x.fe)};b.appendChild(c)})}
 function pickFe(fe){FE=fe;drawRiders();$("awbs").innerHTML="<div class='card empty'>Loading AWBs…</div>";
   get("action=awbs&dc="+encodeURIComponent(CUR)+"&fe="+encodeURIComponent(fe)).then(function(a){var L=$("awbs");L.innerHTML="";
     if(!a.length){L.innerHTML="<div class='card empty'>No AWB for this rider</div>";return}
     var h=el("div","eyebrow","3. Calling result – "+fe+" ("+a.length+")");L.appendChild(h);
-    a.forEach(function(x){var c=el("div","awb"+(x.answer?" done":""));var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));
+    a.forEach(function(x){var c=el("div","awb"+(x.sus?" sus":(x.answer?" done":"")));var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));
       var cp=el("button","cp","Copy");cp.onclick=function(){copy(x.awb,cp)};top.appendChild(cp);c.appendChild(top);
+      if(x.sus){var why=x.susReason?String(x.susReason).replace(/_/g," ").toLowerCase().replace(/^./,function(m){return m.toUpperCase()}):"";
+        if(x.resolved||x.called){c.className="awb susok";c.appendChild(el("span","susTag ok",x.resolved?"✓ RESOLVED IN LOG10":"✓ CALLED FROM LOG10"));
+          var k=el("div","susNote ok");if(why)k.appendChild(el("span","why","Suspicious reason: "+why));
+          k.appendChild(document.createTextNode(x.resolved?"This suspicious shipment is resolved in Log10. Nothing more to do.":"Call made from Log10. Waiting for Log10 to mark it resolved."));
+          c.appendChild(k);L.appendChild(c);return}
+        c.appendChild(el("span","susTag","SUSPICIOUS"));var n=el("div","susNote");
+        n.innerHTML=(why?"<span class='why'></span>":"")+"<b>Call from Log10 only.</b><br>Go to <span class='path'>Log10 → POD → POD Audit → Suspicious</span><br>Check the rider name and call from the <b>Suspicious</b> tab only – <b>not from Tracking</b>.";
+        if(why)n.querySelector(".why").textContent="Suspicious reason: "+why;
+        c.appendChild(n);L.appendChild(c);return}
       var m=el("div","meta");m.appendChild(el("span","tag",x.reason||"-"));m.appendChild(document.createTextNode("  Attempts: "+(x.att||"-")));c.appendChild(m);
       var s=el("select");s.dataset.awb=x.awb;s.dataset.old=x.answer||"";var o=el("option",null,"-- select calling result --");o.value="";s.appendChild(o);
       R.forEach(function(r){var p=el("option",null,r);p.value=r;s.appendChild(p)});if(x.answer&&R.indexOf(x.answer)<0){var q=el("option",null,x.answer);q.value=x.answer;s.appendChild(q)}
       s.value=x.answer||"";s.onchange=uCount;c.appendChild(s);L.appendChild(c)});
-    $("uBar").classList.remove("hide");uCount();h.scrollIntoView({behavior:"smooth",block:"start"})})}
+    $("uBar").classList.toggle("hide",!a.some(function(x){return !x.sus}));uCount();h.scrollIntoView({behavior:"smooth",block:"start"})})}
 function uCount(){var n=0;document.querySelectorAll("#awbs select").forEach(function(s){if(s.value&&s.value!==s.dataset.old)n++});
   $("uMsg").className="";$("uMsg").textContent=n?n+" change(s) not saved":"Pick a result for each AWB";$("uSave").disabled=!n}
 function copy(t,b){var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)};
@@ -391,6 +431,40 @@ $("uSave").onclick=function(){var ans={},fresh=0;document.querySelectorAll("#awb
     RIDERS.forEach(function(x){if(x.fe===FE)x.pending=Math.max(0,x.pending-fresh)});var d0=DCS[CUR.toUpperCase()];if(d0)d0.pending=Math.max(0,d0.pending-fresh);
     drawRiders();drawDcK();$("uMsg").className="ok";$("uMsg").textContent="✓ Saved "+d.saved+". Thank you!";toast("Saved "+d.saved)})
   .catch(function(e){b.disabled=false;b.textContent="Save";$("uMsg").className="err";$("uMsg").textContent="Not saved – try again"})};
+
+// ---------- CENTERS ----------
+var C={dc:"",fe:"",dcs:[],riders:[],awbs:[],all:false};
+function pct(d,t){return t?Math.round(d/t*100):0}
+function cCrumb(){var b=$("crumb");b.innerHTML="";var home=el("button",null,"All centers");home.onclick=function(){C.dc="";C.fe="";cDraw()};b.appendChild(home);
+  if(C.dc){b.appendChild(el("span","sep","›"));var d=el("button",null,C.dc);d.onclick=function(){C.fe="";cDraw()};b.appendChild(d)}
+  if(C.fe){b.appendChild(el("span","sep","›"));b.appendChild(el("b",null,C.fe))}}
+function cKpi(list){var t=0,d=0;list.forEach(function(x){t+=x.total;d+=x.done});$("cT").textContent=t;$("cU").textContent=d;$("cP").textContent=t-d}
+function cCard(title,sub,x,onclick){var b=el("button","ccard");var t=el("div","t");t.appendChild(el("b",null,title));if(sub)t.appendChild(el("small",null,sub));t.appendChild(el("span","go","›"));b.appendChild(t);
+  var tr=el("div","track");var i1=el("i","d");i1.style.width=pct(x.done,x.total)+"%";var i2=el("i","p");i2.style.width=(100-pct(x.done,x.total))+"%";tr.appendChild(i1);tr.appendChild(i2);b.appendChild(tr);
+  var st=el("div","cstats");st.appendChild(el("span","cs p","Pending "+(x.total-x.done)));st.appendChild(el("span","cs d","Called "+x.done+" / "+x.total));
+  if(x.susTotal){var sp=x.susTotal-x.susDone;st.appendChild(el("span","cs "+(sp?"s":"sd"),sp?"⚠ Suspicious "+sp+" pending":"Suspicious all done ✓"))}
+  b.appendChild(st);b.onclick=onclick;return b}
+function cOpen(force){if(!READY||!has("CENTERS"))return;$("cList").innerHTML="<div class='empty'>Loading…</div>";
+  get("action=centers").then(function(r){C.dcs=r.dcs;C.all=r.all;if(force&&C.dc){var d=C.dc,f=C.fe;C.dc="";cPickDc(d,f)}else cDraw()}).catch(function(){$("cList").innerHTML="<div class='empty'>Could not load – tap ⟳</div>"})}
+function cPickDc(dc,fe){C.dc=dc;C.fe="";$("cList").innerHTML="<div class='empty'>Loading riders…</div>";cCrumb();
+  get("action=centerRiders&dc="+encodeURIComponent(dc)).then(function(r){C.riders=r;if(fe)cPickFe(fe);else cDraw()})}
+function cPickFe(fe){C.fe=fe;$("cList").innerHTML="<div class='empty'>Loading AWBs…</div>";cCrumb();
+  get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(fe)).then(function(a){C.awbs=a;cDraw()})}
+function cDraw(){cCrumb();var L=$("cList"),q=$("cq").value.trim().toUpperCase();L.innerHTML="";$("cHead").classList.toggle("hide",!!C.fe);
+  if(!C.dc){cKpi(C.dcs);$("cq").placeholder="Search DC";var list=C.dcs.filter(function(x){return !q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1});
+    if(!list.length){L.innerHTML="<div class='empty'>"+(C.dcs.length?"No DC found":"No centers mapped to your name yet")+"</div>";return}
+    list.forEach(function(x){L.appendChild(cCard(x.dc,C.all?x.am:"",x,function(){$("cq").value="";cPickDc(x.dc)}))});return}
+  if(!C.fe){cKpi(C.riders);$("cq").placeholder="Search rider";var rl=C.riders.filter(function(x){return !q||x.fe.toUpperCase().indexOf(q)>-1});
+    rl.forEach(function(x){L.appendChild(cCard(x.fe,"",x,function(){$("cq").value="";cPickFe(x.fe)}))});if(!rl.length)L.innerHTML="<div class='empty'>No rider found</div>";return}
+  var h=el("div","eyebrow",C.fe+" – "+C.awbs.length+" AWB");L.appendChild(h);
+  C.awbs.forEach(function(x){var c=el("div","awb");var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));var cp=el("button","cp","Copy");cp.onclick=function(){copy(x.awb,cp)};top.appendChild(cp);c.appendChild(top);
+    if(x.sus){var why=x.susReason?String(x.susReason).replace(/_/g," ").toLowerCase().replace(/^./,function(m){return m.toUpperCase()}):"Suspicious";
+      var ok=x.resolved||x.called;c.className="awb "+(ok?"susok":"sus");c.appendChild(el("span","susTag"+(ok?" ok":""),ok?(x.resolved?"✓ RESOLVED IN LOG10":"✓ CALLED FROM LOG10"):"SUSPICIOUS – NOT CALLED"));
+      c.appendChild(el("div","meta","Reason: "+why));L.appendChild(c);return}
+    var m=el("div","meta");m.appendChild(el("span","tag",x.reason||"-"));m.appendChild(document.createTextNode("  Attempts: "+(x.att||"-")));c.appendChild(m);
+    if(x.answer){c.className="awb done";c.appendChild(el("div","stat ok","✓ Called – "+x.answer))}else c.appendChild(el("div","stat pend","Pending – not called yet"));
+    L.appendChild(c)})}
+$("cq").oninput=cDraw;
 
 // ---------- LEADS ----------
 var SUB="add",pins=[],ch={int:"",tat:""},photo=null,saving=false,leadsLoaded=false,partners=[];
