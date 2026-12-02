@@ -158,6 +158,46 @@ input,select{font-size:15.5px}
 .susNote b{color:var(--red)}.susNote .path{display:inline-block;margin:4px 0;font-weight:700;color:var(--ink);background:#FDECEA;border-radius:6px;padding:2px 8px}
 .awb.susok{border-left-color:var(--ok);background:var(--okbg);border-color:#BFE5CD}
 .susTag.ok{background:var(--ok)}.susNote.ok{border-color:#BFE5CD;color:#0E5C33}.susNote .why{display:block;margin-bottom:6px;font-weight:700;color:var(--ink)}
+.susHero{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.ring.red{background:conic-gradient(var(--ok) calc(var(--p)*1%),#F7D4CF 0)}
+.mini{display:flex;gap:8px;margin-top:10px}.mini div{flex:1;background:var(--soft);border-radius:10px;padding:8px;text-align:center}
+.mini b{display:block;font:700 18px var(--f)}.mini span{font:500 11px var(--f);color:var(--muted)}
+.mini .r b{color:var(--red)}.mini .g b{color:var(--ok)}
+.amrow{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #EEF1F6;cursor:pointer}
+.amrow:first-of-type{border-top:0}
+.av2{width:38px;height:38px;border-radius:50%;background:#E7EEF9;color:var(--navy);display:grid;place-items:center;font:700 14px var(--f)}
+.amn{font:600 14px var(--f);color:var(--ink)}.amn small{display:block;font:500 12px var(--f);color:var(--muted);margin-top:1px}
+.ambars{display:grid;grid-template-columns:52px 1fr 40px;gap:6px 8px;align-items:center;margin-top:6px;font:500 11.5px var(--f);color:var(--muted)}
+.ambars .track{height:6px}
+.pc{font:700 12px var(--f);padding:3px 8px;border-radius:99px;text-align:center;min-width:46px}
+.pc.g{background:var(--okbg);color:var(--ok)}.pc.a{background:var(--amberbg);color:#8A5A00}.pc.r{background:var(--redbg);color:var(--red)}
+.amhead{display:flex;align-items:center;gap:8px;font:600 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:#7A879C;margin:-2px 0 4px}
+.pubcard .btn{margin-top:2px}
+.teamlink{text-align:center;color:var(--muted);font-size:13.5px;margin:6px 0 0}.teamlink a{color:var(--blue);font-weight:600;text-decoration:none}
+.kcard{padding:16px 16px 12px}
+.ktop{display:flex;align-items:flex-end;gap:12px}
+.klabel{font:600 12px var(--f);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kbig{font:800 34px/1.05 var(--f);letter-spacing:-.03em;color:var(--navy)}
+.ksub{margin-left:auto;text-align:right;font:500 12.5px/1.4 var(--f);color:var(--muted)}
+.ksub b{color:var(--ink)}
+.track.kt{height:8px;margin:10px 0 14px}
+.ktable{display:grid;grid-template-columns:1.35fr .8fr .8fr .8fr .75fr;row-gap:10px;align-items:center;font:600 14px var(--f);text-align:right}
+.ktable>div:nth-child(5n+1){text-align:left}
+.ktable .kh{font:600 11px var(--f);color:#8A96A8;text-transform:uppercase;letter-spacing:.05em}
+.ktable .kn{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--ink)}
+.ktable .g{color:var(--ok)}.ktable .a{color:#B57A00}
+.ktable .pc{display:inline-block}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}.dot.b{background:var(--navy)}.dot.r{background:var(--red)}.dot.g{background:var(--ok)}.dot.y{background:#F2B705}
+.knote{font:500 11.5px var(--f);color:#8A96A8;margin-top:12px;border-top:1px solid #EEF1F6;padding-top:9px}
+.amcard{padding:10px 14px}
+.amt{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:6px;align-items:center;text-align:right}
+.amt>div:first-child{text-align:left;min-width:0}
+.amth{font:600 10.5px var(--f);color:#8A96A8;text-transform:uppercase;letter-spacing:.05em;padding:4px 0 8px;border-bottom:1px solid #EEF1F6}
+.amr{padding:11px 0;border-bottom:1px solid #F1F3F7;cursor:pointer}.amr:last-child{border-bottom:0}
+.amr .nm{font:600 13.5px/1.25 var(--f);color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.amr .nm small{display:block;font:500 11.5px var(--f);color:#8A96A8;margin-top:2px}
+.amr .cell b{display:block;font:600 13px var(--f);color:var(--ink)}.amr .cell .pc{margin-top:3px;display:inline-block;min-width:0;padding:1px 7px;font-size:11px}
+.amr .ov .pc{font-size:12.5px;padding:4px 8px}
 .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 10px;font-weight:600;font-size:13.5px;color:var(--muted)}
 .crumb button{border:0;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px var(--f);color:var(--navy)}
 .crumb .sep{opacity:.5}.crumb b{color:var(--ink)}
@@ -189,25 +229,57 @@ input,select{font-size:15.5px}
 <section class="view on" id="v-home">
   <div class="hello" id="hello">Good day</div><p id="helloSub">Here is today at a glance.</p>
 
-  <div class="eyebrow">UNDEL calling – today</div>
-  <div class="card hero">
-    <div class="prog"><div class="ring" id="ring"><span id="ringTxt">–</span></div>
-      <p><b id="hDone">–</b> of <b id="hTot">–</b> UNDEL shipments updated.<br><span id="hDate"></span></p></div>
-    <div class="kpis"><div class="kpi"><b id="hT">–</b><span>UNDEL</span></div><div class="kpi ok"><b id="hU">–</b><span>Updated</span></div><div class="kpi warn"><b id="hP">–</b><span>Pending</span></div></div>
-  </div>
-  <div class="card"><div class="h"><span class="bd" data-i="bars"></span>DC-wise progress<small>most pending first</small></div><div id="hDcs"><div class="empty">Loading…</div></div></div>
-  <div class="card"><div class="h"><span class="bd" data-i="phone"></span>Calling results</div><div class="lst" id="hRes"><div class="empty">No results yet</div></div></div>
-
-  <div id="hLeads" class="hide">
-    <div class="eyebrow">Partner leads</div>
-    <div class="card"><div class="kpis">
-      <div class="kpi"><b id="lT">–</b><span>Partners</span></div><div class="kpi ok"><b id="lY">–</b><span>Interested</span></div><div class="kpi"><b id="lK">–</b><span>KYC done</span></div>
-      <div class="kpi"><b id="lPc">–</b><span>Pincodes</span></div><div class="kpi"><b id="lI">–</b><span>Join now</span></div><div class="kpi"><b id="lR">–</b><span>Riders</span></div>
-    </div></div>
+  <!-- public (not logged in) -->
+  <div id="hPublic">
+    <div class="card pubcard">
+      <div class="h"><span class="bd" data-i="phone"></span>UNDEL calling</div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Update the customer calling result for your DC's undelivered shipments.</p>
+      <button class="btn full" id="goUndel">Open UNDEL calling</button>
+    </div>
+    <p class="teamlink">Team member? <a href="#" id="goLogin">Log in</a> to see the dashboard.</p>
   </div>
 
-  <div class="eyebrow">Modules</div>
-  <div class="tiles" id="tiles"></div>
+  <!-- dashboard (login only) -->
+  <div id="hDash" class="hide">
+    <div class="eyebrow" id="dashTitle">Today's calling</div>
+    <div class="card kcard">
+      <div class="ktop"><div><div class="klabel">Overall calling</div><div class="kbig" id="oPct">–</div></div>
+        <div class="ksub" id="oSub">–</div></div>
+      <div class="track kt"><i class="d" id="oBar"></i></div>
+      <div class="ktable">
+        <div class="kh"></div><div class="kh">Total</div><div class="kh">Called</div><div class="kh">Pending</div><div class="kh">%</div>
+        <div class="kn"><span class="dot b"></span>UNDEL</div><div id="uT">–</div><div class="g" id="uC">–</div><div class="a" id="uP">–</div><div><span class="pc" id="uPc">–</span></div>
+        <div class="kn"><span class="dot r"></span>Suspicious</div><div id="sT">–</div><div class="g" id="sC">–</div><div class="a" id="sPd">–</div><div><span class="pc" id="sPc">–</span></div>
+      </div>
+      <div class="knote" id="hDate"></div>
+    </div>
+
+    <div id="hAms">
+      <div class="eyebrow" id="amTitle">AM performance</div>
+      <div class="card amcard">
+        <div class="amt amth"><div>AM</div><div>UNDEL</div><div>Suspicious</div><div>Overall</div></div>
+        <div id="amList"><div class="empty">Loading…</div></div>
+        <div class="knote">Weakest first · tap an AM to open his centers</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">DC-wise pending</div>
+    <div class="card"><div id="hDcs"><div class="empty">Loading…</div></div><div class="knote"><span class="dot g"></span> called &nbsp; <span class="dot y"></span> pending</div></div>
+
+    <div class="eyebrow">Calling results</div>
+    <div class="card"><div class="lst" id="hRes"><div class="empty">No results yet</div></div></div>
+
+    <div id="hLeads" class="hide">
+      <div class="eyebrow">Partner leads</div>
+      <div class="card"><div class="kpis">
+        <div class="kpi"><b id="lT">–</b><span>Partners</span></div><div class="kpi ok"><b id="lY">–</b><span>Interested</span></div><div class="kpi"><b id="lK">–</b><span>KYC done</span></div>
+        <div class="kpi"><b id="lPc">–</b><span>Pincodes</span></div><div class="kpi"><b id="lI">–</b><span>Join now</span></div><div class="kpi"><b id="lR">–</b><span>Riders</span></div>
+      </div></div>
+    </div>
+
+    <div class="eyebrow">Modules</div>
+    <div class="tiles" id="tiles"></div>
+  </div>
 </section>
 
 <!-- UNDEL -->
@@ -358,7 +430,7 @@ $("rf").onclick=function(){$("rf").style.transform="rotate(360deg)";$("rf").styl
 // ---------- user ----------
 function setUser(u){if(u&&u.token){TOKEN=u.token;store("loToken",TOKEN)}if(!u){TOKEN="";store("loToken",null);ME={name:"",modules:["UNDEL"]}}else ME={name:u.name,modules:u.modules};
   $("hello").textContent=ME.name?greet()+", "+ME.name.split(" ")[0]:greet();$("sub").textContent=ME.name?ME.name:"LM operations";
-  if((!has("LEADS")&&VIEW==="leads")||(!has("CENTERS")&&VIEW==="centers"))VIEW="home";drawTabs();drawAcct()}
+  if((!has("LEADS")&&VIEW==="leads")||(!has("CENTERS")&&VIEW==="centers"))VIEW="home";drawTabs();drawAcct();if(VIEW==="home")loadHome()}
 function drawAcct(){$("loginCard").classList.toggle("hide",!!ME.name);$("meCard").classList.toggle("hide",!ME.name);
   if(ME.name){$("meName").textContent=ME.name;$("av").textContent=ME.name.charAt(0).toUpperCase();var m=$("meMods");m.innerHTML="";ME.modules.forEach(function(x){m.appendChild(el("span","pill y",MODS[x]?MODS[x].t:x))})}}
 $("lBtn").onclick=function(){var b=this,m=digits($("lm").value);if(m.length!==10){$("loginMsg").className="msg err";$("loginMsg").textContent="Enter 10-digit mobile";return}
@@ -372,17 +444,38 @@ function bars(box,rows,max){box.innerHTML="";if(!rows.length){box.appendChild(el
   rows.forEach(function(r){var b=el("div","bar");b.appendChild(el("span",null,r.k));var t=el("div","track");
     (r.parts||[{c:"f",v:r.v}]).forEach(function(p){var i=el("i",p.c);i.style.width=(p.v/max*100)+"%";t.appendChild(i)});
     b.appendChild(t);b.appendChild(el("span","num",r.n!=null?r.n:r.v));box.appendChild(b)})}
-function loadHome(){if(!READY)return;
-  get("action=undelSummary").then(function(s){var pct=s.total?Math.round(s.done/s.total*100):0;
-    $("ring").style.setProperty("--p",pct);$("ringTxt").textContent=pct+"%";$("hDone").textContent=s.done;$("hTot").textContent=s.total;
-    $("hT").textContent=s.total;$("hU").textContent=s.done;$("hP").textContent=s.total-s.done;$("hDate").textContent=s.date?"List date: "+s.date:"No list yet today";
+function loadHome(){if(!READY)return;stamp();
+  var dash=has("CENTERS");$("hPublic").classList.toggle("hide",dash);$("hDash").classList.toggle("hide",!dash);
+  if(!dash)return;
+  get("action=undelSummary").then(function(s){
+    var ut=s.total,uc=s.done,st=s.susTotal||0,sc=s.susDone||0,ot=ut+st,oc=uc+sc,op=ot?Math.round(oc/ot*100):0;
+    function pc(id,d,t){var p=t?Math.round(d/t*100):0,e=$(id);e.textContent=t?p+"%":"–";e.className="pc "+(t?pcCls(p):"")}
+    $("oPct").textContent=ot?op+"%":"–";$("oBar").style.width=op+"%";$("oSub").innerHTML="<b>"+oc+"</b> of <b>"+ot+"</b> called<br><b>"+(ot-oc)+"</b> pending";
+    $("uT").textContent=ut;$("uC").textContent=uc;$("uP").textContent=ut-uc;pc("uPc",uc,ut);
+    $("sT").textContent=st;$("sC").textContent=sc;$("sPd").textContent=st-sc;pc("sPc",sc,st);
+    $("hDate").textContent=(s.date?"List date "+s.date+" · ":"")+"Suspicious = Log10 POD Audit · auto-refresh every 1 min";
     var mx=Math.max.apply(null,s.dcs.map(function(d){return d.total}).concat([1]));
-    bars($("hDcs"),s.dcs.slice(0,12).map(function(d){return{k:d.dc,parts:[{c:"d",v:d.done},{c:"p",v:d.total-d.done}],n:d.done+"/"+d.total}}),mx);
+    bars($("hDcs"),s.dcs.slice(0,10).map(function(d){return{k:d.dc,parts:[{c:"d",v:d.done},{c:"p",v:d.total-d.done}],n:(d.total-d.done)+" left"}}),mx);
     var rs=Object.keys(s.results).sort(function(a,b){return s.results[b]-s.results[a]});var rm=rs.length?s.results[rs[0]]:1;
     bars($("hRes"),rs.map(function(k){return{k:k,v:s.results[k]}}),rm);
   }).catch(function(){$("hDcs").innerHTML="<div class='empty'>Could not load – check internet</div>"});
+  get("action=amSummary").then(drawAms).catch(function(){$("amList").innerHTML="<div class='empty'>Could not load</div>"});
   $("hLeads").classList.toggle("hide",!has("LEADS"));
   if(has("LEADS"))get("action=leadSummary").then(function(s){$("lT").textContent=s.total;$("lY").textContent=s.interested;$("lK").textContent=s.kyc;$("lPc").textContent=s.pincodes;$("lI").textContent=s.immediate;$("lR").textContent=s.riders}).catch(function(){})}
+
+function pcCls(p){return p>=80?"g":p>=50?"a":"r"}
+function drawAms(r){var L=$("amList");L.innerHTML="";$("amTitle").textContent=r.all?"AM performance ("+r.ams.length+")":"My performance";
+  $("dashTitle").textContent=r.all?"Today's calling – all centers":"Today's calling – my centers";
+  if(!r.ams.length){L.innerHTML="<div class='empty'>No centers mapped to your name yet</div>";return}
+  function cell(d,t){var c=el("div","cell");if(!t){c.appendChild(el("b",null,"–"));return c}var p=Math.round(d/t*100);
+    c.appendChild(el("b",null,d+"/"+t));c.appendChild(el("span","pc "+pcCls(p),p+"%"));return c}
+  r.ams.forEach(function(a){var row=el("div","amt amr");
+    var nm=el("div","nm",a.am);nm.appendChild(el("small",null,a.dcs+" DC"+(a.dcs>1?"s":"")+" · "+((a.total-a.done)+(a.susTotal-a.susDone))+" pending"));row.appendChild(nm);
+    row.appendChild(cell(a.done,a.total));row.appendChild(cell(a.susDone,a.susTotal));
+    var tot=a.total+a.susTotal,p=tot?Math.round((a.done+a.susDone)/tot*100):0;var ov=el("div","ov");ov.appendChild(el("span","pc "+pcCls(p),tot?p+"%":"–"));row.appendChild(ov);
+    row.onclick=function(){C.dc="";C.fe="";$("cq").value=a.am==="Not mapped"?"":a.am.toUpperCase();go("centers")};L.appendChild(row)})}
+
+$("goUndel").onclick=function(){go("undel")};$("goLogin").onclick=function(e){e.preventDefault();go("acct")};
 
 // ---------- UNDEL ----------
 var R=[],DCS={},CUR="",FE="",RIDERS=[];
@@ -399,7 +492,7 @@ function pickDc(keepFe){var v=$("dc").value.trim().toUpperCase(),x=DCS[v],dc=x?x
   get("action=riders&dc="+encodeURIComponent(dc)).then(function(r){RIDERS=r;drawRiders();if(keepFe&&r.some(function(y){return y.fe===keepFe}))pickFe(keepFe)})}
 function drawDcK(){var d=DCS[CUR.toUpperCase()];if(!d)return;$("dcK").classList.remove("hide");$("dT").textContent=d.total;$("dU").textContent=d.total-d.pending;$("dP").textContent=d.pending}
 function drawRiders(){var b=$("riders");b.innerHTML="";RIDERS.forEach(function(x){var c=el("button","rchip"+(x.pending?"":" zero")+(x.fe===FE?" on":""),x.fe);if(x.total||!x.sus)c.appendChild(el("small",null,String(x.pending)));if(x.sus)c.appendChild(el("small","sb","⚠ "+x.sus));c.onclick=function(){pickFe(x.fe)};b.appendChild(c)})}
-function pickFe(fe){FE=fe;drawRiders();$("awbs").innerHTML="<div class='card empty'>Loading AWBs…</div>";
+function pickFe(fe,silent){FE=fe;drawRiders();if(!silent)$("awbs").innerHTML="<div class='card empty'>Loading AWBs…</div>";
   get("action=awbs&dc="+encodeURIComponent(CUR)+"&fe="+encodeURIComponent(fe)).then(function(a){var L=$("awbs");L.innerHTML="";
     if(!a.length){L.innerHTML="<div class='card empty'>No AWB for this rider</div>";return}
     var h=el("div","eyebrow","3. Calling result – "+fe+" ("+a.length+")");L.appendChild(h);
@@ -418,7 +511,7 @@ function pickFe(fe){FE=fe;drawRiders();$("awbs").innerHTML="<div class='card emp
       var s=el("select");s.dataset.awb=x.awb;s.dataset.old=x.answer||"";var o=el("option",null,"-- select calling result --");o.value="";s.appendChild(o);
       R.forEach(function(r){var p=el("option",null,r);p.value=r;s.appendChild(p)});if(x.answer&&R.indexOf(x.answer)<0){var q=el("option",null,x.answer);q.value=x.answer;s.appendChild(q)}
       s.value=x.answer||"";s.onchange=uCount;c.appendChild(s);L.appendChild(c)});
-    $("uBar").classList.toggle("hide",!a.some(function(x){return !x.sus}));uCount();h.scrollIntoView({behavior:"smooth",block:"start"})})}
+    $("uBar").classList.toggle("hide",!a.some(function(x){return !x.sus}));uCount();if(!silent)h.scrollIntoView({behavior:"smooth",block:"start"})})}
 function uCount(){var n=0;document.querySelectorAll("#awbs select").forEach(function(s){if(s.value&&s.value!==s.dataset.old)n++});
   $("uMsg").className="";$("uMsg").textContent=n?n+" change(s) not saved":"Pick a result for each AWB";$("uSave").disabled=!n}
 function copy(t,b){var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)};
@@ -451,7 +544,7 @@ function cPickDc(dc,fe){C.dc=dc;C.fe="";$("cList").innerHTML="<div class='empty'
 function cPickFe(fe){C.fe=fe;$("cList").innerHTML="<div class='empty'>Loading AWBs…</div>";cCrumb();
   get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(fe)).then(function(a){C.awbs=a;cDraw()})}
 function cDraw(){cCrumb();var L=$("cList"),q=$("cq").value.trim().toUpperCase();L.innerHTML="";$("cHead").classList.toggle("hide",!!C.fe);
-  if(!C.dc){cKpi(C.dcs);$("cq").placeholder="Search DC";var list=C.dcs.filter(function(x){return !q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1});
+  if(!C.dc){$("cq").placeholder="Search DC or AM";var list=C.dcs.filter(function(x){return !q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1});cKpi(list);
     if(!list.length){L.innerHTML="<div class='empty'>"+(C.dcs.length?"No DC found":"No centers mapped to your name yet")+"</div>";return}
     list.forEach(function(x){L.appendChild(cCard(x.dc,C.all?x.am:"",x,function(){$("cq").value="";cPickDc(x.dc)}))});return}
   if(!C.fe){cKpi(C.riders);$("cq").placeholder="Search rider";var rl=C.riders.filter(function(x){return !q||x.fe.toUpperCase().indexOf(q)>-1});
@@ -465,6 +558,9 @@ function cDraw(){cCrumb();var L=$("cList"),q=$("cq").value.trim().toUpperCase();
     if(x.answer){c.className="awb done";c.appendChild(el("div","stat ok","✓ Called – "+x.answer))}else c.appendChild(el("div","stat pend","Pending – not called yet"));
     L.appendChild(c)})}
 $("cq").oninput=cDraw;
+function cSilent(){if(C.fe)return get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(C.fe)).then(function(a){C.awbs=a;cDraw()});
+  if(C.dc)return get("action=centerRiders&dc="+encodeURIComponent(C.dc)).then(function(r){C.riders=r;cDraw()});
+  return get("action=centers").then(function(r){C.dcs=r.dcs;C.all=r.all;cDraw()})}
 
 // ---------- LEADS ----------
 var SUB="add",pins=[],ch={int:"",tat:""},photo=null,saving=false,leadsLoaded=false,partners=[];
@@ -543,6 +639,20 @@ function drawPinList(){var q=digits($("pq").value),map={};partners.forEach(funct
     list.forEach(function(p){var r=el("div","pr"),l=el("div",null,p.name);l.appendChild(el("small",null,["AM: "+p.am,p.area,p.riders!=null?p.riders+" riders":"",p.tat].filter(Boolean).join(" · ")));
       r.appendChild(l);r.appendChild(el("span","pill "+(p.int==="Yes"?"y":p.int==="No"?"n":"m"),p.int||"–"));d.appendChild(r)});L.appendChild(d)})}
 $("pq").oninput=drawPinList;
+
+// ---------- auto refresh (every 1 min + when app is opened again) ----------
+function uDirty(){return Array.prototype.some.call(document.querySelectorAll("#awbs select"),function(s){return s.value&&s.value!==s.dataset.old})}
+function stamp(){try{$("today").textContent=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}catch(e){}}
+function uSilent(){if(uDirty())return;
+  return get("action=init").then(function(d){R=d.reasons||R;DCS={};var L=$("dcl");L.innerHTML="";
+    (d.dcs||[]).forEach(function(x){DCS[x.dc.toUpperCase()]=x;var o=el("option");o.value=x.dc;o.label=x.pending+" pending";L.appendChild(o)});
+    if(!CUR)return;drawDcK();return get("action=riders&dc="+encodeURIComponent(CUR)).then(function(r){RIDERS=r;drawRiders();if(FE&&!uDirty())pickFe(FE,true)})})}
+var busy=false;
+function autoRefresh(){if(busy||document.hidden||!READY)return;var p=null;busy=true;
+  try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent()}catch(e){}
+  Promise.resolve(p).then(stamp,function(){}).then(function(){busy=false})}
+setInterval(autoRefresh,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)autoRefresh()});
 
 // ---------- install ----------
 var deferred=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("instBtn").classList.add("show")});
