@@ -1,7 +1,7 @@
 {
-  "name": "Latent Partner Leads Collector",
-  "short_name": "Latent Partners",
-  "description": "Add LM expansion partners from the field",
+  "name": "Latent Ops",
+  "short_name": "Latent Ops",
+  "description": "LM operations: UNDEL calling, partner leads and more",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
