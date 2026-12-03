@@ -306,6 +306,38 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .lbp{font:700 16px var(--f);text-align:right}.lbp small{display:block;font:400 11px var(--f);color:var(--muted)}
 .lbp.g{color:var(--ok)}.lbp.a{color:#B57A00}.lbp.r{color:var(--red)}
 .lb.tap{cursor:pointer}
+.dck{margin-top:12px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.dr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;align-items:center;padding:10px 12px;border-top:1px solid var(--line);text-align:right}
+.dr:first-child{border-top:0}.dr>:first-child{text-align:left}
+.dr.dh{background:#F7F8FA;padding:7px 12px;font:500 11.5px var(--f);color:var(--muted)}
+.dr b{font:700 18px var(--f);color:var(--ink)}.dr b.g{color:var(--ok)}.dr b.a{color:#B57A00}
+.dl{display:flex;align-items:center;gap:7px;font:500 14px var(--f);color:var(--ink)}
+.rchip .sb,.rchip.zero .sb,.rchip.on .sb{background:#fff;color:var(--red);border:1.5px solid var(--red);margin-left:4px}
+.sus .tag{margin-top:2px}
+.susPick{margin-top:10px;padding-top:10px;border-top:1px dashed #F6C9C4}
+.susPick label{margin-bottom:6px}
+.ccard .mt{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:4px 10px;align-items:center;margin-top:10px;font:400 12.5px var(--f);color:var(--muted)}
+.ccard .mt b{font:500 13.5px var(--f);color:var(--ink);text-align:right}.ccard .mt b.g{color:var(--ok)}.ccard .mt b.a{color:#B57A00}
+.ccard .mt .hd{font:500 11px var(--f);color:#9AA3B2;text-align:right}
+.ccard .mt .nm{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:500}
+.ccard .pcb{margin-left:auto;margin-right:6px}.ccard .t .pcb+.go{margin-left:0}
+/* ===== Centers cards v2 ===== */
+.ccard{padding:14px 16px 12px}
+.ch{display:grid;grid-template-columns:40px 1fr auto 14px;gap:12px;align-items:center}
+.av3{width:40px;height:40px;border-radius:8px;background:#EAF1FD;color:var(--navy);display:grid;place-items:center;font:700 13px var(--f);letter-spacing:.02em}
+.av3.dc{background:#FFF3E0;color:#B45309;font-size:12px}.av3.fe{border-radius:50%;background:#EEF1F5;color:#475569}
+.cht b{display:block;font:500 15px/1.25 var(--f);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cht small{display:block;font:400 12px var(--f);color:var(--muted);margin-top:2px}
+.cpc{text-align:right;font:700 18px/1 var(--f)}.cpc small{display:block;font:400 11px var(--f);color:var(--muted);margin-top:3px}
+.cpc.g{color:var(--ok)}.cpc.a{color:#B57A00}.cpc.r{color:var(--red)}.cpc.n{color:#9AA3B2}
+.chev{color:#B0B7C3;font-size:20px;line-height:1}
+.cb{display:grid;grid-template-columns:74px 1fr 52px 74px;gap:6px 10px;align-items:center;margin:12px 0 0 52px;font:400 12.5px var(--f);color:var(--muted)}
+.cb .bt{height:6px;background:#EEF1F5;border-radius:3px;overflow:hidden}.cb .bt i{display:block;height:100%;border-radius:3px}
+.cb .bt i.u{background:var(--ok)}.cb .bt i.s{background:#1E8E3E}
+.cb .ct{font:500 12.5px var(--f);color:var(--ink);text-align:right}
+.cb .cpend{text-align:right;font:500 12px var(--f)}.cb .cpend.a{color:#B57A00}.cb .cpend.r{color:var(--red)}.cb .cpend.ok{color:var(--ok)}
+.cb .lbl{display:flex;align-items:center;gap:6px}
+@media(max-width:360px){.cb{margin-left:0}}
 </style>
 </head>
 <body>
@@ -378,7 +410,11 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
     <input id="dc" list="dcl" placeholder="Loading…" autocomplete="off" autocapitalize="characters" disabled>
     <datalist id="dcl"></datalist>
     <div class="fhint" id="dcHint">Type your DC code, e.g. L5W</div>
-    <div class="kpis hide" id="dcK" style="margin-top:10px"><div class="kpi"><b id="dT">0</b><span>UNDEL</span></div><div class="kpi ok"><b id="dU">0</b><span>Updated</span></div><div class="kpi warn"><b id="dP">0</b><span>Pending</span></div></div>
+    <div class="dck hide" id="dcK">
+      <div class="dr dh"><span></span><span>Total</span><span>Called</span><span>Pending</span></div>
+      <div class="dr"><span class="dl"><span class="dot b"></span>UNDEL</span><b id="dT">0</b><b class="g" id="dU">0</b><b class="a" id="dP">0</b></div>
+      <div class="dr"><span class="dl"><span class="dot r"></span>Suspicious</span><b id="dST">0</b><b class="g" id="dSU">0</b><b class="a" id="dSP">0</b></div>
+    </div>
   </div>
   <div class="card hide" id="rCard"><label>2. Select rider</label><div class="riders" id="riders"></div></div>
   <div id="awbs"></div>
@@ -388,8 +424,12 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 <section class="view" id="v-centers">
   <div class="crumb" id="crumb"></div>
   <div class="card" id="cHead">
-    <div class="kpis"><div class="kpi"><b id="cT">–</b><span>UNDEL</span></div><div class="kpi ok"><b id="cU">–</b><span>Called</span></div><div class="kpi warn"><b id="cP">–</b><span>Pending</span></div></div>
-    <input id="cq" placeholder="Search DC or rider" autocomplete="off" autocapitalize="characters" style="margin-top:12px">
+    <div class="dck" style="margin-top:0">
+      <div class="dr dh"><span id="cScope">All centers</span><span>Total</span><span>Called</span><span>Pending</span></div>
+      <div class="dr"><span class="dl"><span class="dot b"></span>UNDEL</span><b id="cT">0</b><b class="g" id="cU">0</b><b class="a" id="cP">0</b></div>
+      <div class="dr"><span class="dl"><span class="dot r"></span>Suspicious</span><b id="cST">0</b><b class="g" id="cSU">0</b><b class="a" id="cSP">0</b></div>
+    </div>
+    <input id="cq" placeholder="Search DC or AM" autocomplete="off" autocapitalize="characters" style="margin-top:12px">
   </div>
   <div id="cList"><div class="empty">Loading…</div></div>
 </section>
@@ -498,7 +538,53 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function digits(v){return String(v||"").replace(/\D/g,"")}
 function toast(t){var x=$("toast");x.textContent=t;x.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove("show")},2200)}
 function chk(d){if(d&&d.error){if(d.error==="LOGIN_REQUIRED"||d.error==="NO_ACCESS"){setUser(null);toast("Please log in again")}throw new Error(d.error)}return d}
-function get(q){return fetch(API+"?"+q+(TOKEN?"&token="+encodeURIComponent(TOKEN):"")).then(function(r){return r.json()}).then(chk)}
+function netGet(q){return fetch(API+"?"+q+(TOKEN?"&token="+encodeURIComponent(TOKEN):"")).then(function(r){return r.json()}).then(chk)}
+
+// ---------- FAST DATA: one call brings all of today's data; every screen is built on the phone ----------
+var B=null,BT=0,BP=null,BKEY="loBundle";
+function bPrep(d){return{date:d.date,reasons:d.reasons||[],login:d.login,rows:(d.rows||[]).map(function(r){
+  return{awb:r[0],dc:r[1],fe:r[2]||"Unknown rider",att:r[3],reason:r[4],answer:r[5],sus:!!r[6],susReason:r[7],called:!!r[8],resolved:!!r[9],inList:!!r[10],am:r[11]||""}})}}
+(function(){try{var c=JSON.parse(localStorage.getItem(BKEY)||"null");if(c&&c.t&&c.k===(TOKEN?"in":"out"))B=bPrep(c.d)}catch(e){}})();
+function bLoad(force){
+  if(!force&&B&&Date.now()-BT<20000)return Promise.resolve(B);
+  if(!BP)BP=netGet("action=bundle").then(function(d){B=bPrep(d);BT=Date.now();BP=null;
+    try{localStorage.setItem(BKEY,JSON.stringify({t:BT,k:TOKEN?"in":"out",d:d}))}catch(e){}return B},function(e){BP=null;throw e});
+  if(!force&&B){BP.then(function(){autoRefresh(true)},function(){});return Promise.resolve(B)}   // show saved data now, refresh behind
+  return BP}
+function bReset(){B=null;BT=0;try{localStorage.removeItem(BKEY)}catch(e){}}
+function nrm(v){return String(v==null?"":v).replace(/[\s\u00A0]+/g," ").trim().toLowerCase()}
+function cnt(k,x){if(x.inList){k.total++;if(!x.answer)k.pending++}if(x.sus){k.susTotal++;if(!x.resolved&&!x.called)k.sus++}}
+function stt(k,x){if(x.inList){k.total++;if(x.answer)k.done++}if(x.sus){k.susTotal++;if(x.resolved||x.called)k.susDone++}}
+function mineSet(){var l=B.login;if(!l||l.all||!l.mine)return null;var m={};l.mine.forEach(function(n){m[n]=1});return m}
+function isMine(set,x){return !set||!!set[nrm(x.am)]}
+function byPend(a,b){return((b.total-b.done)+(b.susTotal-b.susDone))-((a.total-a.done)+(a.susTotal-a.susDone))}
+function awbList(dc,fe){return B.rows.filter(function(x){return x.dc===dc&&x.fe===fe}).sort(function(a,b){return(b.sus?1:0)-(a.sus?1:0)})
+  .map(function(x){return{awb:x.awb,reason:x.reason,att:x.att,answer:x.answer,sus:x.sus,susReason:x.susReason,called:x.called,resolved:x.resolved,inList:x.inList}})}
+function local(a,p){var rows=B.rows,o={};
+  if(a==="init"){rows.forEach(function(x){cnt(o[x.dc]||(o[x.dc]={dc:x.dc,pending:0,total:0,sus:0,susTotal:0}),x)});
+    return{date:B.date,reasons:B.reasons,dcs:Object.keys(o).sort().map(function(k){return o[k]})}}
+  if(a==="riders"){rows.forEach(function(x){if(x.dc===p.dc)cnt(o[x.fe]||(o[x.fe]={fe:x.fe,pending:0,total:0,sus:0,susTotal:0}),x)});
+    return Object.keys(o).sort().map(function(k){return o[k]})}
+  if(a==="awbs"||a==="centerAwbs")return awbList(p.dc,p.fe);
+  if(a==="undelSummary"){var t={total:0,done:0,susTotal:0,susDone:0,res:{}};
+    rows.forEach(function(x){if(x.sus){t.susTotal++;if(x.resolved||x.called)t.susDone++}if(!x.inList)return;t.total++;
+      var k=o[x.dc]||(o[x.dc]={dc:x.dc,total:0,done:0});k.total++;if(x.answer){t.done++;k.done++;t.res[x.answer]=(t.res[x.answer]||0)+1}});
+    return{date:B.date,total:t.total,done:t.done,susTotal:t.susTotal,susDone:t.susDone,results:t.res,
+      dcs:Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return(b.total-b.done)-(a.total-a.done)})}}
+  var set=mineSet(),all=!!(B.login&&B.login.all);
+  if(a==="amSummary"){rows.forEach(function(x){var n=x.am||"Not mapped";var k=o[n]||(o[n]={am:n,dcs:{},total:0,done:0,susTotal:0,susDone:0});k.dcs[x.dc]=1;stt(k,x)});
+    var l=Object.keys(o).map(function(n){var k=o[n];k.dcs=Object.keys(k.dcs).length;k.me=!!(set&&set[nrm(n)]);return k});
+    function sc(k){var t=k.total+k.susTotal;return t?(k.done+k.susDone)/t:0}
+    l.sort(function(a,b){return sc(b)-sc(a)||(b.total+b.susTotal)-(a.total+a.susTotal)});return{all:all,ams:l}}
+  if(a==="centers"){rows.forEach(function(x){if(!isMine(set,x))return;var k=o[x.dc]||(o[x.dc]={dc:x.dc,am:x.am,total:0,done:0,susTotal:0,susDone:0});if(!k.am&&x.am)k.am=x.am;stt(k,x)});
+    return{date:B.date,all:all,dcs:Object.keys(o).map(function(k){return o[k]}).sort(byPend)}}
+  if(a==="centerRiders"){rows.forEach(function(x){if(x.dc===p.dc&&isMine(set,x))stt(o[x.fe]||(o[x.fe]={fe:x.fe,total:0,done:0,susTotal:0,susDone:0}),x)});
+    return Object.keys(o).map(function(k){return o[k]}).sort(byPend)}}
+var LOCAL={init:1,riders:1,awbs:1,undelSummary:1,amSummary:1,centers:1,centerRiders:1,centerAwbs:1};
+function get(q){var p={};q.split("&").forEach(function(kv){var i=kv.indexOf("=");p[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1))});
+  if(!LOCAL[p.action])return netGet(q);
+  if(p.action!=="init"&&p.action!=="riders"&&p.action!=="awbs"&&!(B&&B.login))return bLoad(true).then(function(){return local(p.action,p)});
+  return bLoad(false).then(function(){return local(p.action,p)})}
 function post(o){if(TOKEN&&!o.token)o.token=TOKEN;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(chk)}
 function has(m){return ME.modules.indexOf(m)>-1}
 
@@ -522,7 +608,7 @@ function push(){try{history.pushState({t:Date.now()},"")}catch(e){}}
 function updBar(){var t="Latent Ops",sub="";
   if(VIEW==="home"){sub=ME.name?greet()+", "+ME.name.split(" ")[0]:"LM operations"}
   else if(VIEW==="undel"){t=FE||(CUR?"DC "+CUR:"UNDEL calling");sub=FE&&CUR?"DC "+CUR:"Update calling results"}
-  else if(VIEW==="centers"){t=C.fe||C.dc||"Centers";sub=C.fe?"DC "+C.dc:(C.dc?"Riders":(C.all?"All centers":"My centers"))}
+  else if(VIEW==="centers"){t=C.fe||C.dc||C.am||"Centers";sub=C.fe?"DC "+C.dc:(C.dc?"Riders":(C.am?"AM centers":(C.all?"All AMs":"My centers")))}
   else if(VIEW==="leads"){t="Partner leads";sub=ME.name||""}
   else if(VIEW==="acct"){t="Account"}
   $("ttl").textContent=t;$("sub").textContent=sub;
@@ -530,6 +616,7 @@ function updBar(){var t="Latent Ops",sub="";
 function goBack(){
   if(VIEW==="centers"&&C.fe){C.fe="";cDraw()}
   else if(VIEW==="centers"&&C.dc){C.dc="";cDraw()}
+  else if(VIEW==="centers"&&C.am&&C.all){C.am="";cDraw()}
   else if(VIEW==="undel"&&FE){FE="";$("awbs").innerHTML="";$("uBar").classList.add("hide");drawRiders()}
   else if(VIEW!=="home"){go("home")}
   else{history.back();return}
@@ -537,10 +624,10 @@ function goBack(){
 window.addEventListener("popstate",function(){NAV_SKIP=true;try{goBack()}finally{NAV_SKIP=false}});
 $("backBtn").onclick=function(){history.back()};
 $("gq").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var q=this.value.trim().toUpperCase();if(!q)return;this.blur();
-  if(has("CENTERS")){C.dc="";C.fe="";$("cq").value=q;go("centers")}else{go("undel");$("dc").value=q;pickDc()}});
+  if(has("CENTERS")){C.am="";C.dc="";C.fe="";$("cq").value=q;go("centers")}else{go("undel");$("dc").value=q;pickDc()}});
 
 // ---------- user ----------
-function setUser(u){if(u&&u.token){TOKEN=u.token;store("loToken",TOKEN)}if(!u){TOKEN="";store("loToken",null);ME={name:"",modules:["UNDEL"]}}else ME={name:u.name,modules:u.modules};
+function setUser(u){if((u&&u.token)||(!u&&TOKEN))bReset();if(u&&u.token){TOKEN=u.token;store("loToken",TOKEN)}if(!u){TOKEN="";store("loToken",null);ME={name:"",modules:["UNDEL"]}}else ME={name:u.name,modules:u.modules};
   $("hello").textContent=ME.name?greet()+", "+ME.name.split(" ")[0]:greet();$("sub").textContent=ME.name?ME.name:"LM operations";
   if((!has("LEADS")&&VIEW==="leads")||(!has("CENTERS")&&VIEW==="centers"))VIEW="home";drawTabs();drawAcct();updBar();if(VIEW==="home")loadHome()}
 function drawAcct(){$("loginCard").classList.toggle("hide",!!ME.name);$("meCard").classList.toggle("hide",!ME.name);
@@ -579,7 +666,7 @@ function drawQa(){var q=$("qa");q.innerHTML="";
   [["UNDEL","phone","c1","UNDEL calling","undel"],["CENTERS","grid","c2","Centers","centers"],["LEADS","users","c3","Leads","leads"],["ACCT","user","c4","Account","acct"]].forEach(function(x){
     var ok=x[0]==="ACCT"||has(x[0]);var b=el("button",ok?"":"lock");var c=el("span","ci "+x[2]);c.innerHTML=svg(ok?x[1]:"lock");b.appendChild(c);b.appendChild(el("span",null,x[3]));
     b.onclick=function(){go(ok?x[4]:"acct")};q.appendChild(b)})}
-$("seeDcs").onclick=function(e){e.preventDefault();C.dc="";C.fe="";$("cq").value="";go("centers")};
+$("seeDcs").onclick=function(e){e.preventDefault();C.am="";C.dc="";C.fe="";$("cq").value="";go("centers")};
 
 function pcCls(p){return p>=80?"g":p>=50?"a":"r"}
 function drawAms(r){var L=$("amList");L.innerHTML="";$("amTitle").textContent="AM leaderboard ("+r.ams.length+")";
@@ -592,7 +679,7 @@ function drawAms(r){var L=$("amList");L.innerHTML="";$("amTitle").textContent="A
     var bs=st.querySelectorAll("b");bs[0].textContent=a.done+"/"+a.total;bs[1].textContent=a.susDone+"/"+a.susTotal;bs[2].textContent=a.dcs;mid.appendChild(st);
     var bar=el("div","lbbar");var bi=el("i");bi.style.width=p+"%";bar.appendChild(bi);mid.appendChild(bar);row.appendChild(mid);
     var pc=el("div","lbp "+pcCls(p),tot?p+"%":"–");pc.appendChild(el("small",null,(tot-dn)+" left"));row.appendChild(pc);
-    if(canTap)row.onclick=function(){C.dc="";C.fe="";$("cq").value=(r.all&&a.am!=="Not mapped")?a.am.toUpperCase():"";go("centers")};
+    if(canTap)row.onclick=function(){C.dc="";C.fe="";C.am=r.all?a.am:"";$("cq").value="";go("centers")};
     L.appendChild(row)})}
 
 $("goUndel").onclick=function(){go("undel")};$("goLogin").onclick=function(e){e.preventDefault();go("acct")};
@@ -608,9 +695,10 @@ function undelInit(keep){if(!READY)return;var i=$("dc");
 function pickDc(keepFe){setTimeout(updBar,0);var v=$("dc").value.trim().toUpperCase(),x=DCS[v],dc=x?x.dc:"";if(dc===CUR&&!keepFe)return;CUR=dc;FE="";
   $("awbs").innerHTML="";$("uBar").classList.add("hide");$("riders").innerHTML="";$("dcHint").className="fhint";
   if(!dc){$("rCard").classList.add("hide");$("dcK").classList.add("hide");$("dcHint").textContent=v?"No UNDEL today for "+v+" – check the code":"Type your DC code, e.g. L5W";return}
-  $("dc").value=dc;store("lastDc",dc);$("dcHint").className="fhint good";$("dcHint").textContent="✓ DC "+dc+(x.sus?"  ·  ⚠ "+x.sus+" suspicious AWB":"");$("rCard").classList.remove("hide");$("riders").textContent="Loading riders…";drawDcK();
+  $("dc").value=dc;store("lastDc",dc);$("dcHint").className="fhint good";$("dcHint").textContent="✓ DC "+dc+(x.sus?" – "+x.sus+" suspicious to call from Log10":"");$("rCard").classList.remove("hide");$("riders").textContent="Loading riders…";drawDcK();
   get("action=riders&dc="+encodeURIComponent(dc)).then(function(r){RIDERS=r;drawRiders();if(keepFe&&r.some(function(y){return y.fe===keepFe}))pickFe(keepFe)})}
-function drawDcK(){var d=DCS[CUR.toUpperCase()];if(!d)return;$("dcK").classList.remove("hide");$("dT").textContent=d.total;$("dU").textContent=d.total-d.pending;$("dP").textContent=d.pending}
+function drawDcK(){var d=DCS[CUR.toUpperCase()];if(!d)return;$("dcK").classList.remove("hide");$("dT").textContent=d.total;$("dU").textContent=d.total-d.pending;$("dP").textContent=d.pending;
+  var st=d.susTotal||0,sp=d.sus||0;$("dST").textContent=st;$("dSU").textContent=st-sp;$("dSP").textContent=sp}
 function drawRiders(){var b=$("riders");b.innerHTML="";RIDERS.forEach(function(x){var c=el("button","rchip"+(x.pending?"":" zero")+(x.fe===FE?" on":""),x.fe);if(x.total||!x.sus)c.appendChild(el("small",null,String(x.pending)));if(x.sus)c.appendChild(el("small","sb","⚠ "+x.sus));c.onclick=function(){if(!FE)push();pickFe(x.fe)};b.appendChild(c)})};var _dr=drawRiders;drawRiders=function(){_dr();updBar()};
 function pickFe(fe,silent){FE=fe;drawRiders();if(!silent)$("awbs").innerHTML="<div class='card empty'>Loading AWBs…</div>";
   get("action=awbs&dc="+encodeURIComponent(CUR)+"&fe="+encodeURIComponent(fe)).then(function(a){var L=$("awbs");L.innerHTML="";
@@ -622,58 +710,89 @@ function pickFe(fe,silent){FE=fe;drawRiders();if(!silent)$("awbs").innerHTML="<d
         if(x.resolved||x.called){c.className="awb susok";c.appendChild(el("span","susTag ok",x.resolved?"✓ RESOLVED IN LOG10":"✓ CALLED FROM LOG10"));
           var k=el("div","susNote ok");if(why)k.appendChild(el("span","why","Suspicious reason: "+why));
           k.appendChild(document.createTextNode(x.resolved?"This suspicious shipment is resolved in Log10. Nothing more to do.":"Call made from Log10. Waiting for Log10 to mark it resolved."));
-          c.appendChild(k);L.appendChild(c);return}
+          c.appendChild(k);if(!x.inList){L.appendChild(c);return}}
+        else{
         c.appendChild(el("span","susTag","SUSPICIOUS"));var n=el("div","susNote");
         n.innerHTML=(why?"<span class='why'></span>":"")+"<b>Call from Log10 only.</b><br>Go to <span class='path'>Log10 → POD → POD Audit → Suspicious</span><br>Check the rider name and call from the <b>Suspicious</b> tab only – <b>not from Tracking</b>.";
         if(why)n.querySelector(".why").textContent="Suspicious reason: "+why;
-        c.appendChild(n);L.appendChild(c);return}
+        c.appendChild(n);if(!x.inList){L.appendChild(c);return}}
+        var pk=el("div","susPick");pk.appendChild(el("label",null,"Also in UNDEL ("+(x.reason||"-")+", attempts "+(x.att||"-")+") – after calling, pick the result"));c.appendChild(pk);
+        var s2=el("select");s2.dataset.awb=x.awb;s2.dataset.old=x.answer||"";var o2=el("option",null,"-- select calling result --");o2.value="";s2.appendChild(o2);
+        R.forEach(function(r){var p=el("option",null,r);p.value=r;s2.appendChild(p)});if(x.answer&&R.indexOf(x.answer)<0){var q2=el("option",null,x.answer);q2.value=x.answer;s2.appendChild(q2)}
+        s2.value=x.answer||"";s2.onchange=uCount;pk.appendChild(s2);L.appendChild(c);return}
       var m=el("div","meta");m.appendChild(el("span","tag",x.reason||"-"));m.appendChild(document.createTextNode("  Attempts: "+(x.att||"-")));c.appendChild(m);
       var s=el("select");s.dataset.awb=x.awb;s.dataset.old=x.answer||"";var o=el("option",null,"-- select calling result --");o.value="";s.appendChild(o);
       R.forEach(function(r){var p=el("option",null,r);p.value=r;s.appendChild(p)});if(x.answer&&R.indexOf(x.answer)<0){var q=el("option",null,x.answer);q.value=x.answer;s.appendChild(q)}
       s.value=x.answer||"";s.onchange=uCount;c.appendChild(s);L.appendChild(c)});
-    $("uBar").classList.toggle("hide",!a.some(function(x){return !x.sus}));uCount();if(!silent)h.scrollIntoView({behavior:"smooth",block:"start"})})}
+    $("uBar").classList.toggle("hide",!a.some(function(x){return !x.sus||x.inList}));uCount();if(!silent)h.scrollIntoView({behavior:"smooth",block:"start"})})}
 function uCount(){var n=0;document.querySelectorAll("#awbs select").forEach(function(s){if(s.value&&s.value!==s.dataset.old)n++});
   $("uMsg").className="";$("uMsg").textContent=n?n+" change(s) not saved":"Pick a result for each AWB";$("uSave").disabled=!n}
 function copy(t,b){var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)};
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else ok()}
 $("dc").addEventListener("input",function(){pickDc()});$("dc").addEventListener("change",function(){pickDc()});
 $("uSave").onclick=function(){var ans={},fresh=0;document.querySelectorAll("#awbs select").forEach(function(s){if(s.value&&s.value!==s.dataset.old){ans[s.dataset.awb]=s.value;if(!s.dataset.old)fresh++}});
-  var b=this;b.disabled=true;b.textContent="Saving…";
-  post({action:"save",dc:CUR,fe:FE,answers:ans}).then(function(d){b.textContent="Save";
-    document.querySelectorAll("#awbs select").forEach(function(s){if(s.value){s.dataset.old=s.value;s.parentNode.className="awb done"}});
-    RIDERS.forEach(function(x){if(x.fe===FE)x.pending=Math.max(0,x.pending-fresh)});var d0=DCS[CUR.toUpperCase()];if(d0)d0.pending=Math.max(0,d0.pending-fresh);
-    drawRiders();drawDcK();$("uMsg").className="ok";$("uMsg").textContent="✓ Saved "+d.saved+". Thank you!";toast("Saved "+d.saved)})
-  .catch(function(e){b.disabled=false;b.textContent="Save";$("uMsg").className="err";$("uMsg").textContent="Not saved – try again"})};
+  var b=this,n=Object.keys(ans).length,dc=CUR,fe=FE,prev={};b.disabled=true;
+  // show it as saved right away; the sheet is updated in the background
+  document.querySelectorAll("#awbs select").forEach(function(s){if(s.value&&ans[s.dataset.awb]){prev[s.dataset.awb]=s.dataset.old;s.dataset.old=s.value;if(!s.closest(".sus"))s.closest(".awb").className="awb done"}});
+  if(B)B.rows.forEach(function(x){if(x.dc===dc&&ans[x.awb])x.answer=ans[x.awb]});
+  RIDERS.forEach(function(x){if(x.fe===fe)x.pending=Math.max(0,x.pending-fresh)});var d0=DCS[dc.toUpperCase()];if(d0)d0.pending=Math.max(0,d0.pending-fresh);
+  drawRiders();drawDcK();$("uMsg").className="ok";$("uMsg").textContent="✓ Saved "+n+". Thank you!";toast("Saved "+n);
+  post({action:"save",dc:dc,fe:fe,answers:ans}).then(function(){BT=0})
+  .catch(function(){Object.keys(prev).forEach(function(k){var s=document.querySelector('#awbs select[data-awb="'+k+'"]');if(s)s.dataset.old=prev[k]||""});
+    if(B)B.rows.forEach(function(x){if(x.dc===dc&&k_in(prev,x.awb))x.answer=prev[x.awb]||""});uCount();
+    $("uMsg").className="err";$("uMsg").textContent="Not saved – no internet. Tap Save again.";toast("Not saved – try again")})};
+function k_in(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 
 // ---------- CENTERS ----------
-var C={dc:"",fe:"",dcs:[],riders:[],awbs:[],all:false};
+var C={am:"",dc:"",fe:"",dcs:[],riders:[],awbs:[],all:false};
 function pct(d,t){return t?Math.round(d/t*100):0}
-function cCrumb(){var b=$("crumb");b.innerHTML="";var home=el("button",null,"All centers");home.onclick=function(){C.dc="";C.fe="";cDraw()};b.appendChild(home);
+function sum(list){var t={total:0,done:0,susTotal:0,susDone:0};list.forEach(function(x){t.total+=x.total;t.done+=x.done;t.susTotal+=x.susTotal||0;t.susDone+=x.susDone||0});return t}
+function cCrumb(){var b=$("crumb");b.innerHTML="";var top=el("button",null,C.all?"All AMs":"My centers");top.onclick=function(){C.am="";C.dc="";C.fe="";cDraw()};b.appendChild(top);
+  if(C.am&&C.all){b.appendChild(el("span","sep","›"));var a=el("button",null,C.am.split(" ")[0]);a.onclick=function(){C.dc="";C.fe="";cDraw()};b.appendChild(a)}
   if(C.dc){b.appendChild(el("span","sep","›"));var d=el("button",null,C.dc);d.onclick=function(){C.fe="";cDraw()};b.appendChild(d)}
   if(C.fe){b.appendChild(el("span","sep","›"));b.appendChild(el("b",null,C.fe))}}
-function cKpi(list){var t=0,d=0;list.forEach(function(x){t+=x.total;d+=x.done});$("cT").textContent=t;$("cU").textContent=d;$("cP").textContent=t-d}
-function cCard(title,sub,x,onclick){var b=el("button","ccard");var t=el("div","t");t.appendChild(el("b",null,title));if(sub)t.appendChild(el("small",null,sub));t.appendChild(el("span","go","›"));b.appendChild(t);
-  var tr=el("div","track");var i1=el("i","d");i1.style.width=pct(x.done,x.total)+"%";var i2=el("i","p");i2.style.width=(100-pct(x.done,x.total))+"%";tr.appendChild(i1);tr.appendChild(i2);b.appendChild(tr);
-  var st=el("div","cstats");st.appendChild(el("span","cs p","Pending "+(x.total-x.done)));st.appendChild(el("span","cs d","Called "+x.done+" / "+x.total));
-  if(x.susTotal){var sp=x.susTotal-x.susDone;st.appendChild(el("span","cs "+(sp?"s":"sd"),sp?"⚠ Suspicious "+sp+" pending":"Suspicious all done ✓"))}
-  b.appendChild(st);b.onclick=onclick;return b}
-function cOpen(force){if(!READY||!has("CENTERS"))return;$("cList").innerHTML="<div class='empty'>Loading…</div>";
-  get("action=centers").then(function(r){C.dcs=r.dcs;C.all=r.all;if(force&&C.dc){var d=C.dc,f=C.fe;C.dc="";cPickDc(d,f)}else cDraw()}).catch(function(){$("cList").innerHTML="<div class='empty'>Could not load – tap ⟳</div>"})}
-function cPickDc(dc,fe){C.dc=dc;C.fe="";$("cList").innerHTML="<div class='empty'>Loading riders…</div>";cCrumb();
+function cKpi(t,scope){$("cScope").textContent=scope;$("cT").textContent=t.total;$("cU").textContent=t.done;$("cP").textContent=t.total-t.done;
+  $("cST").textContent=t.susTotal;$("cSU").textContent=t.susDone;$("cSP").textContent=t.susTotal-t.susDone}
+function pendTxt(x){var n=(x.total-x.done)+((x.susTotal||0)-(x.susDone||0));return n?n+" pending":"All calls done"}
+function cCard(title,sub,x,onclick,kind){var b=el("button","ccard");
+  var tot=x.total+(x.susTotal||0),dn=x.done+(x.susDone||0),p=pct(dn,tot);
+  var h=el("div","ch");var ini=kind==="dc"?title:String(title).split(" ").filter(Boolean).map(function(w){return w[0]}).slice(0,2).join("").toUpperCase();
+  h.appendChild(el("span","av3 "+(kind||""),ini));
+  var t=el("div","cht");t.appendChild(el("b",null,title));if(sub)t.appendChild(el("small",null,sub));h.appendChild(t);
+  var pc=el("div","cpc "+(tot?pcCls(p):"n"),tot?p+"%":"–");pc.appendChild(el("small",null,"calls done"));h.appendChild(pc);
+  h.appendChild(el("span","chev","›"));b.appendChild(h);
+  var g=el("div","cb");
+  function line(lbl,dot,tt,dd,cls){var l=el("span","lbl");l.innerHTML="<span class='dot "+dot+"'></span>";l.appendChild(document.createTextNode(lbl));g.appendChild(l);
+    var bt=el("div","bt");var i=el("i",cls);i.style.width=pct(dd,tt)+"%";bt.appendChild(i);g.appendChild(bt);
+    g.appendChild(el("span","ct",tt?dd+"/"+tt:"–"));var pn=tt-dd;
+    g.appendChild(el("span","cpend "+(!tt?"":pn?(dot==="r"?"r":"a"):"ok"),!tt?"":pn?pn+" pending":"✓ done"))}
+  line("UNDEL","b",x.total,x.done,"u");line("Suspicious","r",x.susTotal||0,x.susDone||0,"s");b.appendChild(g);b.onclick=onclick;return b}
+function cOpen(force){if(!READY||!has("CENTERS"))return;if(!C.dcs.length)$("cList").innerHTML="<div class='empty'>Loading…</div>";
+  get("action=centers").then(function(r){C.dcs=r.dcs;C.all=r.all;if(force&&C.dc){var d=C.dc,f=C.fe;cPickDc(d,f)}else cDraw()}).catch(function(){$("cList").innerHTML="<div class='empty'>Could not load – tap refresh</div>"})}
+function cPickDc(dc,fe){C.dc=dc;C.fe="";cCrumb();
   get("action=centerRiders&dc="+encodeURIComponent(dc)).then(function(r){C.riders=r;if(fe)cPickFe(fe);else cDraw()})}
-function cPickFe(fe){C.fe=fe;$("cList").innerHTML="<div class='empty'>Loading AWBs…</div>";cCrumb();
+function cPickFe(fe){C.fe=fe;cCrumb();
   get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(fe)).then(function(a){C.awbs=a;cDraw()})}
+function amGroups(){var g={};C.dcs.forEach(function(d){var n=d.am||"Not mapped";var k=g[n]||(g[n]={am:n,dcs:0,total:0,done:0,susTotal:0,susDone:0});k.dcs++;k.total+=d.total;k.done+=d.done;k.susTotal+=d.susTotal||0;k.susDone+=d.susDone||0});
+  return Object.keys(g).map(function(k){return g[k]}).sort(byPend)}
 function cDraw(){cCrumb();updBar();var L=$("cList"),q=$("cq").value.trim().toUpperCase();L.innerHTML="";$("cHead").classList.toggle("hide",!!C.fe);
-  if(!C.dc){$("cq").placeholder="Search DC or AM";var list=C.dcs.filter(function(x){return !q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1});cKpi(list);
+  if(!C.dc){
+    var showAms=C.all&&!C.am&&!q;
+    var list=C.dcs.filter(function(x){return(!C.am||(x.am||"Not mapped")===C.am)&&(!q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1)});
+    cKpi(sum(list),C.am?C.am.split(" ")[0]+"'s centers":(C.all?(q?"Search result":"All AMs"):"My centers"));
+    $("cq").placeholder=showAms?"Search DC or AM":"Search DC";
     if(!list.length){L.innerHTML="<div class='empty'>"+(C.dcs.length?"No DC found":"No centers mapped to your name yet")+"</div>";return}
-    list.forEach(function(x){L.appendChild(cCard(x.dc,C.all?x.am:"",x,function(){$("cq").value="";push();cPickDc(x.dc)}))});return}
-  if(!C.fe){cKpi(C.riders);$("cq").placeholder="Search rider";var rl=C.riders.filter(function(x){return !q||x.fe.toUpperCase().indexOf(q)>-1});
-    rl.forEach(function(x){L.appendChild(cCard(x.fe,"",x,function(){$("cq").value="";push();cPickFe(x.fe)}))});if(!rl.length)L.innerHTML="<div class='empty'>No rider found</div>";return}
+    if(showAms){amGroups().forEach(function(a){L.appendChild(cCard(a.am,a.dcs+" DC"+(a.dcs>1?"s":"")+" · "+pendTxt(a),a,function(){push();C.am=a.am;cDraw();window.scrollTo(0,0)},"am"))});return}
+    list.forEach(function(x){L.appendChild(cCard(x.dc,((C.all&&!C.am)?x.am+" · ":"")+pendTxt(x),x,function(){$("cq").value="";push();cPickDc(x.dc)},"dc"))});return}
+  if(!C.fe){cKpi(sum(C.riders),"DC "+C.dc);$("cq").placeholder="Search rider";var rl=C.riders.filter(function(x){return !q||x.fe.toUpperCase().indexOf(q)>-1});
+    rl.forEach(function(x){L.appendChild(cCard(x.fe,pendTxt(x),x,function(){$("cq").value="";push();cPickFe(x.fe)},"fe"))});if(!rl.length)L.innerHTML="<div class='empty'>No rider found</div>";return}
   var h=el("div","eyebrow",C.fe+" – "+C.awbs.length+" AWB");L.appendChild(h);
   C.awbs.forEach(function(x){var c=el("div","awb");var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));var cp=el("button","cp","Copy");cp.onclick=function(){copy(x.awb,cp)};top.appendChild(cp);c.appendChild(top);
     if(x.sus){var why=x.susReason?String(x.susReason).replace(/_/g," ").toLowerCase().replace(/^./,function(m){return m.toUpperCase()}):"Suspicious";
       var ok=x.resolved||x.called;c.className="awb "+(ok?"susok":"sus");c.appendChild(el("span","susTag"+(ok?" ok":""),ok?(x.resolved?"✓ RESOLVED IN LOG10":"✓ CALLED FROM LOG10"):"SUSPICIOUS – NOT CALLED"));
-      c.appendChild(el("div","meta","Reason: "+why));L.appendChild(c);return}
+      c.appendChild(el("div","meta","Reason: "+why));
+      if(x.inList)c.appendChild(el("div","stat "+(x.answer?"ok":"pend"),x.answer?"✓ UNDEL call – "+x.answer:"UNDEL call pending"));
+      L.appendChild(c);return}
     var m=el("div","meta");m.appendChild(el("span","tag",x.reason||"-"));m.appendChild(document.createTextNode("  Attempts: "+(x.att||"-")));c.appendChild(m);
     if(x.answer){c.className="awb done";c.appendChild(el("div","stat ok","✓ Called – "+x.answer))}else c.appendChild(el("div","stat pend","Pending – not called yet"));
     L.appendChild(c)})}
@@ -768,9 +887,10 @@ function uSilent(){if(uDirty())return;
     (d.dcs||[]).forEach(function(x){DCS[x.dc.toUpperCase()]=x;var o=el("option");o.value=x.dc;o.label=x.pending+" pending";L.appendChild(o)});
     if(!CUR)return;drawDcK();return get("action=riders&dc="+encodeURIComponent(CUR)).then(function(r){RIDERS=r;drawRiders();if(FE&&!uDirty())pickFe(FE,true)})})}
 var busy=false;
-function autoRefresh(){if(busy||document.hidden||!READY)return;var p=null;busy=true;
-  try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent()}catch(e){}
-  Promise.resolve(p).then(stamp,function(){}).then(function(){busy=false})}
+function autoRefresh(have){if(busy||document.hidden||!READY)return;busy=true;
+  (have?Promise.resolve():bLoad(true)).then(function(){var p=null;
+    try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent()}catch(e){}
+    return p}).then(stamp,function(){}).then(function(){busy=false})}
 setInterval(autoRefresh,60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)autoRefresh()});
 
