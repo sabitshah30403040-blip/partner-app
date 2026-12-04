@@ -1110,7 +1110,10 @@ function stDone(x,k){return stg(k).ix.every(function(i){return x.steps[i]==="don
 function sdIn(x){return !!String(x.sdr||"").trim()||x.steps[3]==="done"||x.steps[4]==="done"}
 // who belongs to a stage tab (not live): Leads = SD not received yet;
 // Pre = SD received; Post = SD received and (Pre complete or any Post step started)
-function stIn(x,k){if(x.stage==="Live")return k==="fin";
+// a DC already in New onboarding Tracking (Can go live) or Live is NOT counted in Leads / Pre / Post
+function inNOT(x){var dc=String(x.dc||"").trim().toUpperCase();if(!dc)return false;
+  if(!OBD._not){OBD._not={};(OBD.live||[]).forEach(function(y){var d=String(y.dc||"").trim().toUpperCase();if(d)OBD._not[d]=1})}return !!OBD._not[dc]}
+function stIn(x,k){if(x.stage==="Live")return k==="fin";if(inNOT(x))return k==="cgl";
   if(k==="sel")return !sdIn(x);
   if(k==="pre")return sdIn(x);
   if(k==="post")return sdIn(x)&&(stDone(x,"pre")||stg("post").ix.some(function(i){return x.steps[i]==="done"}));
