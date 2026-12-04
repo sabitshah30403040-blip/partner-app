@@ -482,10 +482,14 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stc1 em.sdamt{flex:0 0 auto;margin-left:auto;font-style:normal;font-weight:500;font-size:13px;color:#0B6F69;background:#E6F6F4;border-radius:4px;padding:1px 7px;white-space:nowrap}
 .wkchips{display:flex;flex-wrap:wrap;gap:6px}.wkchips span{font-size:12px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:3px 10px;font-weight:500}
 .stf.lv{grid-template-columns:44px 1fr 60px 52px 92px}.hl2{font-size:11px;text-align:center;border-radius:10px;padding:2px 6px;color:var(--muted)}.hl2.r{background:#FDECEA;color:#B3261E}.hl2.y{background:#FFF6DC;color:#8A5A00}.hl2.g{background:var(--okbg);color:var(--ok)}
-#obseg{grid-template-columns:repeat(4,1fr)}#obseg button{font-size:12.5px;white-space:nowrap}
+#obseg{grid-template-columns:repeat(5,1fr)}#obseg button{font-size:11.5px;white-space:nowrap;padding-left:0;padding-right:0}
 .cgtog{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.cgtog button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 8px;text-align:left;font:inherit;cursor:pointer}
 .cgtog button b{display:block;font-size:22px;font-weight:500;color:#B3261E}.cgtog button span{font-size:12.5px;font-weight:500;color:var(--ink)}.cgtog button.on{border:2px solid #0C9A93;background:#F2FBFA}
 .str.cg{grid-template-columns:1fr 70px 90px}.str b.a{color:#0B6F69;font-size:13px}
+.ptag.dn{margin-top:4px}.ptag.dn span{background:#E8F6EE;color:#12753D}
+.rjw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.rjb,.rjn{border:1px solid #F3B9B4;background:#fff;color:#B3261E;border-radius:6px;padding:5px 12px;font:500 12.5px var(--f);cursor:pointer}
+.rjn{border-color:var(--line);color:var(--ink)}.rjc{border:0;background:#B3261E;color:#fff;border-radius:6px;padding:6px 12px;font:500 12.5px var(--f);cursor:pointer}
+.rjs{font:13px var(--f);padding:5px 6px;border:1px solid var(--line);border-radius:6px;max-width:170px}.rjcard .rjn{margin-top:8px}.rjinfo{font-size:12px;color:#B3261E;margin-top:4px}
 </style>
 </head>
 <body>
@@ -584,7 +588,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 
 <!-- ONBOARDING -->
 <section class="view" id="v-onboard">
-  <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Can go live</button></div>
+  <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Can go live</button><button data-s="rej">Rejected</button></div>
   <div id="obBody"><div class="empty">Loading…</div></div>
 </section>
 
@@ -983,7 +987,11 @@ function obLoad(force){if(!force&&OBD&&Date.now()-OBT<60000)return Promise.resol
   return netGet("action=onboard").then(function(d){OBD=obFixLive(d);OBT=Date.now();return d})}
 // LIVE = New onboarding Tracking, column V "Live Week (Week Num)" has a week -> live in that week.
 function obWeek(v){var m=String(v||"").match(/\d+/);return m?m[0]:""}
-function obFixLive(d){var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
+function obRejKey(name,pin){return String(name||"").replace(/[\s\u00A0]+/g," ").trim().toLowerCase()+"|"+String(pin||"").replace(/\D/g,"")}
+function obApplyRej(d){var rk={};(d.appRejected||[]).forEach(function(r){rk[r.key]=r});d.rejList=[];
+  d.partners=(d.partners||[]).filter(function(x){var r=rk[obRejKey(x.name,x.pin)];if(r){r.p=x;d.rejList.push(r);return false}return true});
+  (d.appRejected||[]).forEach(function(r){if(!r.p)d.rejList.push(r)});return d}
+function obFixLive(d){obApplyRej(d);var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
   (d.partners||[]).forEach(function(x){var w=wk[String(x.dc||"").trim().toUpperCase()];
     if(w){x.stage="Live";x.liveWk=w}else if(x.stage==="Live"){x.stage=/complete/i.test(String(x.pend||""))?"Ready":"In process";x.liveWk=""}});
   return d}
@@ -1016,6 +1024,7 @@ function obRow(x){var r=el("div","pr2");r.appendChild(el("span","av3 dc",x.dc||"
   var m=el("div");m.appendChild(el("b",null,x.name));m.appendChild(el("small",null,[OBS.am?"":x.am,(x.city||"")+(x.pin?" "+x.pin:"")].filter(Boolean).join(" · ")));
   var pg=el("div","prog2"),pi=el("i");pi.style.width=(obDone(x)/OBD.steps.length*100)+"%";pg.appendChild(pi);m.appendChild(pg);r.appendChild(m);
   var pi3=obPendIn(x);if(pi3.length){var tg=el("div","ptag");tg.appendChild(el("em",null,"Pending:"));pi3.forEach(function(i){tg.appendChild(el("span",OBS.ps===i?"hit":"",OBD.steps[i]))});m.appendChild(tg)}
+  if(x.stage!=="Live"){var ixAll=[];var rr=PRANK[obPart(x)];PARTS.slice(0,Math.min(rr,2)+1).forEach(function(z){ixAll=ixAll.concat(z.ix)});doneTags(m,ixAll,x)}
   var p=el("div","pp"),lab=obLabel(x),d=obDays(x);
   var cls=x.stage==="Live"?"g":(x.stage==="Ready"?"b":(d!=null&&d>10?"r":"y"));
   var pt=obPart(x);p.appendChild(el("span",pt==="live"?"g":(pi3.length?(d!=null&&d>10?"r":"y"):"b"),pt==="live"?"Live wk "+x.liveWk:(pi3.length?pi3.length+" pending":"Make live")));
@@ -1148,7 +1157,7 @@ function obStageView(list){var B=$("obBody");B.className="one";OBS.tab=OBS.tab||
   var g={};L.forEach(function(x){(g[x.am]=g[x.am]||[]).push(x)});
   Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}).forEach(function(am){if(!OBS.am){var gh=el("div","amgrp");gh.appendChild(el("b",null,am));gh.appendChild(el("span",null,String(g[am].length)));cs.appendChild(gh)}
     g[am].forEach(function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));var d=obDays(x);if(d!=null)t1.appendChild(el("em",d>10?"r":"",d+"d"));c.appendChild(t1);
-      var tg=el("div","ptag");tg.appendChild(el("em",null,OBS.tab==="sel"&&!stPend(x,"sel").length?"Waiting for SD":"Pending:"));stPend(x,OBS.tab).forEach(function(i){tg.appendChild(el("span",OBS.ps===i?"hit":"",OBD.steps[i]))});c.appendChild(tg);
+      var tg=el("div","ptag");tg.appendChild(el("em",null,OBS.tab==="sel"&&!stPend(x,"sel").length?"Waiting for SD":"Pending:"));stPend(x,OBS.tab).forEach(function(i){tg.appendChild(el("span",OBS.ps===i?"hit":"",OBD.steps[i]))});if(stPend(x,OBS.tab).length)c.appendChild(tg);doneTags(c,stg(OBS.tab).ix,x);if(OBS.tab==="sel")obRejBtn(c,x);
       c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};cs.appendChild(c)})});
   B.appendChild(cs);
   if(!OBS.am&&OBD.all)B.appendChild(obStageAms(list))}
@@ -1240,7 +1249,27 @@ function obDraw(){if(!OBD)return;updBar();var B=$("obBody");B.innerHTML="";B.cla
     var q=el("input");q.placeholder="Search name, DC, city, pincode or AM";q.value=OBS.q;q.style.margin="10px 0 4px";q.oninput=function(){OBS.q=this.value;var bx=$("obList");bx.innerHTML="";obList(list,bx)};s.appendChild(q);
     var bx=el("div");bx.id="obList";obList(list,bx);s.appendChild(bx);B.appendChild(s);return}
   if(OBS.sub==="live"){B.className="one";B.appendChild(obLiveSec(obLiveDcs()))}
-  if(OBS.sub==="wait"){B.className="one";obWaitSec(B)}}
+  if(OBS.sub==="wait"){B.className="one";obWaitSec(B)}
+  if(OBS.sub==="rej"){B.className="one";obRejSec(B)}}
+// ----- Reject a lead (Leads tab) / Rejected tab -----
+var RJ_REASONS=["Not interested","SD not coming","Not reachable","Duplicate lead","Location not suitable","Other"];
+function obRejBtn(c,x){var w=el("div","rjw");var b=el("button","rjb","Reject");w.appendChild(b);
+  b.onclick=function(ev){ev.stopPropagation();w.innerHTML="";var sel=el("select","rjs");RJ_REASONS.forEach(function(r){var o=el("option",null,r);o.value=r;sel.appendChild(o)});
+    var ok=el("button","rjc","Confirm reject"),no=el("button","rjn","Cancel");sel.onclick=function(e){e.stopPropagation()};
+    ok.onclick=function(e){e.stopPropagation();obDoReject(x,sel.value)};no.onclick=function(e){e.stopPropagation();obDraw()};
+    w.appendChild(sel);w.appendChild(ok);w.appendChild(no)};c.appendChild(w)}
+function obDoReject(x,reason){var key=obRejKey(x.name,x.pin),r={key:key,name:x.name,pin:x.pin,am:x.am,dc:x.dc,reason:reason,by:(ME&&ME.name)||"",at:"just now",p:x};
+  OBD.partners=OBD.partners.filter(function(y){return y!==x});OBD.rejList=[r].concat(OBD.rejList||[]);OBD.appRejected=(OBD.appRejected||[]).concat([r]);obDraw();toast("Moved to Rejected");
+  post({action:"obReject",name:x.name,pin:x.pin,am:x.am,dc:x.dc,reason:reason}).catch(function(){OBD.partners.push(x);OBD.rejList=OBD.rejList.filter(function(y){return y!==r});
+    OBD.appRejected=OBD.appRejected.filter(function(y){return y!==r});obDraw();toast("Could not reject – try again")})}
+function obUndoReject(r){OBD.rejList=OBD.rejList.filter(function(y){return y!==r});OBD.appRejected=(OBD.appRejected||[]).filter(function(y){return y.key!==r.key});if(r.p)OBD.partners.push(r.p);obDraw();toast("Back in the app");
+  post({action:"obReject",undo:true,name:r.name,pin:r.pin}).catch(function(){OBD.rejList.unshift(r);if(r.p)OBD.partners=OBD.partners.filter(function(y){return y!==r.p});obDraw();toast("Could not undo – try again")})}
+function obRejSec(B){var L=(OBD.rejList||[]).filter(function(r){return !OBS.am||r.am===OBS.am});
+  var s=el("div","sec2 full stsum");s.style.borderTopColor="#B3261E";var h=el("div","sth");h.appendChild(el("b",null,"Rejected ("+L.length+")"));h.appendChild(el("small",null,"hidden from every other screen · tap Undo to bring back"));s.appendChild(h);
+  if(!L.length)s.appendChild(el("div","empty","No rejected leads"));
+  L.forEach(function(r){var c=el("div","stc rjcard");var t1=el("div","stc1");t1.appendChild(el("b",null,r.dc||"NEW"));t1.appendChild(el("span",null,r.name+(OBS.am?"":" · "+String(r.am).split(" ")[0])));c.appendChild(t1);
+    c.appendChild(el("div","rjinfo",[r.reason||"No reason",r.by?"by "+r.by:"",r.at||""].filter(Boolean).join(" · ")));
+    var u=el("button","rjn","Undo");u.onclick=function(e){e.stopPropagation();obUndoReject(r)};c.appendChild(u);s.appendChild(c)});B.appendChild(s)}
 // DCs in New onboarding Tracking WITHOUT a live week in column V
 function obAmt(v){var n=Number(String(v||"").replace(/[^0-9.]/g,""));return isNaN(n)?0:n}
 function obRs(n){return n?"₹"+Math.round(n).toLocaleString("en-IN"):"₹0"}
@@ -1249,6 +1278,7 @@ var CG_ALL=[6,7,8,9,10,11,12,13,14,15,16,17];
 function obWaitList(){var byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
   return(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
     var pend=p?CG_ALL.filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend,amt:p?obAmt(p.sdv):0}})}
+function doneTags(c,ix,x){var d=ix.filter(function(i){return x.steps[i]==="done"});if(!d.length)return;var t=el("div","ptag dn");t.appendChild(el("em",null,"Done:"));d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});c.appendChild(t)}
 function cgP(z,g){return z.pend?CG_GROUPS[g].ix.filter(function(i){return z.pend.indexOf(i)>-1}):[]}
 function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)OBS.cgs=-1;
   var tot=L.reduce(function(a,z){return a+z.amt},0),ready=L.filter(function(z){return z.pend&&!z.pend.length});
@@ -1267,7 +1297,7 @@ function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)O
   if(!LL.length)s.appendChild(el("div","empty","Nothing pending here"));
   LL.sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)||b.amt-a.amt}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,(z.p?z.p.name:"–")+(OBS.am?"":" · "+String(z.x.am).split(" ")[0])));
     t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
-    var tg2=el("div","ptag");if(!z.p)tg2.appendChild(el("em",null,"Not found in Leads sheet"));else{tg2.appendChild(el("em",null,"Pending:"));cgP(z,OBS.cg).forEach(function(i){tg2.appendChild(el("span",OBS.cgs===i?"hit":"",OBD.steps[i]))})}c.appendChild(tg2);
+    var tg2=el("div","ptag");if(!z.p)tg2.appendChild(el("em",null,"Not found in Leads sheet"));else{tg2.appendChild(el("em",null,"Pending:"));cgP(z,OBS.cg).forEach(function(i){tg2.appendChild(el("span",OBS.cgs===i?"hit":"",OBD.steps[i]))})}c.appendChild(tg2);if(z.p)doneTags(c,CG_GROUPS[OBS.cg].ix,z.p);
     if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s);
   if(!OBS.am&&OBD.all){var g={};L.forEach(function(z){var a=g[z.x.am]||(g[z.x.am]={n:0,amt:0,pre:0,post:0});a.n++;a.amt+=z.amt;if(cgP(z,"pre").length)a.pre++;if(cgP(z,"post").length)a.post++});
     var s2=el("div","sec2 full");var h2=el("div","sth");h2.appendChild(el("b",null,"Area Managers – Can go live"));h2.appendChild(el("small",null,"tap an AM"));s2.appendChild(h2);
