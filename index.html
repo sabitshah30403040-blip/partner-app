@@ -522,6 +522,10 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stc1 em.dd{flex:0 0 auto;font-style:normal;font-size:11px;color:var(--muted)}.stc1 em.dd.r{color:var(--red);font-weight:500}
 .tsec{border-left:4px solid;border-radius:0}.tsec .sth{margin:-4px -16px 8px -16px;padding:9px 16px 9px 12px;border-radius:0}.tsec.cgl{border-color:#0C9A93}.tsec.cgl .sth{background:#E6F6F4}.tsec.pre{border-color:#7B57D1}.tsec.pre .sth{background:#F1ECFC}
 .tsec.post{border-color:#1F6FE0}.tsec.post .sth{background:#E6EFFC}.tsec.lead{border-color:#D98400}.tsec.lead .sth{background:#FFF4E0}
+.stc1 em.sdamt.none{background:#F1F3F6;color:var(--muted);font-weight:400}
+.stc1 em.sdbox{flex:0 0 auto;margin-left:auto;font-style:normal;text-align:right;line-height:1.15}.stc1 em.sdbox b{display:inline-block;font-weight:500;font-size:13px;color:#0B6F69;background:#E6F6F4;border-radius:4px;padding:1px 7px}
+.stc1 em.sdbox b.none{background:#F1F3F6;color:var(--muted);font-weight:400}.stc1 em.sdbox small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.stc1 em.sdbox small.ok{color:var(--ink)}
+.stc1{align-items:flex-start!important}
 </style>
 </head>
 <body>
@@ -1034,7 +1038,8 @@ function amMatch(name,canon){var t=amToks(name);if(!t.length)return name;var bes
   return best&&!tie?best:name}
 function obFixTargets(d){var cs={};(d.partners||[]).forEach(function(x){if(x.am)cs[x.am]=1});(d.live||[]).forEach(function(y){if(y.am)cs[y.am]=1});var canon=Object.keys(cs);
   Object.keys(d.targets||{}).forEach(function(m){var o={};Object.keys(d.targets[m]).forEach(function(n){var c=amMatch(n,canon);o[c]=(o[c]||0)+d.targets[m][n]});d.targets[m]=o})}
-function obFixLive(d){obApplyRej(d);obFixTargets(d);var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
+function obFixLive(d){obApplyRej(d);obFixTargets(d);
+  (d.partners||[]).forEach(function(x){if(obAmt(x.sdv)>0&&x.steps)x.steps[5]="done"});var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
   (d.partners||[]).forEach(function(x){var w=wk[String(x.dc||"").trim().toUpperCase()];
     if(w){x.stage="Live";x.liveWk=w}else if(x.stage==="Live"){x.stage=/complete/i.test(String(x.pend||""))?"Ready":"In process";x.liveWk=""}});
   return d}
@@ -1093,7 +1098,7 @@ function obPart(x){if(x.stage==="Live")return"live";var st=x.steps||[];
   if(st[3]==="done"||PARTS[1].ix.some(function(i){return st[i]==="done"})||PARTS[0].ix.every(function(i){return st[i]==="done"}))return"pre";return"lead"}
 var PRANK={lead:0,pre:1,post:2,live:3};
 function obReached(x,k){var r=PRANK[obPart(x)];return r>=PRANK[k]&&r<3}
-function obPendIn(x){var r=PRANK[obPart(x)],ix=[];PARTS.slice(0,Math.min(r,2)+1).forEach(function(z){ix=ix.concat(z.ix)});return ix.filter(function(i){return x.steps[i]!=="done"})}
+function obPendIn(x){var r=PRANK[obPart(x)],ix=[];PARTS.slice(0,Math.min(r,2)+1).forEach(function(z){ix=ix.concat(z.ix)});return ix.filter(function(i){return i!==5&&x.steps[i]!=="done"})}
 function obGo(part,ps,am){push();OBS.gback=OBS.am;if(am!=null)OBS.am=am;OBS.sub="grid";OBS.gp=part==="live"?"":part;OBS.part=part;OBS.ps=ps;OBS.stg="";OBS.f="";OBS.q="";obDraw();window.scrollTo(0,0)}
 function obPartSec(list,k){var pc=partOf(k),P=list.filter(function(x){return obPart(x)===k}),n=P.length,idx=pc.ix,Q=list.filter(function(x){return obReached(x,k)}),nq=Q.length;
   var s=el("div","sec2 full part"),h=el("div","pth");s.style.borderTopColor=pc.c;
@@ -1202,7 +1207,7 @@ function obStageView(list){var B=$("obBody");B.className="one";OBS.tab=OBS.tab||
   if(!L.length)cs.appendChild(el("div","empty","Nothing pending here"));
   var g={};L.forEach(function(x){(g[x.am]=g[x.am]||[]).push(x)});
   Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}).forEach(function(am){if(!OBS.am){var gh=el("div","amgrp");gh.appendChild(el("b",null,am));gh.appendChild(el("span",null,String(g[am].length)));cs.appendChild(gh)}
-    g[am].forEach(function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));var d=obDays(x);if(d!=null)t1.appendChild(el("em",d>10?"r":"",d+"d"));c.appendChild(t1);
+    g[am].forEach(function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));var d=obDays(x);if(d!=null)t1.appendChild(el("em",d>10?"r":"",d+"d"));amtEm(t1,x);c.appendChild(t1);
       pendTags(c,stg(OBS.tab).ix,x,OBS.ps);doneTags(c,stg(OBS.tab).ix,x,true);if(OBS.tab==="sel")obRejBtn(c,x);
       c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};cs.appendChild(c)})});
   B.appendChild(cs);
@@ -1331,10 +1336,11 @@ var CG_ALL=[3,4,5,6,7,8,15,16,17,9,10,11,12,13,14];
 function obWaitList(){var byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
   return(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
     var pend=p?CG_ALL.filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend,amt:p?obAmt(p.sdv):0}})}
-function doneTags(c,ix,x,always){var d=ix.filter(function(i){return x.steps[i]==="done"});if(!d.length&&!always)return;var t=el("div","ptag dn");t.appendChild(el("em",null,"Done:"));
+function doneTags(c,ix,x,always){ix=ix.filter(function(i){return i!==5});var d=ix.filter(function(i){return x.steps[i]==="done"});if(!d.length&&!always)return;var t=el("div","ptag dn");t.appendChild(el("em",null,"Done:"));
   if(d.length)d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});else t.appendChild(el("i",null,"nothing done yet"));c.appendChild(t)}
-function pendTags(c,ix,x,hit){var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
+function pendTags(c,ix,x,hit){ix=ix.filter(function(i){return i!==5});var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
   if(p.length)p.forEach(function(i){t.appendChild(el("span",hit===i?"hit":"",OBD.steps[i]))});else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
+function amtEm(t1,x){var a=x?obAmt(x.sdv):0;var w=el("em","sdbox");w.appendChild(el("b","sdamt"+(a?"":" none"),a?obRs(a):"SD –"));w.appendChild(el("small",a?"ok":"",a?"SD amount verified":"SD not verified"));t1.appendChild(w)}
 function dayEm(t1,x){var d=x?obDays(x):null;if(d!=null)t1.appendChild(el("em","dd"+(d>10?" r":""),d+"d"))}
 function cgP(z,g){return z.pend?CG_GROUPS[g].ix.filter(function(i){return z.pend.indexOf(i)>-1}):[]}
 function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)OBS.cgs=-1;
@@ -1353,7 +1359,7 @@ function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)O
   if(OBS.cgs>=0){var clr=el("button","lnk","Show all");clr.onclick=function(){OBS.cgs=-1;obDraw()};hh.appendChild(clr)}else hh.appendChild(el("small",null,obRs(LL.reduce(function(a,z){return a+z.amt},0))));s.appendChild(hh);
   if(!LL.length)s.appendChild(el("div","empty","Nothing pending here"));
   LL.sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)||b.amt-a.amt}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,(z.p?z.p.name:"–")+(OBS.am?"":" · "+String(z.x.am).split(" ")[0])));
-    dayEm(t1,z.p);t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
+    dayEm(t1,z.p);amtEm(t1,z.p);c.appendChild(t1);
     var tg2=el("div","ptag");if(!z.p)tg2.appendChild(el("em",null,"Not found in Leads sheet"));if(!z.p)c.appendChild(tg2);else{pendTags(c,CG_GROUPS[OBS.cg].ix,z.p,OBS.cgs);doneTags(c,CG_GROUPS[OBS.cg].ix,z.p,true)}
     if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s);
   if(!OBS.am&&OBD.all){var g={};L.forEach(function(z){var a=g[z.x.am]||(g[z.x.am]={n:0,amt:0,pre:0,post:0});a.n++;a.amt+=z.amt;if(cgP(z,"pre").length)a.pre++;if(cgP(z,"post").length)a.post++});
@@ -1418,12 +1424,12 @@ function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead
   (function(){var pre=r.cg.filter(function(z){return cgP(z,"pre").length}),post=r.cg.filter(function(z){return !cgP(z,"pre").length&&cgP(z,"post").length}),rdy=r.cg.filter(function(z){return z.p&&!cgP(z,"pre").length&&!cgP(z,"post").length}),nf=r.cg.filter(function(z){return !z.p});
     var s=el("div","sec2 full tsec cgl");var h=el("div","sth");h.appendChild(el("b",null,"Can go live ("+r.cg.length+")"));h.appendChild(el("small",null,"Pre "+pre.length+" · Post "+post.length+(rdy.length?" · Ready "+rdy.length:"")));s.appendChild(h);
     if(!r.cg.length)s.appendChild(el("div","empty","None"));
-    function card(z,tag,cls,g){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em","cgtag "+cls,tag));dayEm(t1,z.p);t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
+    function card(z,tag,cls,g){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em","cgtag "+cls,tag));dayEm(t1,z.p);amtEm(t1,z.p);c.appendChild(t1);
       if(z.p){var ix=g?CG_GROUPS[g].ix:CG_ALL;pendTags(c,ix,z.p);doneTags(c,ix,z.p,true);c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)}}return c}
     function grp(title,arr,tag,cls,g){if(!arr.length)return;s.appendChild(el("div","cggh "+cls,title+" ("+arr.length+")"));arr.forEach(function(z){s.appendChild(card(z,tag,cls,g))})}
     grp("Pre-Onboarding pending",pre,"Pre pending","pre","pre");grp("Post-Onboarding pending",post,"Post pending","post","post");grp("Ready – only go-live pending",rdy,"Ready","rdy",null);grp("Not found in Leads sheet",nf,"–","na",null);
     B.appendChild(s)})();
-  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};return c}}
+  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);amtEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};return c}}
   lst("Pre-Onboarding",r.pre,pc(stg("pre").ix),"pre");if(r.post.length)lst("Post-Onboarding",r.post,pc(stg("post").ix),"post");lst("Leads (SD awaited)",r.leads,pc(stg("sel").ix),"lead");
 }
 function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Set targets – "+ymLabel(OBS.tm)));h.appendChild(el("small",null,"DCs to go live"));s.appendChild(h);
