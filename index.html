@@ -491,6 +491,8 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .rjn{border-color:var(--line);color:var(--ink)}.rjc{border:0;background:#B3261E;color:#fff;border-radius:6px;padding:6px 12px;font:500 12.5px var(--f);cursor:pointer}
 .rjs{font:13px var(--f);padding:5px 6px;border:1px solid var(--line);border-radius:6px;max-width:170px}.rjcard .rjn{margin-top:8px}.rjinfo{font-size:12px;color:#B3261E;margin-top:4px}
 .ptag i{font-style:normal;font-size:11.5px;color:var(--muted)}.ptag i.ok{color:#12753D}
+.obmode{grid-template-columns:1fr 1fr!important;margin-bottom:6px}#obmode button{font-size:13.5px}
+.amk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}.amk div{background:var(--soft,#F5F8FC);border-radius:6px;padding:6px 2px;text-align:center}.amk b{display:block;font-size:17px;font-weight:500}.amk span{font-size:10.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -589,6 +591,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 
 <!-- ONBOARDING -->
 <section class="view" id="v-onboard">
+  <div class="seg obmode hide" id="obmode"><button data-m="ch" class="on">CH view</button><button data-m="am">AM view</button></div>
   <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Can go live</button><button data-s="rej">Rejected</button></div>
   <div id="obBody"><div class="empty">Loading…</div></div>
 </section>
@@ -1235,6 +1238,10 @@ function obDetail(x){var B=$("obBody");B.className="one";
   dt.appendChild(el("div","obnote","Aadhaar, PAN, phone and email stay in the company sheet (meesho.com login)."));B.appendChild(dt)}
 function obDraw(){if(!OBD)return;updBar();var B=$("obBody");B.innerHTML="";B.className="";
   document.querySelectorAll("#obseg button").forEach(function(b){b.classList.toggle("on",b.dataset.s===OBS.sub)});$("obseg").classList.toggle("hide",!!OBS.p);
+  OBS.mode=OBS.mode||"ch";var pick=OBD.all&&OBS.mode==="am"&&!OBS.am&&!OBS.p;
+  $("obmode").classList.toggle("hide",!OBD.all||!!OBS.p||!!OBS.am);
+  document.querySelectorAll("#obmode button").forEach(function(b){b.classList.toggle("on",b.dataset.m===OBS.mode)});
+  if(pick){$("obseg").classList.add("hide");obAmPicker(B);return}
   var P=obCur();if(P){obDetail(P);return}
   var list=obScope(),rej=obRej();
   if(!OBD.partners.length){B.appendChild(el("div","card empty","No onboarding data yet. It comes from the LM Expansion sheet every 30 minutes."));return}
@@ -1309,6 +1316,18 @@ function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)O
       var nm=el("div");nm.appendChild(el("b",null,am));nm.appendChild(el("small",null,g[am].n+" DCs · Pre pending "+g[am].pre+" · Post pending "+g[am].post));t.appendChild(nm);
       var nb=el("div","stan");nb.appendChild(el("b",null,obRs(g[am].amt)));nb.lastChild.style.color="#0C9A93";nb.lastChild.style.fontSize="16px";nb.appendChild(el("small",null,"SD amount"));t.appendChild(nb);r.appendChild(t);
       r.onclick=function(){push();OBS.am=am;OBS.sub="sum";OBS.tab="cgl";OBS.cgs=-1;obDraw();window.scrollTo(0,0)};s2.appendChild(r)});B.appendChild(s2)}}
+document.querySelectorAll("#obmode button").forEach(function(b){b.onclick=function(){if(OBS.mode===b.dataset.m)return;push();OBS.mode=b.dataset.m;OBS.am="";OBS.p="";OBS.sub="sum";OBS.ps=-1;OBS.cgs=-1;obDraw();window.scrollTo(0,0)}});
+// AM view: list of all AMs, tap one to see the same tabs for that AM only
+function obAmPicker(B){B.className="one";var g={};OBD.partners.forEach(function(x){(g[x.am]=g[x.am]||{leads:[],live:0,cgl:0}).leads.push(x)});
+  (OBD.live||[]).forEach(function(y){if(!y.am)return;var a=g[y.am]||(g[y.am]={leads:[],live:0,cgl:0});if(y.isLive)a.live++;else if(String(y.dc||"").trim())a.cgl++});
+  var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Area Managers ("+Object.keys(g).length+")"));h.appendChild(el("small",null,"tap your name to see your onboarding"));s.appendChild(h);
+  Object.keys(g).sort(function(a,b){return a.localeCompare(b)}).forEach(function(am){var a=g[am],L=a.leads;
+    var nLead=L.filter(function(x){return x.stage!=="Live"&&stIn(x,"sel")}).length,nPre=L.filter(function(x){return x.stage!=="Live"&&stIn(x,"pre")&&stPend(x,"pre").length}).length,nPost=L.filter(function(x){return x.stage!=="Live"&&stIn(x,"post")&&stPend(x,"post").length}).length;
+    var r=el("div","sta");var t=el("div","sta1");t.appendChild(el("span","av3",am.split(" ").filter(Boolean).map(function(w){return w[0]}).slice(0,2).join("").toUpperCase()));
+    var nm=el("div");nm.appendChild(el("b",null,am));nm.appendChild(el("small",null,L.length+" leads"));t.appendChild(nm);t.appendChild(el("span","chev","›"));r.appendChild(t);
+    var k=el("div","amk");[["Leads",nLead,"#D98400"],["Pre-OB",nPre,"#7B57D1"],["Post-OB",nPost,"#1F6FE0"],["Can go live",a.cgl,"#0C9A93"],["Live",a.live,"#169C4A"]].forEach(function(z){var d=el("div");var b=el("b",null,String(z[1]));b.style.color=z[2];d.appendChild(b);d.appendChild(el("span",null,z[0]));k.appendChild(d)});r.appendChild(k);
+    r.onclick=function(){push();OBS.am=am;OBS.sub="sum";OBS.ps=-1;OBS.cgs=-1;obDraw();window.scrollTo(0,0)};s.appendChild(r)});
+  B.appendChild(s)}
 document.querySelectorAll("#obseg button").forEach(function(b){b.onclick=function(){if(OBS.sub!==b.dataset.s)push();OBS.sub=b.dataset.s;OBS.f="";OBS.stg="";OBS.part="";OBS.ps=-1;obDraw()}});
 
 // ---------- LEADS ----------
