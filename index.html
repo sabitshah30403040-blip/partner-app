@@ -494,15 +494,16 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .obmode{margin-bottom:6px}#obmode button{font-size:13.5px}
 .amk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}.amk div{background:var(--soft,#F5F8FC);border-radius:6px;padding:6px 2px;text-align:center}.amk b{display:block;font-size:17px;font-weight:500}.amk span{font-size:10.5px;color:var(--muted)}
 .cgsub{display:block;font-size:10.5px;font-weight:500;color:#0B6F69;margin-top:3px;white-space:nowrap}
-.cgsub2{display:flex;justify-content:center;gap:4px;margin-top:3px}.cgsub2 span{font-size:9.5px;font-weight:500;color:#0B6F69;background:#E6F6F4;border-radius:3px;padding:0 3px;white-space:nowrap}
+.cgsub2{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:3px}.cgsub2 span{font-size:9px;font-weight:500;color:#0B6F69;background:#E6F6F4;border-radius:3px;padding:0 3px;white-space:nowrap}
 .tmon{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px;padding:4px 12px;background:#fff}.tmon small{font-size:11px;color:var(--muted);margin-right:auto}.tmon b{font-size:12.5px;font-weight:500;min-width:62px;text-align:center}.btn2s{border:1px solid var(--line);background:#fff;border-radius:5px;width:26px;height:24px;font-size:14px;line-height:1;cursor:pointer;padding:0}
 .tbtn{border:0;background:#FB8C00;color:#fff;border-radius:6px;padding:9px 14px;font:500 13.5px var(--f);cursor:pointer;margin-top:10px}
 .stk .r b{color:var(--red)}
-.tgw{padding-top:10px}.tgk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:stretch;margin-bottom:6px}
+.tgw{padding-top:10px}.tgk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:stretch;margin-bottom:6px}.tgk small{display:block;font-size:9.5px;font-weight:500;color:#0B6F69;margin-top:2px}
+.tgk .t b{color:#0C9A93}.tgk .p b{color:#7B57D1}.tgk .o b{color:#D98400}.tgedit{padding:7px 12px!important;margin:0 0 8px}
 .tgk div{border-radius:6px;background:#F5F8FC;padding:6px 8px}.tgk b{display:block;font-size:18px;font-weight:500;line-height:1.1}.tgk span{display:block;font-size:10.5px;line-height:1.2;color:var(--muted)}.tgk .b b{color:#1F6FE0}.tgk .r b{color:var(--red)}
 .tgedit{border:0;background:#FB8C00;color:#fff;border-radius:6px;padding:0 10px;font:500 12px var(--f);cursor:pointer;white-space:nowrap}
 .tgr{display:grid;grid-template-columns:minmax(0,1fr) 40px 42px 66px 38px 60px;gap:4px;align-items:center;padding:6px 2px;border-bottom:1px solid #F1F3F6;font-size:13px;cursor:pointer}
-.tgr .nm{font-weight:500;color:var(--ink)}.tgr .tg{font-weight:500}
+.tgr .nm{font-weight:500;color:var(--ink);white-space:normal!important;line-height:1.25;font-size:12.5px}.tgr .tg{font-weight:500}
 .cov{position:relative;height:9px;background:#EEF1F5;border-radius:5px;display:flex;overflow:visible}.cov i{display:block;height:100%}.cov i:first-child{border-radius:5px 0 0 5px}
 .cov u{position:absolute;top:-3px;width:2px;height:15px;background:#0A2C5E;margin-left:-1px;text-decoration:none}
 .tgleg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:6px}.tgleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px}.tgleg u{display:inline-block;width:2px;height:10px;background:#0A2C5E;margin-right:3px}
@@ -513,6 +514,14 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .tbig{display:flex;justify-content:space-between;align-items:center;border-radius:8px;padding:12px;margin-top:10px}.tbig span{font-size:13.5px}.tbig b{font-size:24px;font-weight:500}.tbig.g{background:var(--okbg);color:#12753D}.tbig.r{background:#FDECEA;color:#B3261E}
 .tge{display:grid;grid-template-columns:auto 1fr 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EEF1F5;font-size:14px}.tge input{width:70px;padding:7px;font-size:15px;text-align:center;border:1px solid #C9D3E1;border-radius:6px}
 .tgb{display:flex;gap:8px;align-items:center}.row2{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #EEF1F5}.row2 b{color:var(--navy);font-weight:500}.row2 .pill{font-size:11px;border-radius:10px;padding:2px 8px}.row2 .pill.g{background:var(--okbg);color:var(--ok)}
+.sttabs button .cgsub2 span{min-height:0;display:inline-block;line-height:1.35;color:#0B6F69}
+@media(min-width:700px){.tgw{max-width:720px}.tgr{grid-template-columns:200px 64px 64px 96px 60px 96px;gap:8px;justify-content:start}.tgk{max-width:620px}}
+.cggh{font-size:12px;font-weight:500;margin:10px 0 2px;padding:4px 8px;border-radius:4px}.cggh.pre{background:#F1ECFC;color:#5B3BB0}.cggh.post{background:#E6EFFC;color:#1F5BB8}.cggh.rdy{background:#E8F6EE;color:#12753D}.cggh.na{background:#F1F3F6;color:var(--muted)}
+.stc1 em.cgtag{flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:500;border-radius:3px;padding:1px 5px}.cgtag.pre{background:#F1ECFC;color:#5B3BB0}.cgtag.post{background:#E6EFFC;color:#1F5BB8}.cgtag.rdy{background:#E8F6EE;color:#12753D}.cgtag.na{display:none}
+.stc1 em.cgtag+em.sdamt{margin-left:0}
+.stc1 em.dd{flex:0 0 auto;font-style:normal;font-size:11px;color:var(--muted)}.stc1 em.dd.r{color:var(--red);font-weight:500}
+.tsec{border-left:4px solid;border-radius:0}.tsec .sth{margin:-4px -16px 8px -16px;padding:9px 16px 9px 12px;border-radius:0}.tsec.cgl{border-color:#0C9A93}.tsec.cgl .sth{background:#E6F6F4}.tsec.pre{border-color:#7B57D1}.tsec.pre .sth{background:#F1ECFC}
+.tsec.post{border-color:#1F6FE0}.tsec.post .sth{background:#E6EFFC}.tsec.lead{border-color:#D98400}.tsec.lead .sth{background:#FFF4E0}
 </style>
 </head>
 <body>
@@ -611,7 +620,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 
 <!-- ONBOARDING -->
 <section class="view" id="v-onboard">
-  <div class="seg obmode hide" id="obmode"><button data-m="ch" class="on">CH view</button><button data-m="am">AM view</button><button data-m="tgt">AM Target</button></div>
+  <div class="seg obmode hide" id="obmode"><button data-m="ch" class="on">CH view</button><button data-m="tgt">AM Target</button></div>
   <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Can go live</button><button data-s="rej">Rejected</button></div>
   <div id="obBody"><div class="empty">Loading…</div></div>
 </section>
@@ -1269,11 +1278,11 @@ function obDetail(x){var B=$("obBody");B.className="one";
   dt.appendChild(el("div","obnote","Aadhaar, PAN, phone and email stay in the company sheet (meesho.com login)."));B.appendChild(dt)}
 function obDraw(){if(!OBD)return;updBar();var B=$("obBody");B.innerHTML="";B.className="";
   document.querySelectorAll("#obseg button").forEach(function(b){b.classList.toggle("on",b.dataset.s===OBS.sub)});$("obseg").classList.toggle("hide",!!OBS.p);
-  OBS.mode=OBS.mode||"ch";var pick=OBD.all&&OBS.mode==="am"&&!OBS.am&&!OBS.p;
+  OBS.mode=OBS.mode==="tgt"?"tgt":"ch";var pick=OBD.all&&OBS.mode==="am"&&!OBS.am&&!OBS.p;
   $("obmode").classList.toggle("hide",!!OBS.p||(!!OBS.am&&OBS.mode!=="tgt")||!!OBS.tam);
   document.querySelectorAll("#obmode button").forEach(function(b){b.classList.toggle("on",b.dataset.m===OBS.mode);
     if(b.dataset.m==="am")b.classList.toggle("hide",!OBD.all);if(b.dataset.m==="ch")b.textContent=OBD.all?"CH view":"My onboarding"});
-  $("obmode").style.gridTemplateColumns=OBD.all?"repeat(3,1fr)":"1fr 1fr";
+  $("obmode").style.gridTemplateColumns="1fr 1fr";
   if(OBS.mode==="tgt"&&!OBS.p){$("obseg").classList.add("hide");obTargetView(B);return}
   if(pick){$("obseg").classList.add("hide");obAmPicker(B);return}
   var P=obCur();if(P){obDetail(P);return}
@@ -1324,6 +1333,7 @@ function doneTags(c,ix,x,always){var d=ix.filter(function(i){return x.steps[i]==
   if(d.length)d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});else t.appendChild(el("i",null,"nothing done yet"));c.appendChild(t)}
 function pendTags(c,ix,x,hit){var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
   if(p.length)p.forEach(function(i){t.appendChild(el("span",hit===i?"hit":"",OBD.steps[i]))});else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
+function dayEm(t1,x){var d=x?obDays(x):null;if(d!=null)t1.appendChild(el("em","dd"+(d>10?" r":""),d+"d"))}
 function cgP(z,g){return z.pend?CG_GROUPS[g].ix.filter(function(i){return z.pend.indexOf(i)>-1}):[]}
 function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)OBS.cgs=-1;
   var tot=L.reduce(function(a,z){return a+z.amt},0),ready=L.filter(function(z){return z.pend&&!z.pend.length});
@@ -1341,7 +1351,7 @@ function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)O
   if(OBS.cgs>=0){var clr=el("button","lnk","Show all");clr.onclick=function(){OBS.cgs=-1;obDraw()};hh.appendChild(clr)}else hh.appendChild(el("small",null,obRs(LL.reduce(function(a,z){return a+z.amt},0))));s.appendChild(hh);
   if(!LL.length)s.appendChild(el("div","empty","Nothing pending here"));
   LL.sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)||b.amt-a.amt}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,(z.p?z.p.name:"–")+(OBS.am?"":" · "+String(z.x.am).split(" ")[0])));
-    t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
+    dayEm(t1,z.p);t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
     var tg2=el("div","ptag");if(!z.p)tg2.appendChild(el("em",null,"Not found in Leads sheet"));if(!z.p)c.appendChild(tg2);else{pendTags(c,CG_GROUPS[OBS.cg].ix,z.p,OBS.cgs);doneTags(c,CG_GROUPS[OBS.cg].ix,z.p,true)}
     if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s);
   if(!OBS.am&&OBD.all){var g={};L.forEach(function(z){var a=g[z.x.am]||(g[z.x.am]={n:0,amt:0,pre:0,post:0});a.n++;a.amt+=z.amt;if(cgP(z,"pre").length)a.pre++;if(cgP(z,"post").length)a.post++});
@@ -1352,6 +1362,7 @@ function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)O
       r.onclick=function(){push();OBS.am=am;OBS.sub="sum";OBS.tab="cgl";OBS.cgs=-1;obDraw();window.scrollTo(0,0)};s2.appendChild(r)});B.appendChild(s2)}}
 document.querySelectorAll("#obmode button").forEach(function(b){b.onclick=function(){if(OBS.mode===b.dataset.m)return;push();OBS.mode=b.dataset.m;OBS.am="";OBS.tam="";OBS.tedit=false;OBS.p="";OBS.sub="sum";OBS.ps=-1;OBS.cgs=-1;obDraw();window.scrollTo(0,0)}});
 // ===== AM Target =====
+function isBoss(){return OBD.all&&/^sabit/i.test(String((ME&&ME.name)||"").trim())}
 function ymNow(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
 function ymLabel(m){var p=m.split("-");return["January","February","March","April","May","June","July","August","September","October","November","December"][+p[1]-1]+" "+p[0]}
 function ymAdd(m,k){var p=m.split("-"),d=new Date(+p[0],+p[1]-1+k,1);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
@@ -1370,19 +1381,20 @@ function tgtCalc(am){var t=((OBD.targets||{})[OBS.tm]||{})[am]||0;
   var left=t,pipe=cg.length+pre.length+post.length+leads.length,need=Math.max(0,left-pipe);
   return{am:am,t:t,live:live,cg:cg,pre:pre,post:post,leads:leads,left:left,pipe:pipe,need:need}}
 function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
-  if(OBS.tedit&&OBD.all){obTargetEdit(B);return}
+  if(OBS.tedit&&isBoss()){obTargetEdit(B);return}
   if(!OBD.all){OBS.tam=OBS.tam||(OBD.partners[0]||{}).am||((OBD.live||[])[0]||{}).am||""}
   // month switcher
   var ms=el("div","tmon");var pv=el("button","btn2s","‹");pv.onclick=function(){OBS.tm=ymAdd(OBS.tm,-1);obDraw()};var nx=el("button","btn2s","›");nx.onclick=function(){OBS.tm=ymAdd(OBS.tm,1);obDraw()};
   ms.appendChild(el("small",null,"Target month"));ms.appendChild(pv);ms.appendChild(el("b",null,ymLabel(OBS.tm).replace(/^(\w{3})\w*/,"$1")));ms.appendChild(nx);B.appendChild(ms);
   if(OBS.tam){obTargetDetail(B,tgtCalc(OBS.tam));return}
-  var rows=tgtAms().map(tgtCalc),T={t:0,p:0,n:0};rows.forEach(function(r){T.t+=r.t;T.p+=r.pipe;T.n+=r.need});
+  var rows=tgtAms().map(tgtCalc),T={t:0,p:0,n:0,cg:0,cgpre:0,cgpost:0,pp:0,ld:0};rows.forEach(function(r){T.t+=r.t;T.p+=r.pipe;T.n+=r.need;T.cg+=r.cg.length;T.pp+=r.pre.length+r.post.length;T.ld+=r.leads.length;
+    r.cg.forEach(function(z){if(cgP(z,"pre").length)T.cgpre++;else if(cgP(z,"post").length)T.cgpost++})});
   var t=el("div","sec2 full tgw");
-  var k=el("div","tgk");[["",T.t,"Target"],["b",T.p,"In pipeline"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});
-  var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};k.appendChild(eb);t.appendChild(k);
+  var k=el("div","tgk");[["",T.t,"Target"],["t",T.cg,"Can go live","Pre "+T.cgpre+" · Post "+T.cgpost],["p",T.pp,"Pre / Post Onboarding"],["o",T.ld,"Leads"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));if(z[3])d.appendChild(el("small",null,z[3]));k.appendChild(d)});t.appendChild(k);
+  if(isBoss()){var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};t.appendChild(eb)}
   var hr=el("div","tgr h");["Area Manager","Target","Can go<br>live","Pre / Post<br>Onboarding","Leads","Result"].forEach(function(x){var c=el("span");c.innerHTML=x;hr.appendChild(c)});t.appendChild(hr);
   function shortName(n){var w=String(n).replace(/\d+/g,"").trim().split(/\s+/);return w.length>1?w[0]+" "+w[w.length-1].charAt(0)+".":w[0]}
-  rows.forEach(function(r){var e=el("div","tgr");var nm=el("span","nm",shortName(r.am));nm.title=r.am;e.appendChild(nm);
+  rows.forEach(function(r){var e=el("div","tgr");var nm=el("span","nm",String(r.am).replace(/\d+$/,""));nm.title=r.am;e.appendChild(nm);
     e.appendChild(el("b","tg",r.t?String(r.t):"–"));e.appendChild(el("span","t",String(r.cg.length)));e.appendChild(el("span","p",String(r.pre.length+r.post.length)));e.appendChild(el("span","o",String(r.leads.length)));
     e.appendChild(el("span","res "+(!r.t?"na":r.need?"r":"g"),!r.t?"–":r.need?"Need "+r.need:"Covered"));
     e.onclick=function(){push();OBS.tam=r.am;obDraw();window.scrollTo(0,0)};t.appendChild(e)});
@@ -1392,7 +1404,7 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   B.appendChild(t)}
 function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["b",r.pipe,"In pipeline"],["r",r.need,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
-  if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(OBD.all?" – use Set / edit targets":"")));}
+  if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(isBoss()?" – use Edit targets":"")));}
   var f=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Pipeline – where the "+r.left+" will come from"));h.appendChild(el("small",null,"closest first"));f.appendChild(h);
   var mx=Math.max(1,r.cg.length,r.pre.length,r.post.length,r.leads.length);
   [["Can go live",r.cg.length,"#0C9A93"],["Pre-Onboarding",r.pre.length,"#7B57D1"],["Post-Onboarding",r.post.length,"#1F6FE0"],["Leads (SD awaited)",r.leads.length,"#D98400"]].forEach(function(z){var d=el("div","fun2r");d.appendChild(el("span",null,z[0]));var bw=el("div","fb"),i=el("i");i.style.width=(z[1]/mx*100)+"%";i.style.background=z[2];bw.appendChild(i);d.appendChild(bw);d.appendChild(el("b",null,String(z[1])));f.appendChild(d)});
@@ -1400,11 +1412,17 @@ function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead
   var big=el("div","tbig "+(r.need?"r":"g"));if(!r.t)big.appendChild(el("span",null,"Set a target to see the gap"));
   else if(r.need){big.appendChild(el("span",null,"New leads needed to reach the target"));big.appendChild(el("b",null,String(r.need)))}
   else{big.appendChild(el("span",null,r.pipe+" centers in pipeline · "+r.left+" needed"));big.appendChild(el("b",null,"✓ covered"))}f.appendChild(big);B.appendChild(f);
-  function lst(title,arr,fn){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,title+" ("+arr.length+")"));s.appendChild(h);if(!arr.length)s.appendChild(el("div","empty","None"));arr.forEach(function(z){s.appendChild(fn(z))});B.appendChild(s)}
-  lst("Can go live",r.cg,function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
-    if(z.p){pendTags(c,CG_ALL,z.p);doneTags(c,CG_ALL,z.p,true);c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)}}return c});
-  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};return c}}
-  lst("Pre-Onboarding",r.pre,pc(stg("pre").ix));if(r.post.length)lst("Post-Onboarding",r.post,pc(stg("post").ix));lst("Leads (SD awaited)",r.leads,pc(stg("sel").ix));
+  function lst(title,arr,fn,cls){var s=el("div","sec2 full tsec "+(cls||""));var h=el("div","sth");h.appendChild(el("b",null,title+" ("+arr.length+")"));s.appendChild(h);if(!arr.length)s.appendChild(el("div","empty","None"));arr.forEach(function(z){s.appendChild(fn(z))});B.appendChild(s)}
+  (function(){var pre=r.cg.filter(function(z){return cgP(z,"pre").length}),post=r.cg.filter(function(z){return !cgP(z,"pre").length&&cgP(z,"post").length}),rdy=r.cg.filter(function(z){return z.p&&!cgP(z,"pre").length&&!cgP(z,"post").length}),nf=r.cg.filter(function(z){return !z.p});
+    var s=el("div","sec2 full tsec cgl");var h=el("div","sth");h.appendChild(el("b",null,"Can go live ("+r.cg.length+")"));h.appendChild(el("small",null,"Pre "+pre.length+" · Post "+post.length+(rdy.length?" · Ready "+rdy.length:"")));s.appendChild(h);
+    if(!r.cg.length)s.appendChild(el("div","empty","None"));
+    function card(z,tag,cls,g){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em","cgtag "+cls,tag));dayEm(t1,z.p);t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
+      if(z.p){var ix=g?CG_GROUPS[g].ix:CG_ALL;pendTags(c,ix,z.p);doneTags(c,ix,z.p,true);c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)}}return c}
+    function grp(title,arr,tag,cls,g){if(!arr.length)return;s.appendChild(el("div","cggh "+cls,title+" ("+arr.length+")"));arr.forEach(function(z){s.appendChild(card(z,tag,cls,g))})}
+    grp("Pre-Onboarding pending",pre,"Pre pending","pre","pre");grp("Post-Onboarding pending",post,"Post pending","post","post");grp("Ready – only go-live pending",rdy,"Ready","rdy",null);grp("Not found in Leads sheet",nf,"–","na",null);
+    B.appendChild(s)})();
+  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};return c}}
+  lst("Pre-Onboarding",r.pre,pc(stg("pre").ix),"pre");if(r.post.length)lst("Post-Onboarding",r.post,pc(stg("post").ix),"post");lst("Leads (SD awaited)",r.leads,pc(stg("sel").ix),"lead");
 }
 function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Set targets – "+ymLabel(OBS.tm)));h.appendChild(el("small",null,"DCs to go live"));s.appendChild(h);
   var cur=(OBD.targets||{})[OBS.tm]||{},inp={};
@@ -1415,7 +1433,7 @@ function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.app
   sv.onclick=function(){var t={};Object.keys(inp).forEach(function(a){var v=parseInt(inp[a].value,10);if(v>0)t[a]=v});sv.disabled=true;sv.textContent="Saving…";
     post({action:"obTargets",month:OBS.tm,targets:t}).then(function(){OBD.targets=OBD.targets||{};OBD.targets[OBS.tm]=t;OBS.tedit=false;toast("Targets saved");obDraw()})
     .catch(function(){sv.disabled=false;sv.textContent="Save targets";msg.textContent="Could not save – check internet and try again."})};
-  bt.appendChild(sv);bt.appendChild(cn);s.appendChild(bt);s.appendChild(msg);s.appendChild(el("div","obnote","Only the Cluster Head can set targets. Saved targets show for every AM."));B.appendChild(s)}
+  bt.appendChild(sv);bt.appendChild(cn);s.appendChild(bt);s.appendChild(msg);s.appendChild(el("div","obnote","Only Sabit can set targets. Saved targets show for every AM."));B.appendChild(s)}
 // AM view: list of all AMs, tap one to see the same tabs for that AM only
 function obAmPicker(B){B.className="one";var g={};OBD.partners.forEach(function(x){(g[x.am]=g[x.am]||{leads:[],live:0,cgl:0}).leads.push(x)});
   (OBD.live||[]).forEach(function(y){if(!y.am)return;var a=g[y.am]||(g[y.am]={leads:[],live:0,cgl:0});if(y.isLive)a.live++;else if(String(y.dc||"").trim())a.cgl++});
