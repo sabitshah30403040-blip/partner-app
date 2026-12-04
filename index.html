@@ -1083,8 +1083,8 @@ function obList(list,box){var q=OBS.q.trim().toUpperCase();
     g[a].forEach(function(x){box.appendChild(obRow(x))})})}
 var SD_I=3;
 var PARTS=[{k:"lead",n:"Lead stage",sub:"CH confirmation & SD mail",tab:"Part 1 · Leads tab",c:"#D98400",ix:[0,1,2]},
-  {k:"pre",n:"Pre-onboarding",sub:"SD form to Training",tab:"Part 2 · Pre-onboarding",c:"#7B57D1",ix:[3,4,5,6,7,8]},
-  {k:"post",n:"Post-onboarding",sub:"Loadshare to Capacity",tab:"Part 3 · Post-onboarding",c:"#1F6FE0",ix:[9,10,11,12,13,14,15,16,17]},
+  {k:"pre",n:"Pre-onboarding",sub:"SD form to Training",tab:"Part 2 · Pre-onboarding",c:"#7B57D1",ix:[3,4,5,6,7,8,15,16,17]},
+  {k:"post",n:"Post-onboarding",sub:"Loadshare to DML",tab:"Part 3 · Post-onboarding",c:"#1F6FE0",ix:[9,10,11,12,13,14]},
   {k:"live",n:"Live",sub:"running",c:"#169C4A",ix:[]}];
 function partOf(k){return PARTS.filter(function(z){return z.k===k})[0]}
 function obPartIdx(k){var p=partOf(k);return p&&p.ix.length?p.ix:OBD.steps.map(function(_,i){return i})}
@@ -1125,7 +1125,7 @@ function obAmSplit(){var g={};OBD.partners.forEach(function(x){var k=g[x.am]||(g
     r.onclick=function(){push();OBS.am=a.am;OBS.f="";OBS.stg="";OBS.part="";OBS.ps=-1;OBS.q="";OBS.sub="sum";obDraw();window.scrollTo(0,0)};s.appendChild(r)});
   var t={n:0,lead:0,pre:0,post:0,live:0};Object.keys(g).forEach(function(k){["n","lead","pre","post","live"].forEach(function(f){t[f]+=g[k][f]})});
   var r=el("div","ams tot");r.appendChild(el("span",null,"Total (CH)"));cells(r,t,"");r.appendChild(el("span"));s.appendChild(r);return s}
-var GCOL=[{n:"Lead",c:"#D98400",ix:[1,2]},{n:"Pre-Onboarding",c:"#7B57D1",ix:[3,4,5,6,7,8]},{n:"Post-Onboarding",c:"#1F6FE0",ix:[9,10,11,12,13,14,15,16,17]}];
+var GCOL=[{n:"Lead",c:"#D98400",ix:[1,2]},{n:"Pre-Onboarding",c:"#7B57D1",ix:[3,4,5,6,7,8,15,16,17]},{n:"Post-Onboarding",c:"#1F6FE0",ix:[9,10,11,12,13,14]}];
 var GNAME={1:"CH confirmation",2:"SD mail sent",3:"SD form filled",4:"SD confirmed",5:"Verified SD amount",6:"OB form",7:"O-paper",8:"Training",9:"Loadshare",10:"Design",11:"Sort code",12:"RFQ",13:"Ops-Tech",14:"DML",15:"Polygon",16:"Pilot lead",17:"Capacity"};
 function obGrid(list){var B=$("obBody");B.className="one";
   var L=list.filter(function(x){if(x.stage==="Live")return false;if(OBS.ps>=0)return obReached(x,OBS.gp||"lead")&&x.steps[OBS.ps]!=="done";return !OBS.gp||obPart(x)===OBS.gp});
@@ -1152,14 +1152,16 @@ function obGrid(list){var B=$("obBody");B.className="one";
 // ===== Stage tabs: Selection / Pre-Onboarding / Post-Onboarding / Final =====
 var STAGES=[
  {k:"sel", n:"Leads",           c:"#D98400", ix:[1,2,3],          sub:"SD not received yet"},
- {k:"pre", n:"Pre-Onboarding",  c:"#7B57D1", ix:[3,4,5,6,7,8],    sub:"SD form → Training"},
- {k:"post",n:"Post-Onboarding", c:"#1F6FE0", ix:[9,10,11,12,13,14,15,16,17], sub:"Loadshare → Capacity"},
+ {k:"pre", n:"Pre-Onboarding",  c:"#7B57D1", ix:[3,4,5,6,7,8,15,16,17], sub:"SD form → Capacity"},
+ {k:"post",n:"Post-Onboarding", c:"#1F6FE0", ix:[9,10,11,12,13,14], sub:"Loadshare → DML"},
  {k:"cgl", n:"Can go live",     c:"#0C9A93", ix:[],               sub:"New onboarding · no live week"},
  {k:"fin", n:"Live",            c:"#169C4A", ix:[],               sub:"New onboarding · col V"}];
 function stg(k){return STAGES.filter(function(z){return z.k===k})[0]}
 function stDone(x,k){return stg(k).ix.every(function(i){return x.steps[i]==="done"})}
-// SD received = SD received date in sheet, or SD form filled / SD confirmed = done
-function sdIn(x){return !!String(x.sdr||"").trim()||x.steps[3]==="done"||x.steps[4]==="done"}
+
+// Pre-Onboarding starts only when at least one step from SD form onwards is actually done in the Leads sheet
+// (SD form filled, SD confirmed, SD amount, OB form, O-paper, Training, or any post step). Otherwise = Leads (SD awaited).
+function sdIn(x){for(var i=3;i<=17;i++)if(x.steps[i]==="done")return true;return false}
 // who belongs to a stage tab (not live): Leads = SD not received yet;
 // Pre = SD received; Post = SD received and (Pre complete or any Post step started)
 // a DC already in New onboarding Tracking (Can go live) or Live is NOT counted in Leads / Pre / Post
@@ -1167,8 +1169,8 @@ function inNOT(x){var dc=String(x.dc||"").trim().toUpperCase();if(!dc)return fal
   if(!OBD._not){OBD._not={};(OBD.live||[]).forEach(function(y){var d=String(y.dc||"").trim().toUpperCase();if(d)OBD._not[d]=1})}return !!OBD._not[dc]}
 function stIn(x,k){if(x.stage==="Live")return k==="fin";if(inNOT(x))return k==="cgl";
   if(k==="sel")return !sdIn(x);
-  if(k==="pre")return sdIn(x);
-  if(k==="post")return sdIn(x)&&(stDone(x,"pre")||stg("post").ix.some(function(i){return x.steps[i]==="done"}));
+  if(k==="pre")return sdIn(x)&&!stDone(x,"pre");        // each center in only one tab
+  if(k==="post")return sdIn(x)&&stDone(x,"pre");
   return true}
 function stPend(x,k){return stg(k).ix.filter(function(i){return x.steps[i]!=="done"})}
 function stFinal(x){if(x.stage==="Live")return{t:"Live"+(x.liveWk?" · wk "+x.liveWk:""),c:"g"};
@@ -1324,8 +1326,8 @@ function obRejSec(B){var L=(OBD.rejList||[]).filter(function(r){return !OBS.am||
 // DCs in New onboarding Tracking WITHOUT a live week in column V
 function obAmt(v){var n=Number(String(v||"").replace(/[^0-9.]/g,""));return isNaN(n)?0:n}
 function obRs(n){return n?"₹"+Math.round(n).toLocaleString("en-IN"):"₹0"}
-var CG_GROUPS={pre:{n:"Pre-Onboarding pending",ix:[3,6,8,7,15,16]},post:{n:"Post-Onboarding pending",ix:[9,10,11,12,13,14,17]}};
-var CG_ALL=[3,6,7,8,9,10,11,12,13,14,15,16,17];
+var CG_GROUPS={pre:{n:"Pre-Onboarding pending",ix:[3,4,5,6,7,8,15,16,17]},post:{n:"Post-Onboarding pending",ix:[9,10,11,12,13,14]}};
+var CG_ALL=[3,4,5,6,7,8,15,16,17,9,10,11,12,13,14];
 function obWaitList(){var byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
   return(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
     var pend=p?CG_ALL.filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend,amt:p?obAmt(p.sdv):0}})}
