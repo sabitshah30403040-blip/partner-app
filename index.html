@@ -526,6 +526,13 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stc1 em.sdbox{flex:0 0 auto;margin-left:auto;font-style:normal;text-align:right;line-height:1.15}.stc1 em.sdbox b{display:inline-block;font-weight:500;font-size:13px;color:#0B6F69;background:#E6F6F4;border-radius:4px;padding:1px 7px}
 .stc1 em.sdbox b.none{background:#F1F3F6;color:var(--muted);font-weight:400}.stc1 em.sdbox small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.stc1 em.sdbox small.ok{color:var(--ink)}
 .stc1{align-items:flex-start!important}
+.lam{border-bottom:1px solid #EEF1F5}.lamh{display:flex;align-items:center;gap:8px;padding:10px 2px;cursor:pointer;font-size:13.5px}.lamh b{font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lar{color:var(--muted);width:12px}.lat{font-size:12px;color:var(--muted)}.lac{display:flex;gap:4px}.lac i,.lamp>i{font-style:normal;font-size:11px;font-weight:500;border-radius:10px;padding:2px 7px;white-space:nowrap}
+i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{background:#FDECEA;color:#B3261E}
+.lamb{background:#F5F8FC;border-radius:6px;padding:2px 10px;margin:0 0 10px}.lamp{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #E8EAEE}.lamp:last-child{border:0}
+.lamp b{font-weight:500;font-size:13px;display:block}.lamp small{font-size:11px;color:var(--muted)}
+.lamp small.ldt{display:block;color:#0A2C5E;margin-top:2px}
+#s-sum .kpi.sel{outline:2px solid #2874F0;outline-offset:-2px}#lfL .lamp{padding:9px 0}
 </style>
 </head>
 <body>
@@ -676,7 +683,8 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
       <div class="kpi"><b id="sT">–</b><span>Partners</span></div><div class="kpi ok"><b id="sY">–</b><span>Yes</span></div><div class="kpi warn"><b id="sM">–</b><span>Maybe</span></div>
       <div class="kpi"><b id="sK">–</b><span>KYC done</span></div><div class="kpi"><b id="sI">–</b><span>Join now</span></div><div class="kpi"><b id="sR">–</b><span>Riders</span></div>
     </div></div>
-    <div class="card"><div class="h"><span class="bd" data-i="user"></span>By Area Manager</div><div class="lst" id="byAM"></div></div>
+    <div class="card hide" id="lfCard"><div class="h"><span id="lfT">Leads</span><button class="lnk" id="lfX" style="margin-left:auto">Close ✕</button></div><div id="lfL"></div></div>
+    <div class="card"><div class="h"><span class="bd" data-i="user"></span>By Area Manager<small style="margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:400">tap a name</small></div><div id="byAM"></div></div>
     <div class="card"><div class="h"><span class="bd" data-i="pin"></span>By area</div><div class="lst" id="byArea"></div></div>
   </div>
 </section>
@@ -1522,7 +1530,40 @@ $("lSave").onclick=function(){if(digits($("pin").value).length===6)addPin();trie
     ch={int:"",tat:""};tried=false;document.querySelectorAll("#int button,#tat button").forEach(function(x){x.classList.remove("on")});lCheck();window.scrollTo(0,0)})
   .catch(function(e){saving=false;$("lMsg").className="msg err";$("lMsg").textContent=e.message.indexOf("Failed")>-1?"Not saved – check internet":e.message;lCheck()})};
 function loadLSum(){get("action=leadSummary").then(function(s){$("sT").textContent=s.total;$("sY").textContent=s.interested;$("sM").textContent=s.maybe;$("sK").textContent=s.kyc;$("sI").textContent=s.immediate;$("sR").textContent=s.riders;
-  [["byAM",s.byAM],["byArea",s.byArea]].forEach(function(p){var ks=Object.keys(p[1]).sort(function(a,b){return p[1][b]-p[1][a]}).slice(0,15);bars($(p[0]),ks.map(function(k){return{k:k,v:p[1][k]}}),ks.length?p[1][ks[0]]:1)})}).catch(function(){})}
+  get("action=leadPins").then(function(l){LPINS=l;drawLAm(l);lfBind()}).catch(function(){$("byAM").innerHTML="<div class='empty'>Could not load</div>"});
+  [["byArea",s.byArea]].forEach(function(p){var ks=Object.keys(p[1]).sort(function(a,b){return p[1][b]-p[1][a]}).slice(0,15);bars($(p[0]),ks.map(function(k){return{k:k,v:p[1][k]}}),ks.length?p[1][ks[0]]:1)})}).catch(function(){})}
+// Summary: AM list -> tap -> that AM's partner leads
+var LAM_OPEN="",LPINS=[],LF="";
+// summary boxes are tappable -> list of those partner leads
+function lfBind(){[["sT","all","All partners"],["sY","Yes","Interested – Yes"],["sM","Maybe","Maybe"],["sK","kyc","KYC done"],["sI","now","Can join now"],["sR","riders","Riders offered"]].forEach(function(z){var k=$(z[0]).parentNode;k.style.cursor="pointer";k.onclick=function(){LF=LF===z[1]?"":z[1];lfDraw(z[2])}});
+  $("lfX").onclick=function(){LF="";lfDraw("")};if(LF)lfDraw($("lfT").textContent.replace(/ \(\d+\)$/,""))}
+function lfDraw(title){var c=$("lfCard");document.querySelectorAll("#s-sum .kpi").forEach(function(k){k.classList.remove("sel")});if(!LF){c.classList.add("hide");return}
+  var L=LPINS.filter(function(x){return LF==="all"||(LF==="kyc"?x.kyc:LF==="now"?x.tat==="Immediate":LF==="riders"?x.riders>0:x.int===LF)});
+  if(LF==="riders")L.sort(function(a,b){return(b.riders||0)-(a.riders||0)});else L.sort(function(a,b){var da=lDate(a.date),db=lDate(b.date);return(db?db.t:0)-(da?da.t:0)});
+  var id={all:"sT",Yes:"sY",Maybe:"sM",kyc:"sK",now:"sI",riders:"sR"}[LF];$(id).parentNode.classList.add("sel");
+  $("lfT").textContent=title+" ("+L.length+")";var B=$("lfL");B.innerHTML="";c.classList.remove("hide");
+  if(!L.length){B.innerHTML="<div class='empty'>None</div>";return}
+  L.forEach(function(x){var pr=el("div","lamp");var m=el("div");m.appendChild(el("b",null,x.name+(x.am?" · "+String(x.am).split(" ")[0]:"")));
+    m.appendChild(el("small",null,[(x.pins||[]).join(", "),x.area,x.riders?x.riders+" riders":"",x.tat].filter(Boolean).join(" · ")||"–"));var dt=lDate(x.date);
+    m.appendChild(el("small","ldt",dt?"Added "+dt.txt+" · "+dt.days+" days ago":"Date not recorded (old app)"));pr.appendChild(m);
+    pr.appendChild(el("i",x.int==="Yes"?"y":x.int==="Maybe"?"m":x.int==="No"?"n":"",x.int||"–"));B.appendChild(pr)});
+  c.scrollIntoView({behavior:"smooth",block:"start"})}
+// "12/2/2026 22:33:50" (M/D/YYYY) or "2026-12-02" -> {txt:"02-Dec-2026", days:3}
+function lDate(v){var t=String(v||"").trim(),m,d=null;if(!t)return null;
+  if((m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)))d=new Date(+m[3],+m[1]-1,+m[2]);else if((m=t.match(/^(\d{4})-(\d{2})-(\d{2})/)))d=new Date(+m[1],+m[2]-1,+m[3]);
+  if(!d||isNaN(d))return null;var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+  return{txt:("0"+d.getDate()).slice(-2)+"-"+mo+"-"+d.getFullYear(),days:Math.max(0,Math.floor((Date.now()-d)/864e5)),t:+d}}
+function drawLAm(l){var g={};l.forEach(function(x){var k=x.am||"Not set";(g[k]=g[k]||[]).push(x)});var B=$("byAM");B.innerHTML="";
+  if(!l.length){B.innerHTML="<div class='empty'>No leads yet</div>";return}
+  Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}).forEach(function(am){var L=g[am],c={Yes:0,Maybe:0,No:0};L.forEach(function(x){if(c[x.int]!=null)c[x.int]++});
+    var r=el("div","lam"+(LAM_OPEN===am?" on":""));var h=el("div","lamh");h.appendChild(el("span","lar",LAM_OPEN===am?"▾":"▸"));h.appendChild(el("b",null,am));h.appendChild(el("span","lat",String(L.length)));
+    var ch=el("span","lac");[["Yes","y"],["Maybe","m"],["No","n"]].forEach(function(z){ch.appendChild(el("i",z[1],z[0]+" "+c[z[0]]))});h.appendChild(ch);r.appendChild(h);
+    h.onclick=function(){LAM_OPEN=LAM_OPEN===am?"":am;drawLAm(l)};
+    if(LAM_OPEN===am){var bx=el("div","lamb");var ord={Yes:0,Maybe:1,No:2};L.slice().sort(function(a,b){var o=(ord[a.int]!=null?ord[a.int]:3)-(ord[b.int]!=null?ord[b.int]:3);if(o)return o;var da=lDate(a.date),db=lDate(b.date);return(db?db.t:0)-(da?da.t:0)}).forEach(function(x){var pr=el("div","lamp");var m=el("div");m.appendChild(el("b",null,x.name));
+        var dt=lDate(x.date);m.appendChild(el("small",null,[(x.pins||[]).join(", "),x.area,x.riders?x.riders+" riders":"",x.tat].filter(Boolean).join(" · ")||"–"));
+        m.appendChild(el("small","ldt",dt?"Added "+dt.txt+" · "+dt.days+" days ago":"Date not recorded (old app)"));pr.appendChild(m);
+        pr.appendChild(el("i",x.int==="Yes"?"y":x.int==="Maybe"?"m":x.int==="No"?"n":"",x.int||"–"));bx.appendChild(pr)});r.appendChild(bx)}
+    B.appendChild(r)})}
 function loadPins(){get("action=leadPins").then(function(l){partners=l;drawPinList()}).catch(function(){$("pinList").innerHTML="<div class='empty'>Could not load</div>"})}
 function drawPinList(){var q=digits($("pq").value),map={};partners.forEach(function(p){p.pins.forEach(function(pc){(map[pc]=map[pc]||[]).push(p)})});
   var keys=Object.keys(map).sort(),y=0,n=0;keys.forEach(function(k){if(map[k].some(function(p){return p.int==="Yes"}))y++;if(map[k].every(function(p){return p.int==="No"}))n++});
