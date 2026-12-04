@@ -477,8 +477,10 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stf .pill{font-size:11px;border-radius:10px;padding:2px 7px;text-align:center}.stf .pill.g{background:var(--okbg);color:var(--ok)}.stf .pill.b{background:#E3F0FF;color:#1565C0}.stf .pill.y{background:#FFF6DC;color:#8A5A00}
 .sta{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;cursor:pointer}.sta1{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.sta1 b{font-size:14px;font-weight:500;display:block}.sta1 small{font-size:11.5px;color:var(--muted)}
 .stan{text-align:right}.stan b{font-size:20px;line-height:1}.stat{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.stat span{font-size:11px;background:#FDECEA;color:#B3261E;border-radius:3px;padding:1px 6px}
+.stk small{display:block;font-size:11px;color:var(--muted)}
 .wkchips{display:flex;flex-wrap:wrap;gap:6px}.wkchips span{font-size:12px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:3px 10px;font-weight:500}
 .stf.lv{grid-template-columns:44px 1fr 60px 52px 92px}.hl2{font-size:11px;text-align:center;border-radius:10px;padding:2px 6px;color:var(--muted)}.hl2.r{background:#FDECEA;color:#B3261E}.hl2.y{background:#FFF6DC;color:#8A5A00}.hl2.g{background:var(--okbg);color:var(--ok)}
+#obseg{grid-template-columns:repeat(4,1fr)}#obseg button{font-size:12.5px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -577,7 +579,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 
 <!-- ONBOARDING -->
 <section class="view" id="v-onboard">
-  <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button></div>
+  <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Not live yet</button></div>
   <div id="obBody"><div class="empty">Loading…</div></div>
 </section>
 
@@ -1227,7 +1229,21 @@ function obDraw(){if(!OBD)return;updBar();var B=$("obBody");B.innerHTML="";B.cla
     else s.appendChild(obChips(list,function(f){OBS.f=f;obDraw()}));
     var q=el("input");q.placeholder="Search name, DC, city, pincode or AM";q.value=OBS.q;q.style.margin="10px 0 4px";q.oninput=function(){OBS.q=this.value;var bx=$("obList");bx.innerHTML="";obList(list,bx)};s.appendChild(q);
     var bx=el("div");bx.id="obList";obList(list,bx);s.appendChild(bx);B.appendChild(s);return}
-  if(OBS.sub==="live"){B.className="one";B.appendChild(obLiveSec((OBD.live||[]).filter(function(x){return !OBS.am||x.am===OBS.am})))}}
+  if(OBS.sub==="live"){B.className="one";B.appendChild(obLiveSec(obLiveDcs()))}
+  if(OBS.sub==="wait"){B.className="one";obWaitSec(B)}}
+// DCs in New onboarding Tracking WITHOUT a live week in column V
+function obWaitSec(B){var byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
+  var L=(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
+    var pend=p?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend}});
+  var can=L.filter(function(z){return z.pend&&!z.pend.length}),wait=L.filter(function(z){return !z.pend||z.pend.length});
+  var top=el("div","sec2 full stsum");top.style.borderTopColor="#0C9A93";var h=el("div","sth");h.appendChild(el("b",null,"Not live yet ("+L.length+")"));h.appendChild(el("small",null,"in New onboarding Tracking · no live week in col V"));top.appendChild(h);
+  var k=el("div","stk");k.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";[["b",can.length,"Can go live","all steps done"],["y",wait.length,"Waiting for live","steps still pending"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));d.appendChild(el("small",null,z[3]));k.appendChild(d)});top.appendChild(k);B.appendChild(top);
+  [["Can go live",can,"b"],["Waiting for live",wait,"y"]].forEach(function(g){var s=el("div","sec2 full");var hh=el("div","sth");hh.appendChild(el("b",null,g[0]+" ("+g[1].length+")"));s.appendChild(hh);
+    if(!g[1].length)s.appendChild(el("div","empty","None"));
+    g[1].sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em",null,String(z.x.am).split(" ")[0]));c.appendChild(t1);
+      var tg=el("div","ptag");if(!z.p)tg.appendChild(el("em",null,"Not found in Leads sheet"));else if(!z.pend.length){tg.appendChild(el("em",null,"All steps done – only go-live pending"))}
+      else{tg.appendChild(el("em",null,"Pending:"));z.pend.forEach(function(i){tg.appendChild(el("span",null,OBD.steps[i]))})}c.appendChild(tg);
+      if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s)})}
 document.querySelectorAll("#obseg button").forEach(function(b){b.onclick=function(){if(OBS.sub!==b.dataset.s)push();OBS.sub=b.dataset.s;OBS.f="";OBS.stg="";OBS.part="";OBS.ps=-1;obDraw()}});
 
 // ---------- LEADS ----------
