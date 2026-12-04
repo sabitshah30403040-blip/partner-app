@@ -498,10 +498,17 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .tmon{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px;padding:4px 12px;background:#fff}.tmon small{font-size:11px;color:var(--muted);margin-right:auto}.tmon b{font-size:12.5px;font-weight:500;min-width:62px;text-align:center}.btn2s{border:1px solid var(--line);background:#fff;border-radius:5px;width:26px;height:24px;font-size:14px;line-height:1;cursor:pointer;padding:0}
 .tbtn{border:0;background:#FB8C00;color:#fff;border-radius:6px;padding:9px 14px;font:500 13.5px var(--f);cursor:pointer;margin-top:10px}
 .stk .r b{color:var(--red)}
-.tgr{display:grid;grid-template-columns:1fr 40px 46px 42px 40px 70px;gap:4px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF1F5;font-size:12.5px;cursor:pointer}
-.tgr>span,.tgr>b{text-align:right}.tgr>span:first-child{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgr.h{font-size:10px;color:var(--muted);cursor:default}.tgr b{font-weight:500}
+.tgw{padding-top:10px}.tgk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:stretch;margin-bottom:6px}
+.tgk div{border-radius:6px;background:#F5F8FC;padding:6px 8px}.tgk b{display:block;font-size:18px;font-weight:500;line-height:1.1}.tgk span{display:block;font-size:10.5px;line-height:1.2;color:var(--muted)}.tgk .b b{color:#1F6FE0}.tgk .r b{color:var(--red)}
+.tgedit{border:0;background:#FB8C00;color:#fff;border-radius:6px;padding:0 10px;font:500 12px var(--f);cursor:pointer;white-space:nowrap}
+.tgr{display:grid;grid-template-columns:minmax(0,1fr) 40px 42px 66px 38px 60px;gap:4px;align-items:center;padding:6px 2px;border-bottom:1px solid #F1F3F6;font-size:13px;cursor:pointer}
+.tgr .nm{font-weight:500;color:var(--ink)}.tgr .tg{font-weight:500}
+.cov{position:relative;height:9px;background:#EEF1F5;border-radius:5px;display:flex;overflow:visible}.cov i{display:block;height:100%}.cov i:first-child{border-radius:5px 0 0 5px}
+.cov u{position:absolute;top:-3px;width:2px;height:15px;background:#0A2C5E;margin-left:-1px;text-decoration:none}
+.tgleg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:6px}.tgleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px}.tgleg u{display:inline-block;width:2px;height:10px;background:#0A2C5E;margin-right:3px}
+.tgr>span,.tgr>b{text-align:center}.tgr>span:first-child{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgr.h{font-size:10.5px;line-height:1.2;color:var(--muted);cursor:default;padding:4px 2px 6px;border-bottom:1px solid var(--line);align-items:end}.tgr b{font-weight:500}
 .tgr .g{color:var(--ok)}.tgr .t{color:#0C9A93}.tgr .p{color:#7B57D1}.tgr .o{color:#D98400}
-.tgr .res{font-size:11px;font-weight:500;border-radius:10px;padding:2px 6px;text-align:center}.res.r{background:#FDECEA;color:#B3261E}.res.g{background:var(--okbg);color:#12753D}.res.na{color:var(--muted)}
+.tgr .res{font-size:11px;font-weight:500;border-radius:4px;padding:2px 4px;text-align:center;white-space:nowrap}.res.r{background:#FDECEA;color:#B3261E}.res.g{background:var(--okbg);color:#12753D}.res.na{color:var(--muted)}
 .fun2r{display:grid;grid-template-columns:118px 1fr 28px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.fun2r .fb{height:16px;background:#F1F3F6;border-radius:4px;overflow:hidden}.fun2r i{display:block;height:100%}.fun2r b{text-align:right;font-weight:500}
 .tbig{display:flex;justify-content:space-between;align-items:center;border-radius:8px;padding:12px;margin-top:10px}.tbig span{font-size:13.5px}.tbig b{font-size:24px;font-weight:500}.tbig.g{background:var(--okbg);color:#12753D}.tbig.r{background:#FDECEA;color:#B3261E}
 .tge{display:grid;grid-template-columns:auto 1fr 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EEF1F5;font-size:14px}.tge input{width:70px;padding:7px;font-size:15px;text-align:center;border:1px solid #C9D3E1;border-radius:6px}
@@ -1370,17 +1377,18 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   ms.appendChild(el("small",null,"Target month"));ms.appendChild(pv);ms.appendChild(el("b",null,ymLabel(OBS.tm).replace(/^(\w{3})\w*/,"$1")));ms.appendChild(nx);B.appendChild(ms);
   if(OBS.tam){obTargetDetail(B,tgtCalc(OBS.tam));return}
   var rows=tgtAms().map(tgtCalc),T={t:0,p:0,n:0};rows.forEach(function(r){T.t+=r.t;T.p+=r.pipe;T.n+=r.need});
-  var s=el("div","sec2 full");var k=el("div","stk");k.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
-  [["",T.t,"Target"],["b",T.p,"In pipeline"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);
-  var eb=el("button","tbtn","✎ Set / edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};s.appendChild(eb);B.appendChild(s);
-  var t=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"AM-wise"));h.appendChild(el("small",null,"tap an AM for details"));t.appendChild(h);
-  var hr=el("div","tgr h");["AM","Target","Can go live","Pre-OB","Leads","Result"].forEach(function(x){hr.appendChild(el("span",null,x))});t.appendChild(hr);
-  rows.forEach(function(r){var e=el("div","tgr");e.appendChild(el("span",null,r.am));e.appendChild(el("b",null,r.t?String(r.t):"–"));e.appendChild(el("span","t",String(r.cg.length)));
-    e.appendChild(el("span","p",String(r.pre.length+r.post.length)));e.appendChild(el("span","o",String(r.leads.length)));
-    e.appendChild(el("span","res "+(!r.t?"na":r.need?"r":"g"),!r.t?"no target":r.need?"need "+r.need:"✓ covered"));
+  var t=el("div","sec2 full tgw");
+  var k=el("div","tgk");[["",T.t,"Target"],["b",T.p,"In pipeline"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});
+  var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};k.appendChild(eb);t.appendChild(k);
+  var hr=el("div","tgr h");["Area Manager","Target","Can go<br>live","Pre / Post<br>Onboarding","Leads","Result"].forEach(function(x){var c=el("span");c.innerHTML=x;hr.appendChild(c)});t.appendChild(hr);
+  function shortName(n){var w=String(n).replace(/\d+/g,"").trim().split(/\s+/);return w.length>1?w[0]+" "+w[w.length-1].charAt(0)+".":w[0]}
+  rows.forEach(function(r){var e=el("div","tgr");var nm=el("span","nm",shortName(r.am));nm.title=r.am;e.appendChild(nm);
+    e.appendChild(el("b","tg",r.t?String(r.t):"–"));e.appendChild(el("span","t",String(r.cg.length)));e.appendChild(el("span","p",String(r.pre.length+r.post.length)));e.appendChild(el("span","o",String(r.leads.length)));
+    e.appendChild(el("span","res "+(!r.t?"na":r.need?"r":"g"),!r.t?"–":r.need?"Need "+r.need:"Covered"));
     e.onclick=function(){push();OBS.tam=r.am;obDraw();window.scrollTo(0,0)};t.appendChild(e)});
   if(!rows.length)t.appendChild(el("div","empty","No AMs yet"));
-  t.appendChild(el("div","obnote","Result = Target − Can go live − Pre/Post-Onboarding − Leads. \"need 2\" = 2 more new leads are needed. Live DCs are not counted."));
+
+  t.appendChild(el("div","obnote","New leads needed = Target − Can go live − Pre/Post Onboarding − Leads. Live DCs are not counted. Tap an Area Manager for details."));
   B.appendChild(t)}
 function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["b",r.pipe,"In pipeline"],["r",r.need,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
