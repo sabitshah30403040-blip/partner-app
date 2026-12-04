@@ -459,9 +459,9 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .amr{background:#F1F4F8;font-weight:500;font-size:12px;padding:6px 6px;margin-top:6px;border-radius:3px}
 .sthead{display:flex;justify-content:space-between;align-items:center}.sthead small{display:block;font-size:11.5px;color:var(--muted)}.sthead b{font-size:17px;font-weight:500}
 .stlv{text-align:right}.stlv b{color:var(--ok);font-size:20px;display:block;line-height:1.1}.stlv small{font-size:11px}
-.sttabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px;position:sticky;top:var(--navTop,64px);z-index:4;background:var(--bg);padding:6px 0}
+.sttabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 10px;position:sticky;top:var(--navTop,64px);z-index:4;background:var(--bg);padding:6px 0}
 .sttabs button{border:1px solid var(--line);border-bottom:3px solid var(--line);background:#fff;border-radius:6px;padding:7px 4px 6px;text-align:center;font:inherit;cursor:pointer;min-width:0}
-.sttabs button b{display:block;font-size:19px;font-weight:500;color:var(--c)}.sttabs button span{display:block;font-size:11.5px;font-weight:500;color:var(--ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sttabs button b{display:block;font-size:19px;font-weight:500;color:var(--c)}.sttabs button span{display:block;font-size:10.5px;font-weight:500;color:var(--ink);line-height:1.15;min-height:24px}
 .sttabs button small{font-size:10.5px;color:var(--muted)}.sttabs button.on{border-color:var(--c);border-bottom-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
 .stsum{border-top:4px solid}.sth{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}.sth b{font-size:15px;font-weight:500}.sth small{font-size:11.5px;color:var(--muted)}
 .lnk{border:0;background:none;color:var(--blue,#1F6FE0);font:500 12.5px var(--f);cursor:pointer;padding:0}
@@ -478,6 +478,8 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .sta{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;cursor:pointer}.sta1{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.sta1 b{font-size:14px;font-weight:500;display:block}.sta1 small{font-size:11.5px;color:var(--muted)}
 .stan{text-align:right}.stan b{font-size:20px;line-height:1}.stat{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.stat span{font-size:11px;background:#FDECEA;color:#B3261E;border-radius:3px;padding:1px 6px}
 .stk small{display:block;font-size:11px;color:var(--muted)}
+.cgamt{display:flex;justify-content:space-between;align-items:center;background:#E6F6F4;border-radius:6px;padding:9px 12px;margin:2px 0 10px}.cgamt span{font-size:12.5px;color:#0B6F69}.cgamt b{font-size:20px;color:#0B6F69;font-weight:500}
+.stc1 em.sdamt{flex:0 0 auto;margin-left:auto;font-style:normal;font-weight:500;font-size:13px;color:#0B6F69;background:#E6F6F4;border-radius:4px;padding:1px 7px;white-space:nowrap}
 .wkchips{display:flex;flex-wrap:wrap;gap:6px}.wkchips span{font-size:12px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:3px 10px;font-weight:500}
 .stf.lv{grid-template-columns:44px 1fr 60px 52px 92px}.hl2{font-size:11px;text-align:center;border-radius:10px;padding:2px 6px;color:var(--muted)}.hl2.r{background:#FDECEA;color:#B3261E}.hl2.y{background:#FFF6DC;color:#8A5A00}.hl2.g{background:var(--okbg);color:var(--ok)}
 #obseg{grid-template-columns:repeat(4,1fr)}#obseg button{font-size:12.5px;white-space:nowrap}
@@ -579,7 +581,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 
 <!-- ONBOARDING -->
 <section class="view" id="v-onboard">
-  <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Not live yet</button></div>
+  <div class="seg" id="obseg"><button class="on" data-s="sum">Summary</button><button data-s="partners">Partners</button><button data-s="live">Live DCs</button><button data-s="wait">Can go live</button></div>
   <div id="obBody"><div class="empty">Loading…</div></div>
 </section>
 
@@ -1097,6 +1099,7 @@ var STAGES=[
  {k:"sel", n:"Leads",           c:"#D98400", ix:[1,2,3],          sub:"SD not received yet"},
  {k:"pre", n:"Pre-Onboarding",  c:"#7B57D1", ix:[4,5,6,7,8],      sub:"after SD → Training"},
  {k:"post",n:"Post-Onboarding", c:"#1F6FE0", ix:[9,10,11,12,13,14,15,16,17], sub:"Loadshare → Capacity"},
+ {k:"cgl", n:"Can go live",     c:"#0C9A93", ix:[],               sub:"New onboarding · no live week"},
  {k:"fin", n:"Live",            c:"#169C4A", ix:[],               sub:"New onboarding · col V"}];
 function stg(k){return STAGES.filter(function(z){return z.k===k})[0]}
 function stDone(x,k){return stg(k).ix.every(function(i){return x.steps[i]==="done"})}
@@ -1118,10 +1121,11 @@ function obStageView(list){var B=$("obBody");B.className="one";OBS.tab=OBS.tab||
   var top=el("div","sec2 full sthead");var l=el("div");l.appendChild(el("small",null,OBS.am?"Area Manager":"Cluster Head view"));l.appendChild(el("b",null,OBS.am||"All AMs"));top.appendChild(l);
   var nL=obLiveDcs().length;var r=el("div","stlv");r.appendChild(el("b",null,String(nL)));r.appendChild(el("small",null,"live DCs · "+list.length+" leads"));top.appendChild(r);B.appendChild(top);
   // stage tabs
-  var tb=el("div","sttabs");STAGES.forEach(function(z){var n=z.k==="fin"?obLiveDcs().length:list.filter(function(x){return x.stage!=="Live"&&stIn(x,z.k)&&(z.k==="sel"||stPend(x,z.k).length)}).length;
-    var b=el("button",z.k===OBS.tab?"on":"");b.style.setProperty("--c",z.c);b.appendChild(el("b",null,String(n)));b.appendChild(el("span",null,z.n));b.appendChild(el("small",null,z.k==="fin"?"live":z.k==="sel"?"SD awaited":"pending"));
+  var tb=el("div","sttabs");STAGES.forEach(function(z){var n=z.k==="fin"?obLiveDcs().length:z.k==="cgl"?obWaitList().length:list.filter(function(x){return x.stage!=="Live"&&stIn(x,z.k)&&(z.k==="sel"||stPend(x,z.k).length)}).length;
+    var b=el("button",z.k===OBS.tab?"on":"");b.style.setProperty("--c",z.c);b.appendChild(el("b",null,String(n)));b.appendChild(el("span",null,z.n));b.appendChild(el("small",null,z.k==="fin"?"live":z.k==="sel"?"SD awaited":z.k==="cgl"?"waiting":"pending"));
     b.onclick=function(){if(OBS.tab!==z.k){OBS.tab=z.k;OBS.ps=-1;obDraw()}};tb.appendChild(b)});B.appendChild(tb);
   if(OBS.tab==="fin"){obFinalTab(list,B);if(!OBS.am&&OBD.all)B.appendChild(obStageAms(list));return}
+  if(OBS.tab==="cgl"){obWaitSec(B);return}
   var P=list.filter(function(x){return x.stage!=="Live"&&stIn(x,OBS.tab)});
   // step summary
   var sm=el("div","sec2 full stsum");sm.style.borderTopColor=T.c;var h=el("div","sth");h.appendChild(el("b",null,T.n+" – step summary"));h.appendChild(el("small",null,P.length+" partners at this stage · tap a step to filter"));sm.appendChild(h);
@@ -1232,18 +1236,31 @@ function obDraw(){if(!OBD)return;updBar();var B=$("obBody");B.innerHTML="";B.cla
   if(OBS.sub==="live"){B.className="one";B.appendChild(obLiveSec(obLiveDcs()))}
   if(OBS.sub==="wait"){B.className="one";obWaitSec(B)}}
 // DCs in New onboarding Tracking WITHOUT a live week in column V
-function obWaitSec(B){var byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
-  var L=(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
-    var pend=p?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend}});
+function obAmt(v){var n=Number(String(v||"").replace(/[^0-9.]/g,""));return isNaN(n)?0:n}
+function obRs(n){return n?"₹"+Math.round(n).toLocaleString("en-IN"):"₹0"}
+function obWaitList(){var byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
+  return(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
+    var pend=p?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend,amt:p?obAmt(p.sdv):0}})}
+function obWaitSec(B){var L=obWaitList();
   var can=L.filter(function(z){return z.pend&&!z.pend.length}),wait=L.filter(function(z){return !z.pend||z.pend.length});
-  var top=el("div","sec2 full stsum");top.style.borderTopColor="#0C9A93";var h=el("div","sth");h.appendChild(el("b",null,"Not live yet ("+L.length+")"));h.appendChild(el("small",null,"in New onboarding Tracking · no live week in col V"));top.appendChild(h);
-  var k=el("div","stk");k.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";[["b",can.length,"Can go live","all steps done"],["y",wait.length,"Waiting for live","steps still pending"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));d.appendChild(el("small",null,z[3]));k.appendChild(d)});top.appendChild(k);B.appendChild(top);
-  [["Can go live",can,"b"],["Waiting for live",wait,"y"]].forEach(function(g){var s=el("div","sec2 full");var hh=el("div","sth");hh.appendChild(el("b",null,g[0]+" ("+g[1].length+")"));s.appendChild(hh);
+  var tot=L.reduce(function(a,z){return a+z.amt},0);
+  var top=el("div","sec2 full stsum");top.style.borderTopColor="#0C9A93";var h=el("div","sth");h.appendChild(el("b",null,"Can go live ("+L.length+")"));h.appendChild(el("small",null,"New onboarding Tracking · no live week yet"));top.appendChild(h);
+  var amt=el("div","cgamt");amt.appendChild(el("span",null,"Verified SD amount waiting to go live"));amt.appendChild(el("b",null,obRs(tot)));top.appendChild(amt);
+  var k=el("div","stk");k.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";[["b",can,"Ready – only go-live pending"],["y",wait,"Waiting – steps pending"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1].length)));d.appendChild(el("span",null,z[2]));
+    d.appendChild(el("small",null,obRs(z[1].reduce(function(a,q){return a+q.amt},0))));k.appendChild(d)});top.appendChild(k);B.appendChild(top);
+  [["Ready – only go-live pending",can],["Waiting – steps pending",wait]].forEach(function(g){var s=el("div","sec2 full");var hh=el("div","sth");hh.appendChild(el("b",null,g[0]+" ("+g[1].length+")"));hh.appendChild(el("small",null,obRs(g[1].reduce(function(a,q){return a+q.amt},0))));s.appendChild(hh);
     if(!g[1].length)s.appendChild(el("div","empty","None"));
-    g[1].sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em",null,String(z.x.am).split(" ")[0]));c.appendChild(t1);
+    g[1].sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)||b.amt-a.amt}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,(z.p?z.p.name:"–")+(OBS.am?"":" · "+String(z.x.am).split(" ")[0])));
+      t1.appendChild(el("em","sdamt",z.amt?obRs(z.amt):"SD –"));c.appendChild(t1);
       var tg=el("div","ptag");if(!z.p)tg.appendChild(el("em",null,"Not found in Leads sheet"));else if(!z.pend.length){tg.appendChild(el("em",null,"All steps done – only go-live pending"))}
       else{tg.appendChild(el("em",null,"Pending:"));z.pend.forEach(function(i){tg.appendChild(el("span",null,OBD.steps[i]))})}c.appendChild(tg);
-      if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s)})}
+      if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s)});
+  if(!OBS.am&&OBD.all){var g={};L.forEach(function(z){var a=g[z.x.am]||(g[z.x.am]={n:0,amt:0,ready:0});a.n++;a.amt+=z.amt;if(z.pend&&!z.pend.length)a.ready++});
+    var s=el("div","sec2 full");var hh=el("div","sth");hh.appendChild(el("b",null,"Area Managers – Can go live"));hh.appendChild(el("small",null,"tap an AM"));s.appendChild(hh);
+    Object.keys(g).sort(function(a,b){return g[b].amt-g[a].amt}).forEach(function(am){var r=el("div","sta");var t=el("div","sta1");t.appendChild(el("span","av3",am.split(" ").filter(Boolean).map(function(w){return w[0]}).slice(0,2).join("").toUpperCase()));
+      var nm=el("div");nm.appendChild(el("b",null,am));nm.appendChild(el("small",null,g[am].n+" DCs waiting · "+g[am].ready+" ready"));t.appendChild(nm);
+      var nb=el("div","stan");nb.appendChild(el("b",null,obRs(g[am].amt)));nb.lastChild.style.color="#0C9A93";nb.lastChild.style.fontSize="16px";nb.appendChild(el("small",null,"SD amount"));t.appendChild(nb);r.appendChild(t);
+      r.onclick=function(){push();OBS.am=am;OBS.sub="sum";OBS.tab="cgl";OBS.ps=-1;obDraw();window.scrollTo(0,0)};s.appendChild(r)});B.appendChild(s)}}
 document.querySelectorAll("#obseg button").forEach(function(b){b.onclick=function(){if(OBS.sub!==b.dataset.s)push();OBS.sub=b.dataset.s;OBS.f="";OBS.stg="";OBS.part="";OBS.ps=-1;obDraw()}});
 
 // ---------- LEADS ----------
