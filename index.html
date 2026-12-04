@@ -1009,7 +1009,16 @@ function obRejKey(name,pin){return String(name||"").replace(/[\s\u00A0]+/g," ").
 function obApplyRej(d){var rk={};(d.appRejected||[]).forEach(function(r){rk[r.key]=r});d.rejList=[];
   d.partners=(d.partners||[]).filter(function(x){var r=rk[obRejKey(x.name,x.pin)];if(r){r.p=x;d.rejList.push(r);return false}return true});
   (d.appRejected||[]).forEach(function(r){if(!r.p)d.rejList.push(r)});return d}
-function obFixLive(d){obApplyRej(d);var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
+// target sheet names can be typed any way -> match to the AM name used in the data
+function amToks(n){return String(n||"").toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(function(w){return w.length>1}).map(function(w){return /^(mohd|md|mohammad|mohammed|muhammad)$/.test(w)?"mohd":w})}
+function tokEq(a,b){return a===b||(a.length>=3&&b.length>=3&&(a.indexOf(b)===0||b.indexOf(a)===0))}
+function amMatch(name,canon){var t=amToks(name);if(!t.length)return name;var best=null,bs=0,tie=false;
+  canon.forEach(function(c){var ct=amToks(c),hit=t.filter(function(w){return ct.some(function(x){return tokEq(w,x)})}).length;
+    var ok=hit===t.length||hit>=2;if(!ok)return;var sc=hit*10-Math.abs(ct.length-t.length);if(sc>bs){bs=sc;best=c;tie=false}else if(sc===bs)tie=true});
+  return best&&!tie?best:name}
+function obFixTargets(d){var cs={};(d.partners||[]).forEach(function(x){if(x.am)cs[x.am]=1});(d.live||[]).forEach(function(y){if(y.am)cs[y.am]=1});var canon=Object.keys(cs);
+  Object.keys(d.targets||{}).forEach(function(m){var o={};Object.keys(d.targets[m]).forEach(function(n){var c=amMatch(n,canon);o[c]=(o[c]||0)+d.targets[m][n]});d.targets[m]=o})}
+function obFixLive(d){obApplyRej(d);obFixTargets(d);var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
   (d.partners||[]).forEach(function(x){var w=wk[String(x.dc||"").trim().toUpperCase()];
     if(w){x.stage="Live";x.liveWk=w}else if(x.stage==="Live"){x.stage=/complete/i.test(String(x.pend||""))?"Ready":"In process";x.liveWk=""}});
   return d}
