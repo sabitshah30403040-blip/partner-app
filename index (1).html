@@ -533,6 +533,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .lamp b{font-weight:500;font-size:13px;display:block}.lamp small{font-size:11px;color:var(--muted)}
 .lamp small.ldt{display:block;color:#0A2C5E;margin-top:2px}
 #s-sum .kpi.sel{outline:2px solid #2874F0;outline-offset:-2px}#lfL .lamp{padding:9px 0}
+.sRowTap{cursor:pointer}.sRowTap:hover{background:#fff5f5}.tapHint{font-weight:600;color:var(--red);font-size:11px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -608,7 +609,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
     <div class="dck hide" id="dcK">
       <div class="dr dh"><span></span><span>Total</span><span>Called</span><span>Pending</span></div>
       <div class="dr"><span class="dl"><span class="dot b"></span>UNDEL</span><b id="dT">0</b><b class="g" id="dU">0</b><b class="a" id="dP">0</b></div>
-      <div class="dr"><span class="dl"><span class="dot r"></span>Suspicious</span><b id="dST">0</b><b class="g" id="dSU">0</b><b class="a" id="dSP">0</b></div>
+      <div class="dr sRowTap" id="dSRow" title="Tap to see all suspicious AWBs"><span class="dl"><span class="dot r"></span>Suspicious <small class="tapHint">tap ›</small></span><b id="dST">0</b><b class="g" id="dSU">0</b><b class="a" id="dSP">0</b></div>
     </div>
   </div>
   <div class="card hide" id="rCard"><label>2. Select rider</label><div class="riders" id="riders"></div></div>
@@ -911,7 +912,7 @@ function pickDc(keepFe){setTimeout(updBar,0);var v=$("dc").value.trim().toUpperC
   get("action=riders&dc="+encodeURIComponent(dc)).then(function(r){RIDERS=r;drawRiders();if(keepFe&&r.some(function(y){return y.fe===keepFe}))pickFe(keepFe)})}
 function drawDcK(){var d=DCS[CUR.toUpperCase()];if(!d)return;$("dcK").classList.remove("hide");$("dT").textContent=d.total;$("dU").textContent=d.total-d.pending;$("dP").textContent=d.pending;
   var st=d.susTotal||0,sp=d.sus||0;$("dST").textContent=st;$("dSU").textContent=st-sp;$("dSP").textContent=sp}
-function drawRiders(){var b=$("riders");b.innerHTML="";RIDERS.forEach(function(x){var c=el("button","rchip"+(x.pending?"":" zero")+(x.fe===FE?" on":""),x.fe);if(x.total||!x.sus)c.appendChild(el("small",null,String(x.pending)));if(x.sus)c.appendChild(el("small","sb","⚠ "+x.sus));c.onclick=function(){if(!FE)push();pickFe(x.fe)};b.appendChild(c)})};var _dr=drawRiders;drawRiders=function(){_dr();updBar()};
+function drawRiders(){var b=$("riders");b.innerHTML="";RIDERS.forEach(function(x){var c=el("button","rchip"+((x.pending||x.sus)?"":" zero")+(x.fe===FE?" on":""),x.fe);if(x.total||!x.sus)c.appendChild(el("small",null,String(x.pending)));if(x.susTotal)c.appendChild(el("small","sb"+(x.sus?"":" sbok"),x.sus?"⚠ "+x.sus+"/"+x.susTotal:"⚠ "+x.susTotal+" ✓"));c.onclick=function(){if(!FE)push();pickFe(x.fe)};b.appendChild(c)})};var _dr=drawRiders;drawRiders=function(){_dr();updBar()};
 function pickFe(fe,silent){FE=fe;drawRiders();if(!silent)$("awbs").innerHTML="<div class='card empty'>Loading AWBs…</div>";
   get("action=awbs&dc="+encodeURIComponent(CUR)+"&fe="+encodeURIComponent(fe)).then(function(a){var L=$("awbs");L.innerHTML="";
     if(!a.length){L.innerHTML="<div class='card empty'>No AWB for this rider</div>";return}
@@ -919,7 +920,7 @@ function pickFe(fe,silent){FE=fe;drawRiders();if(!silent)$("awbs").innerHTML="<d
     a.forEach(function(x){var c=el("div","awb"+(x.sus?" sus":(x.answer?" done":"")));var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));
       var cp=el("button","cp","Copy");cp.onclick=function(){copy(x.awb,cp)};top.appendChild(cp);c.appendChild(top);
       if(x.sus){var why=x.susReason?String(x.susReason).replace(/_/g," ").toLowerCase().replace(/^./,function(m){return m.toUpperCase()}):"";
-        if(x.resolved||x.called){c.className="awb susok";c.appendChild(el("span","susTag ok","✓ "+(x.audit?String(x.audit).toUpperCase():(x.resolved?"RESOLVED IN LOG10":"CALLED FROM LOG10"))));
+        if(x.resolved||x.called){c.className="awb susok";c.appendChild(el("span","susTag ok",susLabel(x)));
           var k=el("div","susNote ok");if(why)k.appendChild(el("span","why","Suspicious reason: "+why));
           k.appendChild(document.createTextNode(x.resolved?"This suspicious shipment is resolved in Log10. Nothing more to do.":"Call made from Log10. Waiting for Log10 to mark it resolved."));
           c.appendChild(k);if(!x.inList){L.appendChild(c);return}}
@@ -937,6 +938,20 @@ function pickFe(fe,silent){FE=fe;drawRiders();if(!silent)$("awbs").innerHTML="<d
       R.forEach(function(r){var p=el("option",null,r);p.value=r;s.appendChild(p)});if(x.answer&&R.indexOf(x.answer)<0){var q=el("option",null,x.answer);q.value=x.answer;s.appendChild(q)}
       s.value=x.answer||"";s.onchange=uCount;c.appendChild(s);L.appendChild(c)});
     $("uBar").classList.toggle("hide",!a.some(function(x){return !x.sus||x.inList}));uCount();if(!silent)h.scrollIntoView({behavior:"smooth",block:"start"})})}
+function susLabel(x){return x.resolved||x.called?"✓ "+(x.audit?String(x.audit).toUpperCase():(x.resolved?"RESOLVED IN LOG10":"CALLED FROM LOG10")):"SUSPICIOUS – NO CALL"}
+function showDcSus(){if(!CUR)return;bLoad().then(function(b){var a=b.rows.filter(function(x){return x.dc===CUR&&x.sus});
+  a.sort(function(p,q){return((p.resolved||p.called)?1:0)-((q.resolved||q.called)?1:0)||String(p.fe).localeCompare(String(q.fe))});
+  FE="";drawRiders();$("uBar").classList.add("hide");var L=$("awbs");L.innerHTML="";
+  var dn=a.filter(function(x){return x.resolved||x.called}).length;
+  var h=el("div","eyebrow","Suspicious – DC "+CUR+" ("+a.length+") · "+dn+" called, "+(a.length-dn)+" pending");L.appendChild(h);
+  if(!a.length){L.appendChild(el("div","card empty","No suspicious AWB for this DC"));return}
+  a.forEach(function(x){var ok=x.resolved||x.called,c=el("div","awb "+(ok?"susok":"sus"));var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));
+    var cp=el("button","cp","Copy");cp.onclick=function(){copy(x.awb,cp)};top.appendChild(cp);c.appendChild(top);
+    c.appendChild(el("span","susTag"+(ok?" ok":""),susLabel(x)));
+    var why=x.susReason?String(x.susReason).replace(/_/g," ").toLowerCase().replace(/^./,function(m){return m.toUpperCase()}):"Suspicious";
+    c.appendChild(el("div","meta","Rider: "+x.fe+"  ·  Reason: "+why));L.appendChild(c)});
+  h.scrollIntoView({behavior:"smooth",block:"start"})})}
+$("dSRow").onclick=function(){if(!FE)push();showDcSus()};
 function uCount(){var n=0;document.querySelectorAll("#awbs select").forEach(function(s){if(s.value&&s.value!==s.dataset.old)n++});
   $("uMsg").className="";$("uMsg").textContent=n?n+" change(s) not saved":"Pick a result for each AWB";$("uSave").disabled=!n}
 function copy(t,b){var ok=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)};
