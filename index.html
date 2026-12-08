@@ -1163,6 +1163,7 @@ function ltCodAm(){var c=ltB("codDc"),de=ltCol(c,/^del$/i),oo=ltCol(c,/^oor$/i),
   return{h:["AM","COD DCs","DEL","OOR","UNDEL","OFD","COD FAD%"],am:0,r:order.map(function(a){var m=M[a];return[a,String(m[1]),String(m[2]),String(m[3]),String(m[4]),String(m[5]),m[5]?String(m[2]/m[5]):""]})}}
 // fill a blank AM from the same DC code seen in any other block (backup to the sheet-side fill)
 function ltFixAm(d){if(!d||!d.blocks)return;var M={},B=d.blocks;
+  Object.keys(B).forEach(function(k){var b=B[k];if(b&&b.r)b.r=b.r.filter(function(r){var a=String(r[0]||"").trim(),c=String(r[1]||"").trim();return !((/\S\s+total$/i.test(a)&&!/^grand total$/i.test(a))||/\S\s+total$/i.test(c))})});
   function dcCol(b){for(var i=0;i<(b.h||[]).length;i++)if(/dc\s*code/i.test(b.h[i]))return i;return -1}
   Object.keys(B).forEach(function(k){var b=B[k],c=dcCol(b);if(!b.r||b.am<0||c<0)return;b.r.forEach(function(r){var a=String(r[b.am]||"").trim(),dc=String(r[c]||"").trim().toUpperCase();if(a&&dc&&!/total/i.test(a))M[dc]=a})});
   Object.keys(B).forEach(function(k){var b=B[k],c=dcCol(b);if(!b.r||b.am<0||c<0)return;b.r.forEach(function(r){if(!String(r[b.am]||"").trim()){var a=M[String(r[c]||"").trim().toUpperCase()];if(a)r[b.am]=a}})})}
