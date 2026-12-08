@@ -552,20 +552,22 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .ltupd{margin-left:auto;font-size:11px;color:var(--muted)}
 .lttabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lttabs button{padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px var(--f);color:var(--muted);cursor:pointer}
 .lttabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.ltkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:8px}.ltk{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;line-height:1.25}
-.ltk small{display:block;color:var(--muted);font-size:10.5px}.ltk b{display:inline-block;font-size:16px;margin-right:6px}.ltk span{font-size:10.5px;color:var(--muted)}.ltk b.r{color:var(--red)}.ltk b.a{color:#B06000}.ltk b.g{color:var(--ok)}
-.ltgrid{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-bottom:8px}.ltgrid>.ltcard{flex:1 1 auto;margin-bottom:0!important;min-width:0;max-width:100%}
-.ltcard{padding:0!important;overflow:hidden;margin-bottom:8px!important;border-radius:8px!important}
-.lth{display:flex;align-items:baseline;gap:8px;padding:5px 9px;border-bottom:1px solid var(--line)}.lth b{font-size:12.5px}.lth small{color:var(--muted);font-size:10.5px}.lth .ltcnt{margin-left:auto;font-size:10.5px;color:var(--muted)}
-.ltwrap{overflow-x:auto}.lttbl{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.25}
-.lttbl th{background:#F6F7F9;color:#5B6B86;font-weight:600;font-size:10px;padding:3px 6px;text-align:right;vertical-align:bottom;max-width:92px;white-space:normal}
-.lttbl th.l,.lttbl td.l{text-align:left}.lttbl td{padding:3px 6px;border-top:1px solid #EEF1F5;text-align:right;white-space:nowrap}.lttbl td.l{font-weight:600}
-.lttbl tr.clk{cursor:pointer}.lttbl tr.clk:hover{background:#EEF3FF}.lttbl tr.clk td.l{color:var(--blue)}.lttbl tr.tot td{background:#F6F7F9;font-weight:700}
-.lttbl td.g{color:var(--ok);font-weight:700}.lttbl td.a{color:#B06000;font-weight:700}.lttbl td.r{color:var(--red);font-weight:700}
-.lttbl td.heat1{background:#FFF6DC;color:#B06000;font-weight:700}.lttbl td.heat2{background:#FDECEA;color:var(--red);font-weight:700}
-.ltmore{display:block;width:100%;border:0;border-top:1px solid var(--line);background:#fff;padding:5px;font:600 11.5px var(--f);color:var(--blue);cursor:pointer}
+.ltkpis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ltk{border-radius:6px;padding:4px 10px;line-height:1.2;border:1px solid #D0D7DE;background:#fff;min-width:120px}
+.ltk small{display:block;color:var(--muted);font-size:10px;font-weight:600}.ltk b{display:inline-block;font-size:14.5px;margin-right:6px;color:#1F2937}.ltk span{font-size:10px;color:var(--muted)}
+.ltk.kr b{color:#C5221F}.ltk.ka b{color:#B06000}.ltk.kcv b,.ltk.kcf b{color:#1F2937}.ltk b.g{color:var(--ok)!important}.ltk b.a{color:#B06000!important}.ltk b.r{color:#C5221F!important}
+.ltgrid{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-bottom:10px}.ltgrid>.ltcard{flex:0 1 auto;margin-bottom:0!important;min-width:0;max-width:100%}
+.ltcard{padding:0!important;overflow:hidden;width:fit-content;max-width:100%;margin-bottom:10px!important;border-radius:4px!important;border:1px solid #C4CBD4!important;box-shadow:none!important;background:#fff}
+.lth{display:flex;align-items:baseline;gap:8px;padding:5px 8px;background:#fff;border-bottom:1px solid #C4CBD4}.lth b{font-size:12.5px;color:#1F2937}.lth small{color:var(--muted);font-size:10.5px}.lth .ltcnt{margin-left:auto;font-size:10.5px;color:var(--muted)}
+.ltwrap{overflow-x:auto}.lttbl{width:auto;border-collapse:collapse;font-size:11.5px;line-height:1.25}
+.lttbl th,.lttbl td{border:1px solid #D9DEE4}.lttbl tr>*:first-child{border-left:0}.lttbl tr>*:last-child{border-right:0}.lttbl tr:last-child td{border-bottom:0}
+.lttbl th{background:#F1F3F4;color:#3C4043;font-weight:700;font-size:10px;padding:3px 6px;text-align:right;vertical-align:bottom;max-width:92px;white-space:normal;border-top:0}
+.lttbl th.l,.lttbl td.l{text-align:left}.lttbl td{padding:3px 6px;text-align:right;white-space:nowrap;color:#202124}.lttbl td.l{font-weight:600}
+.lttbl tr.clk{cursor:pointer}.lttbl tr.clk:hover td{background:#E8F0FE}.lttbl tr.clk td.l{color:#1A73E8}.lttbl tr.tot td{background:#F1F3F4;font-weight:700}
+.lttbl td.g{color:var(--ok);font-weight:700}.lttbl td.a{color:#B06000;font-weight:700}.lttbl td.r{color:#C5221F;font-weight:700}
+.lttbl td.heat1{background:#FFF8E1;color:#B06000;font-weight:700}.lttbl td.heat2{background:#FCE8E6;color:#C5221F;font-weight:700}
+.ltmore{display:block;width:100%;border:0;border-top:1px solid #D9DEE4;background:#fff;padding:5px;font:600 11.5px var(--f);color:var(--blue);cursor:pointer}
 .ltempty{padding:8px 10px;font-size:11.5px;color:var(--muted)}.ltq{margin:0 0 8px;padding:6px 10px!important;font-size:12.5px!important}
-@media(max-width:760px){#v-live .lttabs,#v-live .ltbar,#ltBody{margin-left:8px;margin-right:8px}.ltgrid>.ltcard{flex-basis:100%}.ltkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ltupd{margin-left:0;width:100%}.lttbl{font-size:11px}.ltk b{font-size:15px}}
+@media(max-width:760px){#v-live .lttabs,#v-live .ltbar,#ltBody{margin-left:8px;margin-right:8px}.ltk{flex:1 1 40%}.ltgrid>.ltcard{flex-basis:100%}.ltupd{margin-left:0;width:100%}.lttbl{font-size:11px}}
 </style>
 </head>
 <body>
@@ -666,7 +668,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 <!-- LIVE TRACKING -->
 <section class="view" id="v-live">
   <div class="ltbar" id="ltCrumb"></div>
-  <div class="lttabs" id="ltTabs"><button data-t="pend" class="on">Pendency</button><button data-t="fad">Conversion (FAD)</button><button data-t="dc">DC details</button><button data-t="trips">Trips</button></div>
+  <div class="lttabs" id="ltTabs"><button data-t="pend" class="on" style="--c:#3949AB">Pendency</button><button data-t="fad" style="--c:#188038">Conversion (FAD)</button><button data-t="dc" style="--c:#546E7A">DC details</button><button data-t="trips" style="--c:#1A73E8">Trips</button></div>
   <div id="ltBody"><div class="empty">Loading…</div></div>
 </section>
 
@@ -1119,7 +1121,7 @@ function ltIsTot(r){return /grand\s*total|^total$/i.test(String(r[0]||"").trim()
 function ltMine(b,r){return !LT.am||b.am<0||String(r[b.am]).trim()===LT.am}
 function ltCol(b,re){for(var i=0;i<b.h.length;i++)if(re.test(b.h[i]))return i;return -1}
 function ltShortAm(n){var w=String(n).split(" ");return w.length>2?w[0]+" "+w[w.length-1]:n}
-function ltH(h){return String(h||"").trim()}
+function ltH(h){var t=String(h||"").trim().replace(/_/g," ");if(/^reattempt\s*·\s*0$/i.test(t))return"0 day";if(/^\d+$/.test(t))return t+(t==="1"?" day":" days");return t}
 function ltPill(cls,t){return"<span class='ltpill "+cls+"'>"+t+"</span>"}
 // total row from the rows shown (sums; % = DEL/OFD; per FE = OFD/FE)
 function ltTotRow(b,rows,cols){var de=ltCol(b,/^del$/i),of=ltCol(b,/^ofd$/i),fe=ltCol(b,/^fe'?s$/i),out=b.h.map(function(){return""}),S={};
@@ -1127,7 +1129,9 @@ function ltTotRow(b,rows,cols){var de=ltCol(b,/^del$/i),of=ltCol(b,/^ofd$/i),fe=
   b.h.forEach(function(h,i){if(ltIsPct(h)){if(de>-1&&of>-1&&S[of])out[i]=String(S[de]/S[of])}else if(/prod|per fe/i.test(h)){if(of>-1&&fe>-1&&S[fe])out[i]=(S[of]/S[fe]).toFixed(1)}else if(S[i]!=null)out[i]=String(S[i])});
   out[cols[0]]="Total";return out}
 // generic compact table: opt={cols,title,note,click,hideAm,sortDesc,sortAsc,limit,heat,q,total,id}
-function ltTable(b,opt){opt=opt||{};var c=el("div","card ltcard");if(opt.id)c.id=opt.id;var hd=el("div","lth");hd.appendChild(el("b",null,opt.title||""));if(opt.note)hd.appendChild(el("small",null,opt.note));c.appendChild(hd);
+var LT_COL={indigo:["#3949AB","#E8EAF6"],orange:["#E8710A","#FEF0E1"],purple:["#8E24AA","#F3E5F5"],green:["#188038","#E6F4EA"],teal:["#00897B","#E0F2F1"],pink:["#D81B60","#FCE4EC"],blue:["#1A73E8","#E8F0FE"],slate:["#546E7A","#ECEFF1"]};
+function ltColCls(h){h=String(h||"");if(/before\s*9|received before/i.test(h))return" cR";if(/reattempt/i.test(h)&&!/total/i.test(h))return" cA";if(/grand total|total$/i.test(h))return" cT";if(/^ofd/i.test(h))return" cB";if(/^del$/i.test(h))return" cG";if(/^undel$/i.test(h))return" cR";if(/^oor$/i.test(h))return" cP";return""}
+function ltTable(b,opt){opt=opt||{};var c=el("div","card ltcard");if(opt.id)c.id=opt.id;var cc=LT_COL[opt.color||"slate"];c.style.setProperty("--c",cc[0]);c.style.setProperty("--cl",cc[1]);var hd=el("div","lth");hd.appendChild(el("b",null,opt.title||""));if(opt.note)hd.appendChild(el("small",null,opt.note));c.appendChild(hd);
   var rows=b.r.filter(function(r){return ltMine(b,r)});var tot=rows.filter(ltIsTot);rows=rows.filter(function(r){return !ltIsTot(r)});
   if(opt.q){var q=opt.q.toUpperCase();rows=rows.filter(function(r){return r.join(" ").toUpperCase().indexOf(q)>-1})}
   if(opt.sortDesc!=null)rows.sort(function(x,y){return(ltN(y[opt.sortDesc])||0)-(ltN(x[opt.sortDesc])||0)});
@@ -1138,7 +1142,7 @@ function ltTable(b,opt){opt=opt||{};var c=el("div","card ltcard");if(opt.id)c.id
   if(opt.total)tot=[ltTotRow(b,rows,cols)];
   var key=opt.key||opt.title,lim=opt.limit&&!LT.more[key]?opt.limit:1e9;
   var wrap=el("div","ltwrap"),t=el("table","lttbl"),tr=el("tr");cols.forEach(function(i,j){tr.appendChild(el("th",j===0||i===b.am||/name/i.test(b.h[i])?"l":null,ltH(b.h[i])))});t.appendChild(tr);
-  function row(r,isTot){var tr=el("tr",isTot?"tot":(opt.click?"clk":""));cols.forEach(function(i,j){var h=b.h[i]||"",v=ltFmt(r[i],h),td=el("td",j===0||i===b.am||/name/i.test(h)?"l":null,v);
+  function row(r,isTot){var tr=el("tr",isTot?"tot":(opt.click?"clk":""));cols.forEach(function(i,j){var h=b.h[i]||"",v=ltFmt(r[i],h),td=el("td",(j===0||i===b.am||/name/i.test(h)?"l":"")+(j>0?ltColCls(h):""),v);
       if(!isTot&&opt.heat&&opt.heat.indexOf(i)>-1){var n=ltN(r[i]);if(n>0)td.className+=" heat"+(n>=5?"2":"1")}
       if(ltIsPct(h)){var p=ltPctVal(r[i]);if(!isNaN(p))td.className+=p>=85?" g":(p>=75?" a":" r")}
       tr.appendChild(td)});
@@ -1146,7 +1150,7 @@ function ltTable(b,opt){opt=opt||{};var c=el("div","card ltcard");if(opt.id)c.id
   rows.slice(0,lim).forEach(function(r){row(r,false)});tot.forEach(function(r){row(r,true)});wrap.appendChild(t);c.appendChild(wrap);
   if(rows.length>lim){var m=el("button","ltmore","Show all "+rows.length);m.onclick=function(){LT.more[key]=1;ltDraw()};c.appendChild(m)}
   return c}
-function ltKpis(list){var g=el("div","ltkpis");list.forEach(function(k){var d=el("div","ltk");d.appendChild(el("small",null,k[0]));d.appendChild(el("b",k[2]||null,k[1]));if(k[3])d.appendChild(el("span",null,k[3]));g.appendChild(d)});return g}
+function ltKpis(list){var g=el("div","ltkpis");list.forEach(function(k){var d=el("div","ltk k"+(k[4]||k[2]||"n"));d.appendChild(el("small",null,k[0]));d.appendChild(el("b",k[2]||null,k[1]));if(k[3])d.appendChild(el("span",null,k[3]));g.appendChild(d)});return g}
 function ltSum(b,ci){var t=0;if(ci<0)return NaN;b.r.forEach(function(r){if(!ltIsTot(r)&&ltMine(b,r)){var n=ltN(r[ci]);if(!isNaN(n))t+=n}});return t}
 function fmtN(n){return isNaN(n)?"–":Math.round(n).toLocaleString("en-IN")}
 function ltPct(a,b){return b?(a/b*100).toFixed(1)+"%":"–"}
@@ -1159,6 +1163,15 @@ function ltCodAm(){var c=ltB("codDc"),de=ltCol(c,/^del$/i),oo=ltCol(c,/^oor$/i),
 function ltAmList(){var s={},o=[];["pendAm","convAm","convDc","topFe"].forEach(function(k){var b=ltB(k);if(b.am<0)return;b.r.forEach(function(r){var a=String(r[b.am]||"").trim();if(a&&!ltIsTot(r)&&!/^am$/i.test(a)&&!s[a]){s[a]=1;o.push(a)}})});return o}
 function ltPickAm(r,b){push();LT.am=String(r[b.am]).trim();ltDraw();window.scrollTo(0,0)}
 function ltGrid(n){return el("div","ltgrid g"+n)}
+// days-at-DC block, cut right after its "Total" column (nothing after it is shown)
+function ltAge(){var b=ltB("ageing"),t=-1;for(var i=0;i<b.h.length;i++)if(i!==b.am&&/total/i.test(b.h[i])){t=i;break}
+  if(t<0)return b;return{h:b.h.slice(0,t+1),am:b.am<=t?b.am:-1,r:b.r.map(function(r){return r.slice(0,t+1)})}}
+function ltHeatCols(b){return b.h.map(function(_,i){return i}).filter(function(i){return i!==b.am&&!/dc code|^am$|total/i.test(b.h[i])})}
+// CH: same days-at-DC numbers added up per AM
+function ltAgeAm(b){var dc=ltCol(b,/dc code/i),cols=b.h.map(function(_,i){return i}).filter(function(i){return i!==b.am&&i!==dc}),M={},o=[];
+  b.r.forEach(function(r){if(ltIsTot(r))return;var a=String(r[b.am]||"").trim();if(!a||/total/i.test(a))return;if(!M[a]){M[a]=cols.map(function(){return 0});o.push(a)}
+    cols.forEach(function(c,j){var n=ltN(r[c]);if(!isNaN(n))M[a][j]+=n})});
+  return{h:["AM"].concat(cols.map(function(c){return b.h[c]})),am:0,r:o.map(function(a){return[a].concat(M[a].map(function(n){return n?String(n):""}))})}}
 function ltDraw(){var d=LT.d;updBar();var B=$("ltBody");B.innerHTML="";
   document.querySelectorAll("#ltTabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===LT.tab);x.onclick=function(){LT.tab=x.dataset.t;LT.q="";ltDraw()}});
   var cr=$("ltCrumb");cr.innerHTML="";
@@ -1174,37 +1187,31 @@ function ltDraw(){var d=LT.d;updBar();var B=$("ltBody");B.innerHTML="";
   var ca=ltB("convAm"),cd=ltB("convDc"),cf=ltB("codDc"),tf=ltB("topFe"),pa=ltB("pendAm"),pd=ltB("pendDc");
   var cdl=amView?cd:ca,cfl=amView?cf:ltCodAm();
   var del=ltSum(cdl,ltCol(cdl,/^del$/i)),ofd=ltSum(cdl,ltCol(cdl,/^ofd$/i)),cdel=ltSum(cfl,ltCol(cfl,/^del$/i)),cofd=ltSum(cfl,ltCol(cfl,/^ofd$/i));
-  var fadK=[["Conversion (DEL ÷ OFD)",ltPct(del,ofd),ltPctCls(del,ofd),fmtN(del)+" / "+fmtN(ofd)],["COD FAD",ltPct(cdel,cofd),ltPctCls(cdel,cofd),fmtN(cdel)+" / "+fmtN(cofd)]];
+  var fadK=[["Conversion (DEL ÷ OFD)",ltPct(del,ofd),ltPctCls(del,ofd),fmtN(del)+" / "+fmtN(ofd),"cv"],["COD FAD",ltPct(cdel,cofd),ltPctCls(cdel,cofd),fmtN(cdel)+" / "+fmtN(cofd),"cf"]];
   var pick=d.all&&!LT.am?function(b){return function(r){ltPickAm(r,b)}}:function(){return null};
-  if(LT.tab==="pend"){
+  if(LT.tab==="pend"){var ag=ltAge();
     if(!amView){var gt=pa.r.filter(ltIsTot)[0]||[];
-      B.appendChild(ltKpis([["Received before 9am not attempted",fmtN(ltN(gt[1])),"r"],["Reattempt pendency",fmtN(ltN(gt[2])),"a"],["Total pendency",fmtN(ltN(gt[3]))]].concat(fadK)));
-      var g=ltGrid(3);g.appendChild(ltTable(pa,{title:"Pendency report",note:"AM-WISE",sortDesc:3,click:pick(pa)}));
-      var cam=ltCodAm();g.appendChild(ltTable(cam,{title:"COD FAD",note:"by AM",total:true,click:pick(cam)}));
-      g.appendChild(ltTable(ca,{title:"Conversion report",note:"by AM",total:true,click:pick(ca)}));B.appendChild(g);
-      B.appendChild(ltTable(ltB("tripsNo"),{title:"Trips received, not OFD yet",note:"DC-WISE/TRIPS"}));return}
+      B.appendChild(ltKpis([["Received before 9am not attempted",fmtN(ltN(gt[1])),"r"],["Reattempt pendency",fmtN(ltN(gt[2])),"a"],["Total pendency",fmtN(ltN(gt[3])),"t"]]));
+      var g=ltGrid(2);g.appendChild(ltTable(pa,{title:"Pendency report",color:"indigo",note:"AM-WISE",sortDesc:3,click:pick(pa)}));
+      var aa=ltAgeAm(ag);g.appendChild(ltTable(aa,{title:"Reattempt pendency – days at DC",color:"orange",note:"by AM",total:true,heat:ltHeatCols(aa),sortDesc:aa.h.length-1,click:pick(aa)}));B.appendChild(g);return}
     var bi=ltCol(pd,/before\s*9|received/i),ri=ltCol(pd,/reattempt/i),ti=ltCol(pd,/grand|total/i);
-    B.appendChild(ltKpis([["Received before 9am not attempted",fmtN(ltSum(pd,bi)),"r"],["Reattempt pendency",fmtN(ltSum(pd,ri)),"a"],["Total pendency",fmtN(ltSum(pd,ti))]].concat(fadK)));
-    var g1=ltGrid(3);g1.appendChild(ltTable(pd,{title:"Pendency report",note:"DC-wise",hideAm:true,sortDesc:ti,total:true}));
-    g1.appendChild(ltTable(cf,{title:"COD FAD",note:"DC-wise, lowest first",hideAm:true,sortAsc:ltCol(cf,/fad/i),total:true}));
-    g1.appendChild(ltTable(cd,{title:"Conversion report",note:"DC-wise, lowest first",hideAm:true,sortAsc:ltCol(cd,/conv/i),total:true}));B.appendChild(g1);
-    var ag=ltB("ageing");var heat=ag.h.map(function(_,i){return i}).filter(function(i){return i!==ag.am&&i>1&&!/total/i.test(ag.h[i])});
-    var g2=ltGrid(2);g2.appendChild(ltTable(ag,{title:"Pendency – days at DC",note:"DC-WISE/TRIPS",hideAm:true,heat:heat}));
-    g2.appendChild(ltTable(ltB("notRecv"),{title:"Shipment not received",note:"AM-WISE",hideAm:true}));B.appendChild(g2);
-    B.appendChild(ltTable(ltB("tripsNo"),{title:"Trips received, not OFD yet",hideAm:true}));return}
+    B.appendChild(ltKpis([["Received before 9am not attempted",fmtN(ltSum(pd,bi)),"r"],["Reattempt pendency",fmtN(ltSum(pd,ri)),"a"],["Total pendency",fmtN(ltSum(pd,ti)),"t"]]));
+    var g1=ltGrid(2);g1.appendChild(ltTable(pd,{title:"Pendency report",color:"indigo",note:"DC-wise",hideAm:true,sortDesc:ti,total:true}));
+    g1.appendChild(ltTable(ag,{title:"Reattempt pendency – days at DC",color:"orange",note:"DC-wise",hideAm:true,heat:ltHeatCols(ag),sortDesc:ag.h.length-1,total:true}));
+    g1.appendChild(ltTable(ltB("notRecv"),{title:"Shipment not received",color:"purple",note:"AM-WISE",hideAm:true}));B.appendChild(g1);return}
   if(LT.tab==="fad"){B.appendChild(ltKpis(fadK));
-    if(!amView){var g3=ltGrid(2);g3.appendChild(ltTable(ca,{title:"Conversion by AM",note:"pick an AM to see DC and FE",total:true,click:pick(ca)}));
-      var cam2=ltCodAm();g3.appendChild(ltTable(cam2,{title:"COD FAD by AM",total:true,click:pick(cam2)}));B.appendChild(g3);
-      B.appendChild(ltTable(tf,{title:"Top defaulter FEs – all AMs",note:"lowest conversion first",sortAsc:ltCol(tf,/conv/i),limit:30,key:"topfe"}));return}
-    var g4=ltGrid(2);g4.appendChild(ltTable(cd,{title:"DC-wise conversion",note:"lowest first",hideAm:true,sortAsc:ltCol(cd,/conv/i),total:true}));
-    g4.appendChild(ltTable(cf,{title:"DC-wise COD FAD",note:"lowest first",hideAm:true,sortAsc:ltCol(cf,/fad/i),total:true}));B.appendChild(g4);
-    B.appendChild(ltTable(tf,{title:"FE-wise conversion",note:"lowest first – these FEs need attention",hideAm:true,sortAsc:ltCol(tf,/conv/i),total:true,limit:60,key:"fe"}));return}
-  if(LT.tab==="trips"){B.appendChild(ltTable(ltB("tripsNo"),{title:"Trips received, not OFD yet",hideAm:amView}));
+    if(!amView){var g3=ltGrid(2);g3.appendChild(ltTable(ca,{title:"Conversion by AM",color:"green",note:"pick an AM to see DC and FE",total:true,click:pick(ca)}));
+      var cam2=ltCodAm();g3.appendChild(ltTable(cam2,{title:"COD FAD by AM",color:"teal",total:true,click:pick(cam2)}));B.appendChild(g3);
+      B.appendChild(ltTable(tf,{title:"Top defaulter FEs – all AMs",color:"pink",note:"lowest conversion first",sortAsc:ltCol(tf,/conv/i),limit:30,key:"topfe"}));return}
+    var g4=ltGrid(2);g4.appendChild(ltTable(cd,{title:"DC-wise conversion",color:"green",note:"lowest first",hideAm:true,sortAsc:ltCol(cd,/conv/i),total:true}));
+    g4.appendChild(ltTable(cf,{title:"DC-wise COD FAD",color:"teal",note:"lowest first",hideAm:true,sortAsc:ltCol(cf,/fad/i),total:true}));B.appendChild(g4);
+    B.appendChild(ltTable(tf,{title:"FE-wise conversion",color:"pink",note:"lowest first – these FEs need attention",hideAm:true,sortAsc:ltCol(tf,/conv/i),total:true,limit:60,key:"fe"}));return}
+  if(LT.tab==="trips"){B.appendChild(ltTable(ltB("tripsNo"),{title:"Trips received, not OFD yet",color:"purple",hideAm:amView}));
     var sb=el("input","ltq");sb.placeholder="Search DC or trip";sb.value=LT.q;sb.oninput=function(){LT.q=sb.value;$("ltTrips").replaceWith(ltT())};B.appendChild(sb);
-    function ltT(){return ltTable(ltB("trips"),{title:"Trip details",note:"today's trips",hideAm:amView,q:LT.q,limit:60,key:"trips",id:"ltTrips"})}B.appendChild(ltT());return}
+    function ltT(){return ltTable(ltB("trips"),{title:"Trip details",color:"blue",note:"today's trips",hideAm:amView,q:LT.q,limit:60,key:"trips",id:"ltTrips"})}B.appendChild(ltT());return}
   if(LT.tab==="dc"){var q2=el("input","ltq");q2.placeholder="Find my center – type DC code or partner";q2.value=LT.q;
     q2.oninput=function(){LT.q=q2.value;$("ltDc").replaceWith(ltD())};B.appendChild(q2);
-    function ltD(){return ltTable(ltB("dcInfo"),{title:"DC details",note:"Network serviceability + Manif",hideAm:amView,q:LT.q,id:"ltDc"})}B.appendChild(ltD())}}
+    function ltD(){return ltTable(ltB("dcInfo"),{title:"DC details",color:"slate",note:"Network serviceability + Manif",hideAm:amView,q:LT.q,id:"ltDc"})}B.appendChild(ltD())}}
 $("cq").oninput=cDraw;
 function cSilent(){if(C.fe)return get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(C.fe)).then(function(a){C.awbs=a;cDraw()});
   if(C.dc)return get("action=centerRiders&dc="+encodeURIComponent(C.dc)).then(function(r){C.riders=r;cDraw()});
