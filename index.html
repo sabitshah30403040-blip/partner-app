@@ -534,6 +534,19 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .lamp small.ldt{display:block;color:#0A2C5E;margin-top:2px}
 #s-sum .kpi.sel{outline:2px solid #2874F0;outline-offset:-2px}#lfL .lamp{padding:9px 0}
 .sRowTap{cursor:pointer}.sRowTap:hover{background:#fff5f5}.tapHint{font-weight:600;color:var(--red);font-size:11px;margin-left:4px}
+.sRowTap.on{background:#fdeaea}.crSus{color:var(--red)!important}
+.susbar{display:flex;justify-content:space-between;align-items:center;background:#fdeaea;color:#a50e0e;border:1px solid #f5c2c0;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:700}
+.susbar button{background:#fff;border:1px solid #f5c2c0;color:#a50e0e;border-radius:99px;padding:5px 12px;font:600 13px var(--f);cursor:pointer}
+#cList>.susbar,#cList>.susTbl{grid-column:1/-1}
+.susTbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.susTbl .sr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 110px 18px;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid var(--line);padding:12px 16px;font:500 14px var(--f);color:var(--ink);cursor:pointer}
+.susTbl .sr:hover{background:#fafafa}.susTbl .sh{border-top:0;background:#f6f7f9;color:#667;font-size:12px;cursor:default;padding:9px 16px}
+.susTbl .sdc b{display:block;font-size:15px}.susTbl .sdc small{color:#667;font-size:12px}
+.susTbl .sdone{display:flex;align-items:center;gap:10px}.susTbl .sdone .bt{flex:1;height:7px;background:#eef0f3;border-radius:9px;overflow:hidden}
+.susTbl .sdone .bt i{display:block;height:100%;background:var(--ok)}.susTbl .sdone em{font-style:normal;font-weight:700;white-space:nowrap}
+.susTbl .spend{font-weight:700;text-align:right}.susTbl .spend.r{color:var(--red)}.susTbl .spend.ok{color:var(--ok)}
+.susTbl .allok{background:#f6fbf7}.susTbl .chev{color:#99a}
+@media(max-width:560px){.susTbl .sr{grid-template-columns:minmax(0,1fr) 92px 84px 12px;gap:8px;padding:11px 12px}.susTbl .sdone .bt{display:none}}
 </style>
 </head>
 <body>
@@ -623,7 +636,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
     <div class="dck" style="margin-top:0">
       <div class="dr dh"><span id="cScope">All centers</span><span>Total</span><span>Called</span><span>Pending</span></div>
       <div class="dr"><span class="dl"><span class="dot b"></span>UNDEL</span><b id="cT">0</b><b class="g" id="cU">0</b><b class="a" id="cP">0</b></div>
-      <div class="dr"><span class="dl"><span class="dot r"></span>Suspicious</span><b id="cST">0</b><b class="g" id="cSU">0</b><b class="a" id="cSP">0</b></div>
+      <div class="dr sRowTap" id="cSRow" title="Tap to see suspicious only, center-wise"><span class="dl"><span class="dot r"></span>Suspicious <small class="tapHint" id="cSHint">tap ›</small></span><b id="cST">0</b><b class="g" id="cSU">0</b><b class="a" id="cSP">0</b></div>
     </div>
     <input id="cq" placeholder="Search DC or AM" autocomplete="off" autocapitalize="characters" style="margin-top:12px">
   </div>
@@ -813,6 +826,7 @@ function push(){try{history.pushState({t:Date.now()},"")}catch(e){}}
 function updBar(){var t="Latent Ops",sub="";
   if(VIEW==="home"){sub=ME.name?greet()+", "+ME.name.split(" ")[0]:"LM operations"}
   else if(VIEW==="undel"){t=FE||(CUR?"DC "+CUR:"UNDEL calling");sub=FE&&CUR?"DC "+CUR:"Update calling results"}
+  else if(VIEW==="centers"&&C.sus){t=C.susDc?"Suspicious – "+C.susDc:"Suspicious";sub=C.am?C.am:(C.all?"All AMs":"My centers")}
   else if(VIEW==="centers"){t=C.fe||C.dc||C.am||"Centers";sub=C.fe?"DC "+C.dc:(C.dc?"Riders":(C.am?"AM centers":(C.all?"All AMs":"My centers")))}
   else if(VIEW==="leads"){t="Partner leads";sub=ME.name||""}
   else if(VIEW==="onboard"){var P=obCur();t=P?P.name:(OBS.am||"Onboarding");sub=P?("DC "+(P.dc||"–")+" · "+P.am):(OBS.am?"AM breakup":(OBD&&OBD.updated?"Updated "+OBD.updated:"Partner onboarding"))}
@@ -820,7 +834,9 @@ function updBar(){var t="Latent Ops",sub="";
   $("ttl").textContent=t;$("sub").textContent=sub;
   $("backBtn").classList.toggle("hide",VIEW==="home");$("hsearch").classList.toggle("hide",VIEW!=="home");navTop()}
 function goBack(){
-  if(VIEW==="centers"&&C.fe){C.fe="";cDraw()}
+  if(VIEW==="centers"&&C.sus&&C.susDc){C.susDc="";cDraw()}
+  else if(VIEW==="centers"&&C.sus){C.sus=false;cDraw()}
+  else if(VIEW==="centers"&&C.fe){C.fe="";cDraw()}
   else if(VIEW==="centers"&&C.dc){C.dc="";cDraw()}
   else if(VIEW==="centers"&&C.am&&C.all){C.am="";cDraw()}
   else if(VIEW==="onboard"&&OBS.p){OBS.p="";obDraw()}
@@ -971,13 +987,15 @@ $("uSave").onclick=function(){var ans={},fresh=0;document.querySelectorAll("#awb
 function k_in(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 
 // ---------- CENTERS ----------
-var C={am:"",dc:"",fe:"",dcs:[],riders:[],awbs:[],all:false};
+var C={am:"",dc:"",fe:"",dcs:[],riders:[],awbs:[],all:false,sus:false,susDc:""};
 function pct(d,t){return t?Math.round(d/t*100):0}
 function sum(list){var t={total:0,done:0,susTotal:0,susDone:0};list.forEach(function(x){t.total+=x.total;t.done+=x.done;t.susTotal+=x.susTotal||0;t.susDone+=x.susDone||0});return t}
-function cCrumb(){var b=$("crumb");b.innerHTML="";var top=el("button",null,C.all?"All AMs":"My centers");top.onclick=function(){C.am="";C.dc="";C.fe="";cDraw()};b.appendChild(top);
+function cCrumb(){var b=$("crumb");b.innerHTML="";var top=el("button",null,C.all?"All AMs":"My centers");top.onclick=function(){C.am="";C.dc="";C.fe="";C.sus=false;C.susDc="";cDraw()};b.appendChild(top);
   if(C.am&&C.all){b.appendChild(el("span","sep","›"));var a=el("button",null,C.am.split(" ")[0]);a.onclick=function(){C.dc="";C.fe="";cDraw()};b.appendChild(a)}
   if(C.dc){b.appendChild(el("span","sep","›"));var d=el("button",null,C.dc);d.onclick=function(){C.fe="";cDraw()};b.appendChild(d)}
-  if(C.fe){b.appendChild(el("span","sep","›"));b.appendChild(el("b",null,C.fe))}}
+  if(C.fe){b.appendChild(el("span","sep","›"));b.appendChild(el("b",null,C.fe))}
+  if(C.sus){b.appendChild(el("span","sep","›"));var s1=el("button","crSus","Suspicious");s1.onclick=function(){C.susDc="";cDraw()};b.appendChild(s1)}
+  if(C.sus&&C.susDc){b.appendChild(el("span","sep","›"));b.appendChild(el("b",null,C.susDc))}}
 function cKpi(t,scope){$("cScope").textContent=scope;$("cT").textContent=t.total;$("cU").textContent=t.done;$("cP").textContent=t.total-t.done;
   $("cST").textContent=t.susTotal;$("cSU").textContent=t.susDone;$("cSP").textContent=t.susTotal-t.susDone}
 function pendTxt(x){var n=(x.total-x.done)+((x.susTotal||0)-(x.susDone||0));return n?n+" pending":"All calls done"}
@@ -1002,7 +1020,8 @@ function cPickFe(fe){C.fe=fe;cCrumb();
   get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(fe)).then(function(a){C.awbs=a;cDraw()})}
 function amGroups(){var g={};C.dcs.forEach(function(d){var n=d.am||"Not mapped";var k=g[n]||(g[n]={am:n,dcs:0,total:0,done:0,susTotal:0,susDone:0});k.dcs++;k.total+=d.total;k.done+=d.done;k.susTotal+=d.susTotal||0;k.susDone+=d.susDone||0});
   return Object.keys(g).map(function(k){return g[k]}).sort(byPend)}
-function cDraw(){cCrumb();updBar();var L=$("cList"),q=$("cq").value.trim().toUpperCase();L.innerHTML="";$("cHead").classList.toggle("hide",!!C.fe);
+function cDraw(){if(C.sus){cDrawSus();return}$("cSRow").classList.remove("on");$("cSHint").textContent="tap ›";
+  cCrumb();updBar();var L=$("cList"),q=$("cq").value.trim().toUpperCase();L.innerHTML="";$("cHead").classList.toggle("hide",!!C.fe);
   if(!C.dc){
     var showAms=C.all&&!C.am&&!q;
     var list=C.dcs.filter(function(x){return(!C.am||(x.am||"Not mapped")===C.am)&&(!q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1)});
@@ -1023,6 +1042,38 @@ function cDraw(){cCrumb();updBar();var L=$("cList"),q=$("cq").value.trim().toUpp
     var m=el("div","meta");m.appendChild(el("span","tag",x.reason||"-"));m.appendChild(document.createTextNode("  Attempts: "+(x.att||"-")));c.appendChild(m);
     if(x.answer){c.className="awb done";c.appendChild(el("div","stat ok","✓ Called – "+x.answer))}else c.appendChild(el("div","stat pend","Pending – not called yet"));
     L.appendChild(c)})}
+
+// ---- Suspicious only: center-wise pending / done (CH sees all, AM sees own) ----
+function cDrawSus(){C.dc="";C.fe="";cCrumb();updBar();var L=$("cList"),q=$("cq").value.trim().toUpperCase();L.innerHTML="";$("cHead").classList.remove("hide");
+  $("cSRow").classList.add("on");$("cSHint").textContent="showing ✓";
+  var list=C.dcs.filter(function(x){return(!C.am||(x.am||"Not mapped")===C.am)&&(!q||x.dc.indexOf(q)>-1||String(x.am).toUpperCase().indexOf(q)>-1)});
+  cKpi(sum(list),(C.am?C.am.split(" ")[0]+"'s centers":(C.all?"All AMs":"My centers")));$("cq").placeholder="Search DC or AM";
+  var bar=el("div","susbar");bar.appendChild(el("span",null,"Suspicious shipments only"));var x0=el("button",null,"Show all ✕");
+  x0.onclick=function(){push();C.sus=false;C.susDc="";cDraw()};bar.appendChild(x0);L.appendChild(bar);
+  if(C.susDc){var set=mineSet();bLoad().then(function(b){if(!C.sus||!C.susDc)return;
+      var a=b.rows.filter(function(x){return x.dc===C.susDc&&x.sus&&isMine(set,x)});
+      a.sort(function(p,r){return((p.resolved||p.called)?1:0)-((r.resolved||r.called)?1:0)||String(p.fe).localeCompare(String(r.fe))});
+      var dn=a.filter(function(x){return x.resolved||x.called}).length;
+      L.appendChild(el("div","eyebrow","Suspicious – DC "+C.susDc+" ("+a.length+") · "+dn+" done, "+(a.length-dn)+" pending"));
+      if(!a.length){L.appendChild(el("div","card empty","No suspicious AWB"));return}
+      a.forEach(function(x){var ok=x.resolved||x.called,c=el("div","awb "+(ok?"susok":"sus"));var top=el("div","awbtop");top.appendChild(el("span","awbno",x.awb));
+        var cp=el("button","cp","Copy");cp.onclick=function(){copy(x.awb,cp)};top.appendChild(cp);c.appendChild(top);
+        c.appendChild(el("span","susTag"+(ok?" ok":""),susLabel(x)));
+        var why=x.susReason?String(x.susReason).replace(/_/g," ").toLowerCase().replace(/^./,function(m){return m.toUpperCase()}):"Suspicious";
+        c.appendChild(el("div","meta","Rider: "+x.fe+"  ·  Reason: "+why));L.appendChild(c)})});return}
+  var dl=list.filter(function(x){return x.susTotal}).sort(function(a,b){return((b.susTotal-b.susDone)-(a.susTotal-a.susDone))||(b.susTotal-a.susTotal)});
+  var tp=0,td=0;dl.forEach(function(x){tp+=x.susTotal-x.susDone;td+=x.susDone});
+  L.appendChild(el("div","eyebrow",dl.length+" center"+(dl.length===1?"":"s")+" with suspicious · "+tp+" pending, "+td+" done"));
+  if(!dl.length){L.appendChild(el("div","card empty","No suspicious shipment"));return}
+  var box=el("div","susTbl");var hd=el("div","sr sh");["Center","Done","Pending",""].forEach(function(t){hd.appendChild(el("span",null,t))});box.appendChild(hd);
+  dl.forEach(function(x){var pn=x.susTotal-x.susDone,r=el("button","sr"+(pn?"":" allok"));
+    var c1=el("span","sdc");c1.appendChild(el("b",null,x.dc));if(C.all&&!C.am&&x.am)c1.appendChild(el("small",null,x.am));r.appendChild(c1);
+    var c2=el("span","sdone");var bt=el("div","bt");var i=el("i","s");i.style.width=pct(x.susDone,x.susTotal)+"%";bt.appendChild(i);c2.appendChild(bt);
+    c2.appendChild(el("em",null,x.susDone+"/"+x.susTotal));r.appendChild(c2);
+    r.appendChild(el("span","spend "+(pn?"r":"ok"),pn?pn+" pending":"✓ done"));r.appendChild(el("span","chev","›"));
+    r.onclick=function(){push();C.susDc=x.dc;cDraw();window.scrollTo(0,0)};box.appendChild(r)});
+  L.appendChild(box)}
+$("cSRow").onclick=function(){if(C.sus&&!C.susDc)return;push();C.sus=true;C.susDc="";if(C.dc){C.dc="";C.fe=""}cDraw();window.scrollTo(0,0)};
 $("cq").oninput=cDraw;
 function cSilent(){if(C.fe)return get("action=centerAwbs&dc="+encodeURIComponent(C.dc)+"&fe="+encodeURIComponent(C.fe)).then(function(a){C.awbs=a;cDraw()});
   if(C.dc)return get("action=centerRiders&dc="+encodeURIComponent(C.dc)).then(function(r){C.riders=r;cDraw()});
