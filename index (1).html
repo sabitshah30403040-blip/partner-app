@@ -747,7 +747,7 @@ function netGet(q){return fetch(API+"?"+q+(TOKEN?"&token="+encodeURIComponent(TO
 // ---------- FAST DATA: one call brings all of today's data; every screen is built on the phone ----------
 var B=null,BT=0,BP=null,BKEY="loBundle";
 function bPrep(d){return{date:d.date,reasons:d.reasons||[],login:d.login,rows:(d.rows||[]).map(function(r){
-  return{awb:r[0],dc:r[1],fe:r[2]||"Unknown rider",att:r[3],reason:r[4],answer:r[5],sus:!!r[6],susReason:r[7],called:!!r[8],resolved:!!r[9],inList:!!r[10],am:r[11]||"",audit:r[12]||""}})}}
+  return{awb:r[0],dc:r[1],fe:r[2]||"Unknown rider",att:r[3],reason:r[4],answer:r[5],sus:!!r[6],susReason:r[7],called:!!r[8],resolved:!!r[9],inList:!!r[10]&&!r[6],am:r[11]||"",audit:r[12]||""}})}}
 (function(){try{var c=JSON.parse(localStorage.getItem(BKEY)||"null");if(c&&c.t&&c.k===(TOKEN?"in":"out"))B=bPrep(c.d)}catch(e){}})();
 function bLoad(force){
   if(!force&&B&&Date.now()-BT<20000)return Promise.resolve(B);
@@ -763,7 +763,7 @@ function mineSet(){var l=B.login;if(!l||l.all||!l.mine)return null;var m={};l.mi
 function isMine(set,x){return !set||!!set[nrm(x.am)]}
 function byPend(a,b){return((b.total-b.done)+(b.susTotal-b.susDone))-((a.total-a.done)+(a.susTotal-a.susDone))}
 function awbList(dc,fe){return B.rows.filter(function(x){return x.dc===dc&&x.fe===fe}).sort(function(a,b){return(b.sus?1:0)-(a.sus?1:0)})
-  .map(function(x){return{awb:x.awb,reason:x.reason,att:x.att,answer:x.answer,sus:x.sus,susReason:x.susReason,called:x.called,resolved:x.resolved,inList:x.inList,audit:x.audit}})}
+  .map(function(x){return{awb:x.awb,reason:x.reason,att:x.att,answer:x.answer,sus:x.sus,susReason:x.susReason,called:x.called,resolved:x.resolved,inList:x.inList&&!x.sus,audit:x.audit}})}
 function local(a,p){var rows=B.rows,o={};
   if(a==="init"){rows.forEach(function(x){cnt(o[x.dc]||(o[x.dc]={dc:x.dc,pending:0,total:0,sus:0,susTotal:0}),x)});
     return{date:B.date,reasons:B.reasons,dcs:Object.keys(o).sort().map(function(k){return o[k]})}}
