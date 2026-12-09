@@ -1760,7 +1760,7 @@ function obChkInfo(x,step){var k=x.chk||{},d=el("div","obinfo"),any=false;any=ob
         var r=el("div","trr");r.appendChild(el("i",null,z[0]));r.appendChild(el("b",z[2]||null,z[1]));g.appendChild(r)});
       d.appendChild(g);any=true})}
   if(step==="Polygon"&&k.pg&&k.pg.length){k.pg.forEach(function(t){var g=el("div","trb");
-      [["City",t[0]||"–",""],["State",t[1]||"–",""],["Access Status",t[2]||"–",/grant|given|done|complete|yes|active|approved/i.test(t[2]||"")?"ok":(/pend|not|no|denied|reject/i.test(t[2]||"")?"bad":"")]].forEach(function(z){
+      (t[3]?[["Polygon Check",t[3],obValCls(t[3])]]:[]).concat([["City",t[0]||"–",""],["State",t[1]||"–",""],["Access Status",t[2]||"–",/grant|given|done|complete|yes|active|approved/i.test(t[2]||"")?"ok":(/pend|not|no|denied|reject/i.test(t[2]||"")?"bad":"")]]).forEach(function(z){
         var r=el("div","trr");r.appendChild(el("i",null,z[0]));r.appendChild(el("b",z[2]||null,z[1]));g.appendChild(r)});d.appendChild(g);any=true})}
   if(step==="OB form"&&k.ob)line("OB form filled · "+k.ob,"ok");
   if((step==="SD confirmed"||step==="SD amount verified")&&k.sd)line("SD confirmed ₹"+Math.round(k.sd).toLocaleString("en-IN"),"ok");
