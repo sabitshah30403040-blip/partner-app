@@ -470,7 +470,9 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .ldb .sdday{align-self:flex-start;font-size:9px}
 .ptag.cs{gap:3px}.ptag.cs span{background:#F1F3F4;color:#5F6368;font-size:9.5px;padding:0 5px;border-radius:3px}.ptag.cs span b{font-weight:700}
 .ptag.cs span.y{background:#E6F4EA;color:#137333}.ptag.cs span.n{background:#FCE8E6;color:#B3261E}.ptag.cs span.v{background:#E8F0FE;color:#174EA6}.ptag.cs span.b{background:#F8F9FA;color:#9AA0A6}
-.ptag.cs .oplink{font-size:9.5px;font-weight:700;color:#1A73E8}.ptag.cs .fin.vo{color:#174EA6}.obinfo .srcb .trr i{color:#6B7380}
+.ptag.cs .oplink{font-size:9.5px;font-weight:700;color:#1A73E8}.obinfo .srch{font-size:8px;font-weight:700;color:#174EA6;margin-bottom:1px}
+.ptag.cs.vo2{background:#F3F7FF;border-top:1px solid #DCE6FA;margin-top:3px}.ptag.cs em{font-size:10px}
+.ptag.cs .fin.vo{color:#174EA6}.obinfo .srcb .trr i{color:#6B7380}
 .ptag.cs .fin{font-style:normal;font-size:9.5px;color:#B3261E;font-weight:600;flex-basis:100%;padding-left:2px}
 .ptag span.clr{background:#FFF4D6;color:#8A5300;box-shadow:inset 0 0 0 1px #F0C36D}
 .obclr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:auto;padding-left:10px}.obclr em{font-style:normal;font-size:11px;color:var(--muted)}
@@ -1728,22 +1730,24 @@ function obLinkEl(url){var lw=el("div","oplk"),a=el("a",null,url);a.href=/^https
     function(){var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");cp.textContent="Copied ✓"}catch(x){}ta.remove()})};lw.appendChild(cp);return lw}
 // per step: what each sheet says (heading as in the sheet)
 var OB_SRC={"SD form filled":[["cs","SD_Received"],["vo","sd","SD Status"]],"SD confirmed":[["cs","SD_Confirmation"],["vo","sd","SD Status"]],
-  "OB form":[["cs","OB_Form"],["vo","ob","OB Details"]],"O-paper":[["cs","Opaper"],["vo","esign","E-sign Pending"]],"Training":[["cs","Training"],["vo","train","Training Pending"]],
+  "OB form":[["cs","OB_Form"],["vo","ob","OB Details"]],"O-paper":[["cs","Opaper"],["obx","opst","O Paper Onboarding"],["vo","esign","E-sign Pending"]],"Training":[["cs","Training"],["vo","train","Training Pending"]],
   "Pilot lead":[["cs","Count (Pilot_Lead)"]],"Loadshare":[["cs","Loadshare"]],"Design":[["cs","Design"]],"Sort code":[["cs","Sort Code"]],"RFQ":[["cs","RFQ Confirmation"],["vo","rfq","RFQ Status"]],
   "Ops-Tech":[["cs","Log10"]],"DML":[["cs","Auto_DML"]],"Polygon":[["cs","Polygon"],["obx","poly","Atlas Polygon"],["obx","city","DC City"],["vo","poly","Polygon Pending"]],
   "Capacity":[["cs","Capacity"],["obx","cap","Capacity"],["vo","cap","Capacity"]]};
-var OB_SRCN={cs:"Check sheet",obx:"OB form",vo:"Vendor Onboarding"};
+var OB_SRCN={cs:"Onboarding Check › Check_Sheet",obx:"Onboarding Check › OB",vo:"Vendor Onboarding › Ops Pendency_Raw"};
 function obValCls(v){v=String(v||"");return /^(yes|done|received|completed?|certified|e-sign completed|existing partners|given|access given|filled)$/i.test(v.trim())?"ok":(/^(no|pending|not|yet to pick|not received|not started|not certified|ob details not)/i.test(v.trim())?"bad":"")}
 function obSrcRows(d,x,step){var k=x.chk||{},list=OB_SRC[step]||[],n=0,g=el("div","trb srcb");
-  list.forEach(function(z){var v="";if(z[0]==="cs"){(k.cs||[]).forEach(function(c){if(c[0]===z[1])v=c[1]})}else v=((k[z[0]]||{})[z[1]])||"";v=String(v||"").trim();if(!v)return;
+  list.forEach(function(z){var v="";if(z[0]==="cs"){(k.cs||[]).forEach(function(c){if(c[0]===z[1])v=c[1]})}else v=((k[z[0]]||{})[z[1]])||"";v=String(v||"").trim();if(!v||/^#/.test(v))return;
     if(/^\d+(\.\d+)?$/.test(v)&&/SD_Received/.test(z[1]))v="₹"+Number(v).toLocaleString("en-IN");
-    var r=el("div","trr");r.appendChild(el("i",null,OB_SRCN[z[0]]+" · "+(z[2]||z[1])));r.appendChild(el("b",obValCls(v)||null,v));g.appendChild(r);n++});
+    var r=el("div","trr");r.appendChild(el("i",null,OB_SRCN[z[0]]+" › "+(z[2]||z[1])));r.appendChild(el("b",obValCls(v)||null,v));g.appendChild(r);n++});
   if(n)d.appendChild(g);return n>0}
 function obChkInfo(x,step){var k=x.chk||{},d=el("div","obinfo"),any=false;any=obSrcRows(d,x,step);
   function line(t,cls){var e=el("div",cls||null,t);d.appendChild(e);any=true;return e}
-  if(step==="O-paper"&&k.ob2&&(k.ob2.link||k.ob2.text)){var g2=el("div","trb opb"),r2=el("div","trr");r2.appendChild(el("i",null,"O-paper link (OB details)"));
+  if(step==="O-paper"&&k.obx&&k.obx.oplink){var g3=el("div","trb opb"),r3=el("div","trr");r3.appendChild(el("i",null,"Onboarding Check › OB › O-paper Link"));
+    if(/^https?:/i.test(k.obx.oplink))r3.appendChild(obLinkEl(k.obx.oplink));else r3.appendChild(el("b",null,k.obx.oplink));g3.appendChild(r3);d.appendChild(g3);any=true}
+  if(step==="O-paper"&&k.ob2&&(k.ob2.link||k.ob2.text)){var g2=el("div","trb opb"),r2=el("div","trr");r2.appendChild(el("i",null,"Vendor Onboarding › "+(k.ob2tab||"OB details")+" › O-paper link"));
     if(k.ob2.link)r2.appendChild(obLinkEl(k.ob2.link));else r2.appendChild(el("b",null,k.ob2.text));g2.appendChild(r2);d.appendChild(g2);any=true}
-  if(step==="O-paper"&&k.op&&k.op.link){var g=el("div","trb opb");
+  if(step==="O-paper"&&k.op&&k.op.link){var g=el("div","trb opb");g.appendChild(el("div","srch","Onboarding Check › Opaper"));
     function kv(h,v,cls){var r=el("div","trr");r.appendChild(el("i",null,h));if(typeof v==="string")r.appendChild(el("b",cls||null,v));else r.appendChild(v);g.appendChild(r)}
     if(k.op.stage)kv("Stage",k.op.stage,/complete|signed|done/i.test(k.op.stage)?"ok":(/pending|not/i.test(k.op.stage)?"warn":""));
     var lw=el("div","oplk"),a=el("a",null,k.op.link);a.href=/^https?:/i.test(k.op.link)?k.op.link:"http://"+k.op.link;a.target="_blank";a.rel="noopener";
@@ -1754,16 +1758,16 @@ function obChkInfo(x,step){var k=x.chk||{},d=el("div","obinfo"),any=false;any=ob
     lw.appendChild(cp);kv("E-sign_Link",lw);
     if(k.op.date)kv("Date",k.op.date);
     d.appendChild(g);any=true}
-  if(step==="Training"&&k.tr&&k.tr.length){k.tr.forEach(function(t,i){var g=el("div","trb");
+  if(step==="Training"&&k.tr&&k.tr.length){k.tr.forEach(function(t,i){var g=el("div","trb");if(!i)g.appendChild(el("div","srch","Onboarding Check › Training"));
       [["Vendor Contact Number",t[0]||"–",""],["Check 1 Assigned",t[1]||"–",/not/i.test(t[1]||"")?"bad":(t[1]?"ok":"")],
        ["Certification",t[2]||"–",/^not\s*cert/i.test(t[2]||"")?"bad":(/not\s*start/i.test(t[2]||"")?"warn":(/^certif/i.test(t[2]||"")?"ok":"na"))]].forEach(function(z){
         var r=el("div","trr");r.appendChild(el("i",null,z[0]));r.appendChild(el("b",z[2]||null,z[1]));g.appendChild(r)});
       d.appendChild(g);any=true})}
-  if(step==="Polygon"&&k.pg&&k.pg.length){k.pg.forEach(function(t){var g=el("div","trb");
+  if(step==="Polygon"&&k.pg&&k.pg.length){k.pg.forEach(function(t){var g=el("div","trb");g.appendChild(el("div","srch","Vendor Onboarding › "+(k.pgTab||"Polygon tab")));
       (t[3]?[["Polygon Check",t[3],obValCls(t[3])]]:[]).concat([["City",t[0]||"–",""],["State",t[1]||"–",""],["Access Status",t[2]||"–",/grant|given|done|complete|yes|active|approved/i.test(t[2]||"")?"ok":(/pend|not|no|denied|reject/i.test(t[2]||"")?"bad":"")]]).forEach(function(z){
         var r=el("div","trr");r.appendChild(el("i",null,z[0]));r.appendChild(el("b",z[2]||null,z[1]));g.appendChild(r)});d.appendChild(g);any=true})}
-  if(step==="OB form"&&k.ob)line("OB form filled · "+k.ob,"ok");
-  if((step==="SD confirmed"||step==="SD amount verified")&&k.sd)line("SD confirmed ₹"+Math.round(k.sd).toLocaleString("en-IN"),"ok");
+  if(step==="OB form"&&k.ob)line("Onboarding Check › OB › Date: "+k.ob,"ok");
+  if((step==="SD confirmed"||step==="SD amount verified")&&k.sd)line("Onboarding Check › SD_Confirmation › SD Amount (Yes): ₹"+Math.round(k.sd).toLocaleString("en-IN"),"ok");
   return any?d:null}
 function obClrLabel(x,step,chips){var c=obClr(x,step)||{},w=el("div","obitem"),lb=el("label",c.on?"on":"");var cb=el("input");cb.type="checkbox";cb.checked=!!c.on;
   w.dataset.k=obClrKey(x);w.dataset.s=step;lb.dataset.k=obClrKey(x);lb.dataset.s=step;
@@ -1839,16 +1843,23 @@ function obSdForecast(B){OBS.tm=OBS.tm||ymNow();var today=new Date(),card=el("di
   card.appendChild(el("div","obnote","SD: tick “AM confirmed SD” and set the date on the lead card. Leads: AM Target → tap the AM → tick each lead and set the date."));
   B.appendChild(card)}
 function obFmtD(d){var t=Date.parse(d+"T00:00:00");return isNaN(t)?d:new Date(t).toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}
-function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op&&!k.ob2&&!k.vo)return;var t=el("div","ptag cs");t.appendChild(el("em",null,"Check sheet:"));var fin="";
-  (k.cs||[]).forEach(function(z){var h=z[0],v=String(z[1]||"").trim();if(/final/i.test(h)){fin=v;return}
-    var cls=/^yes$/i.test(v)?"y":(/^no$/i.test(v)?"n":(v?"v":"b")),txt=/^yes$/i.test(v)?"✓":(/^no$/i.test(v)?"✗":(v?(/^\d+(\.\d+)?$/.test(v)?"₹"+Number(v).toLocaleString("en-IN"):v):"–"));
-    var sp=el("span",cls);sp.appendChild(document.createTextNode(h+" "));sp.appendChild(el("b",null,txt));t.appendChild(sp)});
-  if(k.ob2&&(k.ob2.link||k.ob2.text)){if(k.ob2.link){var a2=el("a","oplink","O-paper link (OB details) ↗");a2.href=/^https?:/i.test(k.ob2.link)?k.ob2.link:"http://"+k.ob2.link;a2.target="_blank";a2.rel="noopener";a2.onclick=function(e){e.stopPropagation()};t.appendChild(a2)}
-    else{var s2=el("span","v");s2.appendChild(document.createTextNode("O-paper link (OB details) "));s2.appendChild(el("b",null,k.ob2.text));t.appendChild(s2)}}
-  if(k.op&&k.op.link){var a=el("a","oplink","O-paper link ↗");a.href=/^https?:/i.test(k.op.link)?k.op.link:"http://"+k.op.link;a.target="_blank";a.rel="noopener";a.onclick=function(e){e.stopPropagation()};t.appendChild(a)}
-  if(fin)t.appendChild(el("i","fin","Final_Staus: "+fin));
-  var vo=k.vo||{};if(vo.act||vo.sup||vo.rem||vo.crem){var vr=el("i","fin vo");vr.textContent="Vendor Onboarding: "+[vo.act,vo.sup?"Support: "+vo.sup:"",vo.rem?"Remarks: "+vo.rem:"",vo.crem?"Central: "+vo.crem:""].filter(Boolean).join(" · ");t.appendChild(vr)}
-  c.appendChild(t)}
+function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op&&!k.ob2&&!k.vo&&!k.pg)return;
+  function chip(t,h,v){var cls=/^yes$/i.test(v)?"y":(/^no$/i.test(v)?"n":(v?(obValCls(v)==="ok"?"y":(obValCls(v)==="bad"?"n":"v")):"b")),txt=/^yes$/i.test(v)?"✓":(/^no$/i.test(v)?"✗":(v?(/^\d+(\.\d+)?$/.test(v)?"₹"+Number(v).toLocaleString("en-IN"):v):"–"));
+    var sp=el("span",cls);sp.appendChild(document.createTextNode(h+" "));sp.appendChild(el("b",null,txt));t.appendChild(sp)}
+  function link(t,txt,u){var a=el("a","oplink",txt);a.href=/^https?:/i.test(u)?u:"http://"+u;a.target="_blank";a.rel="noopener";a.onclick=function(e){e.stopPropagation()};t.appendChild(a)}
+  // 1) Onboarding Check sheet
+  if(k.cs||k.op||k.obx){var t=el("div","ptag cs");t.appendChild(el("em",null,"Onboarding Check › Check_Sheet:"));var fin="";
+    (k.cs||[]).forEach(function(z){var h=z[0],v=String(z[1]||"").trim();if(/final/i.test(h)){fin=v;return}if(/^#/.test(v))v="";chip(t,h,v)});
+    if(k.obx&&k.obx.city)chip(t,"City (OB tab)",k.obx.city);
+    if(k.op&&k.op.link)link(t,"O-paper link (Opaper tab) ↗",k.op.link);
+    if(fin)t.appendChild(el("i","fin","Final_Staus: "+fin));c.appendChild(t)}
+  // 2) Vendor Onboarding sheet
+  var vo=k.vo||{};if(k.vo||k.pg||k.ob2){var t2=el("div","ptag cs vo2");t2.appendChild(el("em",null,"Vendor Onboarding › Ops Pendency_Raw:"));
+    [["RFQ Status","rfq"],["SD Status","sd"],["OB Details","ob"],["E-sign Pending","esign"],["Polygon Pending","poly"],["Training Pending","train"],["Capacity","cap"]].forEach(function(z){if(vo[z[1]]!=null||k.vo)chip(t2,z[0],vo[z[1]]||"")});
+    (k.pg||[]).forEach(function(p){chip(t2,"City ("+(k.pgTab||"polygon tab")+")",p[0]||"");if(p[2])chip(t2,"Access Status",p[2])});
+    if(k.ob2&&k.ob2.link)link(t2,"O-paper link ("+(k.ob2tab||"OB details")+") ↗",k.ob2.link);else if(k.ob2&&k.ob2.text)chip(t2,"O-paper link ("+(k.ob2tab||"OB details")+")",k.ob2.text);
+    if(vo.act||vo.sup||vo.rem||vo.crem)t2.appendChild(el("i","fin vo",[vo.act,vo.sup?"Support Required: "+vo.sup:"",vo.rem?"Remarks: "+vo.rem:"",vo.crem?"Central Remarks: "+vo.crem:""].filter(Boolean).join(" · ")));
+    c.appendChild(t2)}}
 function pendTags(c,ix,x,hit){ix=ix.filter(function(i){return i!==5});var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
   if(p.length){p.forEach(function(i){t.appendChild(el("span",(hit===i?"hit":"")+(obClrOn(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(t,p,x)}else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
 function amtEm(t1,x){var a=x?obAmt(x.sdv):0;var w=el("em","sdbox");w.appendChild(el("b","sdamt"+(a?"":" none"),a?obRs(a):"SD –"));w.appendChild(el("small",a?"ok":"",a?"SD amount verified":"SD not verified"));t1.appendChild(w)}
