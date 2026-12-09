@@ -547,9 +547,9 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .susTbl .spend{font-weight:700;text-align:right}.susTbl .spend.r{color:var(--red)}.susTbl .spend.ok{color:var(--ok)}
 .susTbl .allok{background:#f6fbf7}.susTbl .chev{color:#99a}
 @media(max-width:560px){.susTbl .sr{grid-template-columns:minmax(0,1fr) 92px 84px 12px;gap:8px;padding:11px 12px}.susTbl .sdone .bt{display:none}}
-.ltbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:12.5px}
-.ltlab{color:var(--muted);font-weight:600}#v-live .ltsel{display:inline-block;width:auto!important;height:auto!important;margin:0!important;font:600 12.5px var(--f)!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#1b2433);max-width:100%}
-.ltupd{margin-left:auto;font-size:11px;color:var(--muted)}
+.ltbar{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:12.5px}
+.ltlab{color:var(--muted);font-weight:600}#tabs button>span:last-child{text-align:left;line-height:1.2}#v-live .ltsel,#v-daily .ltsel{display:inline-block;width:auto!important;height:auto!important;margin:0!important;font:600 12.5px var(--f)!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#1b2433);max-width:100%}
+.ltupd{flex-basis:100%;margin:0;font-size:10px;color:var(--muted);line-height:1.3}
 .lttabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lttabs button{padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px var(--f);color:var(--muted);cursor:pointer}
 .lttabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .ltkpis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ltk{border-radius:6px;padding:4px 10px;line-height:1.2;border:1px solid #D0D7DE;background:#fff;min-width:120px}
@@ -568,7 +568,13 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .ltmore{display:block;width:100%;border:0;border-top:1px solid #D9DEE4;background:#fff;padding:5px;font:600 11.5px var(--f);color:var(--blue);cursor:pointer}
 .ltstick{max-height:70vh;overflow:auto}.ltstick th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px 0 #C4CBD4}.ltstick tr.tot td{position:sticky;bottom:0;z-index:1;box-shadow:inset 0 1px 0 #C4CBD4}
 .ltsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}.ltsplit .ltcard{width:auto}.ltsplit .lttbl{width:100%}.ltsplit td.l{white-space:normal;min-width:64px}.ltcolR{position:sticky;top:calc(var(--navTop,70px) + 4px)}.lttall{max-height:calc(100vh - 150px)}
-@media(max-width:900px){.ltsplit{grid-template-columns:1fr}.ltcolR{position:static}.lttall{max-height:70vh}}
+@media(max-width:900px){.ltcolR{order:-1}#v-live .lt7top>.ltcard{width:100%}#v-live .ltkcol{flex-direction:row;width:100%}#v-live .ltkcol .ltk{flex:1 1 0;min-width:0}.ltsplit{grid-template-columns:1fr}.ltcolR{position:static}.lttall{max-height:70vh}}
+#v-daily .ltbar,#dtBody{margin-left:0;margin-right:0}.dtcard{width:100%!important}.dtcard .lttbl{width:100%;font-size:12.5px}.dtcard .lttbl td,.dtcard .lttbl th{padding:5px 8px}.dtcard .lttbl th{font-size:11px}
+@media(max-width:760px){#v-daily .ltbar,#dtBody{margin-left:8px;margin-right:8px}}
+.lttbl tr.sel td{background:#E8F0FE!important;font-weight:700}
+.lt7 .lt7h{align-items:center;flex-wrap:wrap}.lt7top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}.lt7top>.ltcard{margin-bottom:0!important}.ltkcol{flex-direction:column;margin:0}.ltkcol .ltk{min-width:170px;padding:8px 12px}.ltkcol .ltk b{font-size:18px}
+.lt7in{width:140px!important;min-height:0!important;line-height:1.3!important;margin:0!important;padding:4px 8px!important;font:600 12.5px var(--f)!important;text-transform:uppercase;border:1px solid #C4CBD4!important;border-radius:6px!important;height:auto!important}.lt7in.bad{border-color:#C5221F!important;background:#FCE8E6}
+.lt7who b{font-size:13px;margin-right:6px}.lt7who small{font-size:11px;color:var(--muted)}.lt7t td.l{text-align:left!important;font-weight:600;white-space:nowrap}.lt7t th.l{text-align:left}.lt7t td.l,.lt7t th.l{position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 #C4CBD4}.lt7t td.l{background:#fff}.lt7t th.last,.lt7t td.last{background:#E8F0FE}.lt7t td{min-width:56px}
 .ltempty{padding:8px 10px;font-size:11.5px;color:var(--muted)}.ltq{margin:0 0 8px;padding:6px 10px!important;font-size:12.5px!important}
 @media(max-width:760px){#v-live .lttabs,#v-live .ltbar,#ltBody{margin-left:8px;margin-right:8px}.ltk{flex:1 1 40%}.ltgrid>.ltcard{flex-basis:100%}.ltupd{margin-left:0;width:100%}.lttbl{font-size:11px}}
 </style>
@@ -671,8 +677,14 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 <!-- LIVE TRACKING -->
 <section class="view" id="v-live">
   <div class="ltbar" id="ltCrumb"></div>
-  <div class="lttabs" id="ltTabs"><button data-t="pend" class="on" style="--c:#3949AB">Pendency</button><button data-t="fad" style="--c:#188038">Conversion (FAD)</button><button data-t="dc" style="--c:#546E7A">DC details</button><button data-t="trips" style="--c:#1A73E8">Trips</button></div>
+  <div class="lttabs" id="ltTabs"><button data-t="pend" class="on" style="--c:#3949AB">Pendency</button><button data-t="fad" style="--c:#188038">COD FAD + Conversion</button><button data-t="fe" style="--c:#188038">FE Performance</button><button data-t="prod" style="--c:#188038">Productivity</button><button data-t="dc" style="--c:#546E7A">DC details</button><button data-t="trips" style="--c:#1A73E8">Trips</button></div>
   <div id="ltBody"><div class="empty">Loading…</div></div>
+</section>
+
+<!-- DAILY TRACKING -->
+<section class="view" id="v-daily">
+  <div class="ltbar" id="dtBar"></div>
+  <div id="dtBody"><div class="empty">Loading…</div></div>
 </section>
 
 <section class="view" id="v-onboard">
@@ -763,7 +775,7 @@ var API = window.LO_API || "PASTE_WEB_APP_URL_HERE";
 var $=function(i){return document.getElementById(i)};
 var READY=/^https:\/\/script\.google\.com\//.test(API);
 var ME={name:"",modules:["UNDEL"]},TOKEN=store("loToken");
-var IC={alert:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+var IC={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',alert:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
 phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
 users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -782,7 +794,7 @@ function svg(n){return '<svg class="svg" viewBox="0 0 24 24">'+(IC[n]||"")+'</sv
 function greet(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 document.querySelectorAll("[data-i]").forEach(function(e){e.insertAdjacentHTML("afterbegin",svg(e.dataset.i))});
 (function(){try{$("today").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}catch(e){}})();
-var MODS={HOME:{i:"home",t:"Home"},UNDEL:{i:"phone",t:"UNDEL",d:"Update calling results",c:"#E7F0FD"},LEADS:{i:"users",t:"Leads",d:"Add & track partners",c:"#E8F6EE"},CENTERS:{i:"alert",t:"Suspicious Shipments",d:"Center-wise suspicious calls – done / pending",c:"#FCE8E6"},LIVE:{i:"pulse",t:"Live Tracking",d:"Pendency, trips, FAD live",c:"#E6F4EA"},ONBOARD:{i:"flag",t:"Onboarding",d:"Partner onboarding status",c:"#EDE7F6"},ACCT:{i:"user",t:"Account"}};
+var MODS={HOME:{i:"home",t:"Home"},UNDEL:{i:"phone",t:"UNDEL",d:"Update calling results",c:"#E7F0FD"},LEADS:{i:"users",t:"Leads",d:"Add & track partners",c:"#E8F6EE"},CENTERS:{i:"alert",t:"Suspicious Shipments",d:"Center-wise suspicious calls – done / pending",c:"#FCE8E6"},LIVE:{i:"pulse",t:"Live Tracking Pendency/DRS",d:"Pendency, trips, FAD live",c:"#E6F4EA"},DAILY:{i:"cal",t:"Daily Tracking",d:"DC-wise last 7 days",c:"#E8F0FE"},ONBOARD:{i:"flag",t:"Onboarding",d:"Partner onboarding status",c:"#EDE7F6"},ACCT:{i:"user",t:"Account"}};
 function store(k,v){try{if(v===null)localStorage.removeItem(k);else if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)||""}catch(e){return ""}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function digits(v){return String(v||"").replace(/\D/g,"")}
@@ -848,9 +860,9 @@ function drawTabs(){var box=$("tabs");box.innerHTML="";tabsList().forEach(functi
     b.onclick=function(){if(ok&&k==="CENTERS")cSusOpen();go(ok?k.toLowerCase():"acct")};t.appendChild(b)})}
 function go(v){if(v!==VIEW&&!NAV_SKIP)push();VIEW=v;document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});drawTabs();
   $("uBar").classList.toggle("hide",!(v==="undel"&&FE));window.scrollTo(0,0);updBar();
-  if(v==="home")loadHome();if(v==="leads")leadsOpen();if(v==="centers")cOpen();if(v==="onboard")obOpen();if(v==="live")ltOpen();if(v==="acct")drawAcct()}
+  if(v==="home")loadHome();if(v==="leads")leadsOpen();if(v==="centers")cOpen();if(v==="onboard")obOpen();if(v==="live")ltOpen();if(v==="daily")dtOpen();if(v==="acct")drawAcct()}
 $("rf").onclick=function(){$("rf").style.transform="rotate(360deg)";$("rf").style.transition=".5s";setTimeout(function(){$("rf").style.transform="";$("rf").style.transition=""},500);
-  if(VIEW==="undel")undelInit(true);else if(VIEW==="onboard")obOpen(true);else if(VIEW==="centers")cOpen(true);else if(VIEW==="live")ltOpen(true);else if(VIEW==="leads")leadsOpen(true);else loadHome()};
+  if(VIEW==="undel")undelInit(true);else if(VIEW==="onboard")obOpen(true);else if(VIEW==="centers")cOpen(true);else if(VIEW==="live")ltOpen(true);else if(VIEW==="daily")dtOpen(true);else if(VIEW==="leads")leadsOpen(true);else loadHome()};
 
 // ---------- back button + screen titles ----------
 var NAV_SKIP=false;
@@ -862,12 +874,14 @@ function updBar(){var t="Latent Ops",sub="";
   else if(VIEW==="centers"){t=C.fe||C.dc||C.am||"Suspicious Shipments";sub=C.fe?"DC "+C.dc:(C.dc?"Riders":(C.am?"AM centers":(C.all?"All AMs":"My centers")))}
   else if(VIEW==="leads"){t="Partner leads";sub=ME.name||""}
   else if(VIEW==="onboard"){var P=obCur();t=P?P.name:(OBS.am||"Onboarding");sub=P?("DC "+(P.dc||"–")+" · "+P.am):(OBS.am?"AM breakup":(OBD&&OBD.updated?"Updated "+OBD.updated:"Partner onboarding"))}
-  else if(VIEW==="live"){t=LT.am||"Live Tracking";sub=LT.am?"Live Tracking · AM view":(LT.d&&LT.d.all?"All AMs · CH view":"Live Tracking")}
+  else if(VIEW==="live"){t=LT.am||"Live Tracking Pendency/DRS";sub=LT.am?"Live Tracking Pendency/DRS · AM view":(LT.d&&LT.d.all?"All AMs · CH view":"Pendency / DRS")}
+  else if(VIEW==="daily"){t="Daily Tracking";sub=(LT.am||(LT.d&&LT.d.all?"All AMs":"My centers"))+" · DC last 7 days"}
   else if(VIEW==="acct"){t="Account"}
   $("ttl").textContent=t;$("sub").textContent=sub;
   $("backBtn").classList.toggle("hide",VIEW==="home");$("hsearch").classList.toggle("hide",VIEW!=="home");navTop()}
 function goBack(){
   if(VIEW==="live"&&LT.am&&LT.d&&LT.d.all){LT.am="";ltDraw();return}
+  if(VIEW==="daily"&&LT.am&&LT.d&&LT.d.all){LT.am="";dtDraw();updBar();return}
   if(VIEW==="centers"&&C.sus&&C.susDc){C.susDc="";cDraw()}
   else if(VIEW==="centers"&&C.sus&&!C.susTop){C.sus=false;cDraw()}
   else if(VIEW==="centers"&&C.sus&&C.am&&C.all){C.am="";cDraw()}
@@ -894,7 +908,7 @@ $("gq").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var q=t
 // ---------- user ----------
 function setUser(u){if((u&&u.token)||(!u&&TOKEN))bReset();if(u&&u.token){TOKEN=u.token;store("loToken",TOKEN)}if(!u){TOKEN="";store("loToken",null);ME={name:"",modules:["UNDEL"]}}else ME={name:u.name,modules:u.modules};
   $("hello").textContent=ME.name?greet()+", "+ME.name.split(" ")[0]:greet();$("sub").textContent=ME.name?ME.name:"LM operations";
-  if((!has("LEADS")&&VIEW==="leads")||(!has("CENTERS")&&VIEW==="centers")||(!has("ONBOARD")&&VIEW==="onboard")||(!has("CENTERS")&&VIEW==="live"))VIEW="home";drawTabs();drawAcct();updBar();if(VIEW==="home")loadHome()}
+  if((!has("LEADS")&&VIEW==="leads")||(!has("CENTERS")&&VIEW==="centers")||(!has("ONBOARD")&&VIEW==="onboard")||(!has("CENTERS")&&(VIEW==="live"||VIEW==="daily")))VIEW="home";drawTabs();drawAcct();updBar();if(VIEW==="home")loadHome()}
 function drawAcct(){$("loginCard").classList.toggle("hide",!!ME.name);$("meCard").classList.toggle("hide",!ME.name);
   if(ME.name){$("meName").textContent=ME.name;$("av").textContent=ME.name.charAt(0).toUpperCase();var m=$("meMods");m.innerHTML="";ME.modules.forEach(function(x){m.appendChild(el("span","pill y",MODS[x]?MODS[x].t:x))})}}
 $("lBtn").onclick=function(){var b=this,m=digits($("lm").value);if(m.length!==10){$("loginMsg").className="msg err";$("loginMsg").textContent="Enter 10-digit mobile";return}
@@ -1114,7 +1128,7 @@ $("cSRow").onclick=function(){if(C.sus&&!C.susDc)return;push();C.sus=true;C.susD
 
 // ---------- LIVE TRACKING (blocks of LIVE DRS & PENDENCY, copied as they are) ----------
 var LT={d:null,tab:"pend",am:"",q:"",more:{}};
-function ltLoad(){return netGet("action=live").then(function(d){ltFixAm(d);LT.d=d;if(VIEW==="live")ltDraw()})}
+function ltLoad(){return netGet("action=live").then(function(d){ltFixAm(d);LT.d=d;if(VIEW==="live")ltDraw();if(VIEW==="daily")dtDraw()})}
 function ltOpen(force){if(!READY||!has("CENTERS"))return;if(!LT.d||force){if(!LT.d)$("ltBody").innerHTML="<div class='empty'>Loading…</div>";
   ltLoad().catch(function(){$("ltBody").innerHTML="<div class='empty'>Could not load – tap refresh</div>"})}else ltDraw()}
 function ltB(k){var b=LT.d&&LT.d.blocks&&LT.d.blocks[k];return b&&b.h?b:{h:[],r:[],am:-1}}
@@ -1148,7 +1162,7 @@ function ltTable(b,opt){opt=opt||{};var c=el("div","card ltcard");if(opt.id)c.id
   if(opt.total)tot=[ltTotRow(b,rows,cols)];
   var key=opt.key||opt.title,lim=opt.limit&&!LT.more[key]?opt.limit:1e9;
   var wrap=el("div","ltwrap"+(opt.sticky?" ltstick":"")+(opt.tall?" lttall":"")),t=el("table","lttbl"),tr=el("tr");cols.forEach(function(i,j){tr.appendChild(el("th",j===0||i===b.am||/name/i.test(b.h[i])?"l":null,ltH(b.h[i])))});t.appendChild(tr);
-  function row(r,isTot){var tr=el("tr",isTot?"tot":(opt.click?"clk":""));cols.forEach(function(i,j){var h=b.h[i]||"",v=ltFmt(r[i],h),td=el("td",(j===0||i===b.am||/name/i.test(h)?"l":"")+(j>0?ltColCls(h):""),v);
+  function row(r,isTot){var tr=el("tr",isTot?"tot":(opt.click?"clk":""));if(opt.rowKey!=null&&!isTot){tr.dataset.k=String(r[opt.rowKey]||"").trim().toUpperCase();if(tr.dataset.k===LT.dc7)tr.classList.add("sel")}cols.forEach(function(i,j){var h=b.h[i]||"",v=ltFmt(r[i],h),td=el("td",(j===0||i===b.am||/name/i.test(h)?"l":"")+(j>0?ltColCls(h):""),v);
       if(!isTot&&opt.heat&&opt.heat.indexOf(i)>-1){var n=ltN(r[i]);if(n>0)td.className+=" heat"+(n>=5?"2":"1")}
       if(ltIsPct(h)){var p=ltPctVal(r[i]);if(!isNaN(p))td.className+=p>=85?" g":(p>=75?" a":" r")}
       tr.appendChild(td)});
@@ -1185,6 +1199,39 @@ function ltConvAm(){var c=ltB("convDc"),de=ltCol(c,/^del$/i),oo=ltCol(c,/^oor$/i
   return{h:["AM","OFD CENTER'S","DEL","OOR","UNDEL","OFD","CONVERSION"],am:0,r:order.map(function(a){var m=M[a];return[a,String(m[1]),String(m[2]),String(m[3]),String(m[4]),String(m[5]),m[5]?String(m[2]/m[5]):""]})}}
 function ltAmList(){return ltAllAms()}
 function ltPickAm(r,b){push();LT.am=String(r[b.am]).trim();ltDraw();window.scrollTo(0,0)}
+// ---- DC – last 7 days (LATENT TRACKER) ----
+function ltDc7(amView){var dd=LT.d&&LT.d.blocks&&LT.d.blocks.dcDays;var c=el("div","card ltcard lt7");
+  var hd=el("div","lth lt7h");hd.appendChild(el("b",null,"DC – last 7 days"));
+  if(!dd||!dd.d||!Object.keys(dd.d).length){hd.appendChild(el("small",null,"LATENT TRACKER"));c.appendChild(hd);c.appendChild(el("div","ltempty",dd&&dd.err?"Could not read LATENT TRACKER: "+dd.err:"7-day DC data not received yet"));return c}
+  var dcs=Object.keys(dd.d).filter(function(k){return !LT.am||String((dd.am||{})[k]||"").trim()===LT.am}).sort();
+  if(LT.dc7&&!dd.d[LT.dc7])LT.dc7="";
+  if(!LT.dc7||dcs.indexOf(LT.dc7)<0){var cf=ltB("codDc"),fi=ltCol(cf,/fad/i),dci=ltCol(cf,/dc code/i),best="",bv=999;
+    cf.r.forEach(function(r){var k=String(r[dci]||"").trim().toUpperCase(),v=ltPctVal(r[fi]);if(dcs.indexOf(k)>-1&&ltMine(cf,r)&&!isNaN(v)&&v<bv){bv=v;best=k}});LT.dc7=best||dcs[0]||""}
+  var inp=el("input","lt7in");inp.placeholder="Enter DC code";inp.value=LT.dc7;inp.setAttribute("list","lt7list");inp.autocapitalize="characters";
+  var dl=el("datalist");dl.id="lt7list";dcs.forEach(function(k){var o=el("option");o.value=k;o.label=(dd.am||{})[k]||"";dl.appendChild(o)});
+  var busy=false;function pick(){if(busy||!c.isConnected)return;var v=inp.value.trim().toUpperCase();if(dd.d[v]&&(dcs.indexOf(v)>-1)){busy=true;LT.dc7=v;inp.onchange=null;var n=ltDc7(amView);n.className=c.className;c.replaceWith(n);ltSelRows()}else if(v)inp.classList.add("bad")}
+  inp.onchange=pick;inp.onkeydown=function(e){inp.classList.remove("bad");if(e.key==="Enter")pick()};
+  hd.appendChild(inp);hd.appendChild(dl);
+  var who=el("span","lt7who");who.appendChild(el("b",null,LT.dc7||"–"));who.appendChild(el("small",null,(dd.am||{})[LT.dc7]||""));hd.appendChild(who);
+  hd.appendChild(el("span","ltcnt",dcs.length+" DCs"));c.appendChild(hd);
+  var rows=dd.d[LT.dc7];if(!rows){c.appendChild(el("div","ltempty","No data for this DC"));return c}
+  var w=el("div","ltwrap"),t=el("table","lttbl lt7t"),tr=el("tr");tr.appendChild(el("th","l","Metric"));
+  dd.dates.forEach(function(d,i){tr.appendChild(el("th",i===dd.dates.length-1?"last":null,d))});t.appendChild(tr);
+  dd.m.forEach(function(m,mi){var tr=el("tr");tr.appendChild(el("td","l",m[0]));
+    (rows[mi]||[]).forEach(function(v,i){var n=parseFloat(String(v).replace(/[,%]/g,"")),txt=v===""?"–":(m[1]&&!isNaN(n)?n.toFixed(1)+"%":(isNaN(n)?v:(Math.round(n*10)/10).toLocaleString("en-IN")));
+      var td=el("td",i===dd.dates.length-1?"last":null,txt);
+      if(m[1]&&!isNaN(n)&&/fad|delivered|attempt/i.test(m[0]))td.className+=n>=85?" g":(n>=75?" a":" r");tr.appendChild(td)});t.appendChild(tr)});
+  w.appendChild(t);c.appendChild(w);setTimeout(function(){w.scrollLeft=w.scrollWidth},0);return c}
+function dtOpen(force){if(!READY||!has("CENTERS"))return;if(!LT.d||force){if(!LT.d)$("dtBody").innerHTML="<div class='empty'>Loading…</div>";
+  ltLoad().catch(function(){$("dtBody").innerHTML="<div class='empty'>Could not load – tap refresh</div>"})}else dtDraw()}
+function dtDraw(){var d=LT.d,bar=$("dtBar"),B=$("dtBody");bar.innerHTML="";B.innerHTML="";updBar();
+  if(!d){B.innerHTML="<div class='empty'>Loading…</div>";return}if(!d.ok){B.innerHTML="<div class='empty'>"+(d.msg||"No data")+"</div>";return}
+  if(d.all){bar.appendChild(el("span","ltlab","AM"));var sel=el("select","ltsel");var o0=el("option",null,"All AMs (CH view)");o0.value="";sel.appendChild(o0);
+    ltAmList().forEach(function(a){var o=el("option",null,a);o.value=a;sel.appendChild(o)});sel.value=LT.am;sel.onchange=function(){if(sel.value!==LT.am)push();LT.am=sel.value;dtDraw()};bar.appendChild(sel)}
+  else{bar.appendChild(el("span","ltlab","AM"));bar.appendChild(el("b",null,ltAmList()[0]||"My centers"))}
+  var dd=d.blocks&&d.blocks.dcDays;bar.appendChild(el("span","ltupd","LATENT TRACKER"+(dd&&dd.dates&&dd.dates.length?" · "+dd.dates[0]+" to "+dd.dates[dd.dates.length-1]:"")+" · updates every 30 min"));
+  var c=ltDc7(!!LT.am||!d.all);c.classList.add("dtcard");B.appendChild(c)}
+function ltSelRows(){document.querySelectorAll("#ltBody tr[data-k]").forEach(function(t){t.classList.toggle("sel",t.dataset.k===LT.dc7)})}
 function ltGrid(n){return el("div","ltgrid g"+n)}
 // days-at-DC block, cut right after its "Total" column (nothing after it is shown)
 function ltAge(){var b=ltB("ageing"),t=-1;for(var i=0;i<b.h.length;i++)if(i!==b.am&&/total/i.test(b.h[i])){t=i;break}
@@ -1224,19 +1271,23 @@ function ltDraw(){var d=LT.d;updBar();var B=$("ltBody");B.innerHTML="";
     var g1=ltGrid(2);g1.appendChild(ltTable(pd,{title:"Pendency report",color:"indigo",note:"DC-wise",hideAm:true,sortDesc:ti,total:true}));
     g1.appendChild(ltTable(ag,{title:"Reattempt pendency – days at DC",color:"orange",note:"DC-wise",hideAm:true,heat:ltHeatCols(ag),sortDesc:ag.h.length-1,total:true}));
     g1.appendChild(ltTable(ltB("notRecv"),{title:"Shipment not received",color:"purple",note:"AM-WISE",hideAm:true}));B.appendChild(g1);return}
-  if(LT.tab==="fad"){B.appendChild(ltKpis(fadK));
-    var sp=el("div","ltsplit"),lc=el("div","ltcolL"),rc=el("div","ltcolR");sp.appendChild(lc);sp.appendChild(rc);B.appendChild(sp);
-    var fc=ltCol(tf,/conv/i),fo=ltCol(tf,/^ofd$/i),fn=ltCol(tf,/name/i),fd=ltCol(tf,/dc code/i),fdl=ltCol(tf,/^del$/i);
-    var rcols=[tf.am,fd,fn,fo,fdl,fc].filter(function(i){return i>-1&&!(amView&&i===tf.am)});
-    var deft=function(r){var p=ltPctVal(r[fc]);return !isNaN(p)&&p<85};
+  var fc=ltCol(tf,/conv/i),fo=ltCol(tf,/^ofd$/i),fn=ltCol(tf,/name/i),fd=ltCol(tf,/dc code/i),fdl=ltCol(tf,/^del$/i);
+  if(LT.tab==="fad"){B.appendChild(ltKpis(fadK));var g5=ltGrid(2);
     if(!amView){var cam2=ltFillAms(ltCodAm());
-      lc.appendChild(ltTable(cam2,{title:"COD FAD by AM",total:true,click:pick(cam2)}));
-      lc.appendChild(ltTable(ca,{title:"Conversion by AM",note:"tap an AM to see DC and FE",total:true,click:pick(ca)}));
-      lc.appendChild(ltTable(tf,{title:"FE details – all AMs",sticky:true,note:"lowest conversion first",sortAsc:fc,key:"topfe"}))}
-    else{lc.appendChild(ltTable(cf,{title:"DC-wise COD FAD",note:"lowest first",hideAm:true,sortAsc:ltCol(cf,/fad/i),total:true}));
-      lc.appendChild(ltTable(cd,{title:"DC-wise conversion",note:"lowest first",hideAm:true,sortAsc:ltCol(cd,/conv/i),total:true}));
-      lc.appendChild(ltTable(tf,{title:"FE details",sticky:true,note:"lowest conversion first",hideAm:true,sortAsc:fc,total:true,key:"fe"}))}
-    rc.appendChild(ltTable(tf,{title:"FE defaulters – highest OFD first",sticky:true,tall:true,note:"conversion below 85%",cols:rcols,filter:deft,sortDesc:fo,key:"fedef"}));return}
+      g5.appendChild(ltTable(cam2,{title:"COD FAD by AM",total:true,click:pick(cam2)}));
+      g5.appendChild(ltTable(ca,{title:"Conversion by AM",note:"tap an AM to see DC-wise",total:true,click:pick(ca)}))}
+    else{g5.appendChild(ltTable(cf,{title:"DC-wise COD FAD",note:"lowest first",hideAm:true,sortAsc:ltCol(cf,/fad/i),total:true}));
+      g5.appendChild(ltTable(cd,{title:"DC-wise conversion",note:"lowest first",hideAm:true,sortAsc:ltCol(cd,/conv/i),total:true}))}
+    B.appendChild(g5);return}
+  if(LT.tab==="fe"){B.appendChild(ltKpis(fadK));
+    B.appendChild(ltTable(tf,{title:amView?"FE performance":"FE performance – all AMs",sticky:true,tall:true,note:"lowest conversion % first",hideAm:amView,sortAsc:fc,total:true,key:"feperf"}));return}
+  if(LT.tab==="prod"){var sp=el("div","ltsplit"),lc=el("div","ltcolL"),rc=el("div","ltcolR");sp.appendChild(lc);sp.appendChild(rc);B.appendChild(sp);
+    var pcols=[tf.am,fd,fn,fo,fdl,fc].filter(function(i){return i>-1&&!(amView&&i===tf.am)});
+    var dd=LT.d.blocks&&LT.d.blocks.dcDays;
+    if(!LT.dc7||!(dd&&dd.d&&dd.d[LT.dc7])){var best=-1;tf.r.forEach(function(r){if(ltIsTot(r)||!ltMine(tf,r))return;var k=String(r[fd]||"").trim().toUpperCase(),n=ltN(r[fo]);if(dd&&dd.d&&dd.d[k]&&!isNaN(n)&&n>best){best=n;LT.dc7=k}})}
+    lc.appendChild(ltTable(tf,{title:"FE productivity – highest OFD first",sticky:true,tall:true,note:"tap a row to see that center's last 7 days",cols:pcols,sortDesc:fo,key:"prod",rowKey:fd,
+      click:function(r){var k=String(r[fd]||"").trim().toUpperCase();if(!(dd&&dd.d&&dd.d[k]))return;LT.dc7=k;var old=rc.firstChild,n=ltDc7(amView);n.className=old.className;rc.replaceChild(n,old);ltSelRows()}}));
+    var c7=ltDc7(amView);c7.classList.add("dtcard");rc.appendChild(c7);return}
   if(LT.tab==="trips"){B.appendChild(ltTable(ltB("tripsNo"),{title:"Trips received, not OFD yet",color:"purple",hideAm:amView}));
     var sb=el("input","ltq");sb.placeholder="Search DC or trip";sb.value=LT.q;sb.oninput=function(){LT.q=sb.value;$("ltTrips").replaceWith(ltT())};B.appendChild(sb);
     function ltT(){return ltTable(ltB("trips"),{title:"Trip details",sticky:true,color:"blue",note:"today's trips",hideAm:amView,q:LT.q,key:"trips",id:"ltTrips"})}B.appendChild(ltT());return}
@@ -1821,7 +1872,7 @@ function uSilent(){if(uDirty())return;
 var busy=false;
 function autoRefresh(have){if(busy||document.hidden||!READY)return;busy=true;
   (have?Promise.resolve():bLoad(true)).then(function(){var p=null;
-    try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent();else if(VIEW==="onboard")p=obLoad(true).then(obDraw);else if(VIEW==="live")p=ltLoad()}catch(e){}
+    try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent();else if(VIEW==="onboard")p=obLoad(true).then(obDraw);else if(VIEW==="live"||VIEW==="daily")p=ltLoad()}catch(e){}
     return p}).then(stamp,function(){}).then(function(){busy=false})}
 setInterval(autoRefresh,60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)autoRefresh()});
