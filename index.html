@@ -857,7 +857,7 @@ function updBar(){var t="Latent Ops",sub="";
   if(VIEW==="home"){sub=ME.name?greet()+", "+ME.name.split(" ")[0]:"LM operations"}
   else if(VIEW==="undel"){t=FE||(CUR?"DC "+CUR:"UNDEL calling");sub=FE&&CUR?"DC "+CUR:"Update calling results"}
   else if(VIEW==="centers"&&C.sus){t=C.susDc?"Suspicious – "+C.susDc:"Suspicious Shipments";sub=C.am?C.am:(C.all?"All AMs":"My centers")}
-  else if(VIEW==="centers"){t=C.fe||C.dc||C.am||"UNDEL centers";sub=C.fe?"DC "+C.dc:(C.dc?"Riders":(C.am?"AM centers":(C.all?"All AMs":"My centers")))}
+  else if(VIEW==="centers"){t=C.fe||C.dc||C.am||"Suspicious Shipments";sub=C.fe?"DC "+C.dc:(C.dc?"Riders":(C.am?"AM centers":(C.all?"All AMs":"My centers")))}
   else if(VIEW==="leads"){t="Partner leads";sub=ME.name||""}
   else if(VIEW==="onboard"){var P=obCur();t=P?P.name:(OBS.am||"Onboarding");sub=P?("DC "+(P.dc||"–")+" · "+P.am):(OBS.am?"AM breakup":(OBD&&OBD.updated?"Updated "+OBD.updated:"Partner onboarding"))}
   else if(VIEW==="live"){t=LT.am||"Live Tracking";sub=LT.am?"Live Tracking · AM view":(LT.d&&LT.d.all?"All AMs · CH view":"Live Tracking")}
@@ -1022,7 +1022,7 @@ function k_in(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 
 // ---------- CENTERS ----------
 var C={am:"",dc:"",fe:"",dcs:[],riders:[],awbs:[],all:false,sus:false,susDc:"",susTop:false};
-function cSusOpen(){C.fromSus=false;C.sus=true;C.susTop=true;C.susDc="";C.am="";C.dc="";C.fe="";var q=$("cq");if(q)q.value=""}
+function cSusOpen(){C.fromSus=false;C.sus=false;C.susTop=false;C.susDc="";C.am="";C.dc="";C.fe="";var q=$("cq");if(q)q.value=""}
 function pct(d,t){return t?Math.round(d/t*100):0}
 function sum(list){var t={total:0,done:0,susTotal:0,susDone:0};list.forEach(function(x){t.total+=x.total;t.done+=x.done;t.susTotal+=x.susTotal||0;t.susDone+=x.susDone||0});return t}
 function cCrumb(){var b=$("crumb");b.innerHTML="";var top=el("button",null,C.all?"All AMs":"My centers");top.onclick=function(){C.am="";C.dc="";C.fe="";C.sus=false;C.susDc="";cDraw()};b.appendChild(top);
