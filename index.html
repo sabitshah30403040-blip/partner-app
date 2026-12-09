@@ -1693,8 +1693,14 @@ function obClrSave(x,step,patch,undo){var k=obClrKey(x);OBD.cleared=OBD.cleared|
     .catch(function(e){var real=e&&e.message&&!/fetch|network|load/i.test(e.message);
       if(real){Object.keys(patch).forEach(function(f){delete L[f]});L.pending=false;obLSave();if(undo)undo(c);toast("Not saved – "+e.message)}
       else toast("No network – will save when online");throw e})}
+function obLinkEl(url){var lw=el("div","oplk"),a=el("a",null,url);a.href=/^https?:/i.test(url)?url:"http://"+url;a.target="_blank";a.rel="noopener";
+  a.onclick=function(e){e.stopPropagation()};lw.appendChild(a);var cp=el("button","opcp","Copy");cp.type="button";
+  cp.onclick=function(e){e.stopPropagation();(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(url):Promise.reject()).then(function(){cp.textContent="Copied ✓";setTimeout(function(){cp.textContent="Copy"},1500)},
+    function(){var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");cp.textContent="Copied ✓"}catch(x){}ta.remove()})};lw.appendChild(cp);return lw}
 function obChkInfo(x,step){var k=x.chk||{},d=el("div","obinfo"),any=false;
   function line(t,cls){var e=el("div",cls||null,t);d.appendChild(e);any=true;return e}
+  if(step==="O-paper"&&k.ob2&&(k.ob2.link||k.ob2.text)){var g2=el("div","trb opb"),r2=el("div","trr");r2.appendChild(el("i",null,"O-paper link (OB details)"));
+    if(k.ob2.link)r2.appendChild(obLinkEl(k.ob2.link));else r2.appendChild(el("b",null,k.ob2.text));g2.appendChild(r2);d.appendChild(g2);any=true}
   if(step==="O-paper"&&k.op&&k.op.link){var g=el("div","trb opb");
     function kv(h,v,cls){var r=el("div","trr");r.appendChild(el("i",null,h));if(typeof v==="string")r.appendChild(el("b",cls||null,v));else r.appendChild(v);g.appendChild(r)}
     if(k.op.stage)kv("Stage",k.op.stage,/complete|signed|done/i.test(k.op.stage)?"ok":(/pending|not/i.test(k.op.stage)?"warn":""));
@@ -1739,10 +1745,12 @@ function obClrBox(row,ix,x){if(!ix.length||!OBD)return;var box=el("div","obclr")
 function doneTags(c,ix,x,always){ix=ix.filter(function(i){return i!==5});var d=ix.filter(function(i){return x.steps[i]==="done"});if(!d.length&&!always)return;var t=el("div","ptag dn");t.appendChild(el("em",null,"Done:"));
   if(d.length)d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});else t.appendChild(el("i",null,"nothing done yet"));c.appendChild(t);obCsRow(c,x)}
 // Latent_Onboarding_Check -> Check_Sheet: the sheet's own Yes / No per step, shown as-is on every card
-function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op)return;var t=el("div","ptag cs");t.appendChild(el("em",null,"Check sheet:"));var fin="";
+function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op&&!k.ob2)return;var t=el("div","ptag cs");t.appendChild(el("em",null,"Check sheet:"));var fin="";
   (k.cs||[]).forEach(function(z){var h=z[0],v=String(z[1]||"").trim();if(/final/i.test(h)){fin=v;return}
     var cls=/^yes$/i.test(v)?"y":(/^no$/i.test(v)?"n":(v?"v":"b")),txt=/^yes$/i.test(v)?"✓":(/^no$/i.test(v)?"✗":(v?(/^\d+(\.\d+)?$/.test(v)?"₹"+Number(v).toLocaleString("en-IN"):v):"–"));
     var sp=el("span",cls);sp.appendChild(document.createTextNode(h+" "));sp.appendChild(el("b",null,txt));t.appendChild(sp)});
+  if(k.ob2&&(k.ob2.link||k.ob2.text)){if(k.ob2.link){var a2=el("a","oplink","O-paper link (OB details) ↗");a2.href=/^https?:/i.test(k.ob2.link)?k.ob2.link:"http://"+k.ob2.link;a2.target="_blank";a2.rel="noopener";a2.onclick=function(e){e.stopPropagation()};t.appendChild(a2)}
+    else{var s2=el("span","v");s2.appendChild(document.createTextNode("O-paper link (OB details) "));s2.appendChild(el("b",null,k.ob2.text));t.appendChild(s2)}}
   if(k.op&&k.op.link){var a=el("a","oplink","O-paper link ↗");a.href=/^https?:/i.test(k.op.link)?k.op.link:"http://"+k.op.link;a.target="_blank";a.rel="noopener";a.onclick=function(e){e.stopPropagation()};t.appendChild(a)}
   if(fin)t.appendChild(el("i","fin","Final_Staus: "+fin));c.appendChild(t)}
 function pendTags(c,ix,x,hit){ix=ix.filter(function(i){return i!==5});var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
