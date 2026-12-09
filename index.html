@@ -445,6 +445,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .obclr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:auto;padding-left:10px}.obclr em{font-style:normal;font-size:11px;color:var(--muted)}
 .obclr label{display:inline-flex!important;align-items:center;gap:4px;font-size:11px!important;font-weight:400!important;border:1px solid #D0D7DE;border-radius:4px;padding:1px 7px 1px 4px!important;margin:0!important;height:auto!important;min-height:0!important;width:auto!important;line-height:1.5!important;background:#fff;cursor:pointer;user-select:none}
 .obclr label span{background:none!important;color:#3C4043!important;padding:0!important;font-size:11px}.obclr input{width:13px!important;height:13px!important;min-height:0!important;padding:0!important;margin:0!important;flex:none!important;box-shadow:none!important;accent-color:#188038;cursor:pointer}
+.dbl{cursor:default!important;-webkit-tap-highlight-color:transparent}.dbl:hover{box-shadow:0 0 0 1px #C9D4E5}
 .obitem{display:inline-flex;flex-direction:column;gap:2px;align-items:stretch;width:max-content;min-width:74px;max-width:120px;padding:3px 4px;border:1px solid #E3E7EC;border-radius:6px;background:#FAFBFC}
 .obclr .obitem label{border:0!important;background:none!important;padding:0!important}
 .obclr select.obst,.obclr input.obnt{font:500 9.5px var(--f)!important;height:16px!important;min-height:0!important;padding:0 3px!important;margin:0!important;border:1px solid #E1E5EA!important;border-radius:4px!important;background:#fff!important;color:#8A94A3!important;width:100%!important;min-width:0!important;box-shadow:none!important;line-height:14px!important}
@@ -1328,8 +1329,21 @@ function obOpenList(stg,f){push();OBS.sub="partners";OBS.part="";OBS.ps=-1;OBS.s
 function obSince(x){return x.obr?"since OB received":x.sdr?"since SD received":"since lead"}
 function obDays(x){var d=x.obr||x.sdr||x.date;if(!d)return null;var t=Date.parse(d+"T00:00:00");return isNaN(t)?null:Math.max(0,Math.floor((Date.now()-t)/864e5))}
 function obDone(x){return(x.steps||[]).filter(function(s){return s==="done"}).length}
+var OBL=(function(){try{return JSON.parse(store("obLocal")||"{}")||{}}catch(e){return{}}})();
+function obLSave(){store("obLocal",JSON.stringify(OBL))}
+// put my own recent edits / drafts back on top of fresh server data, so refresh never undoes them
+function obOverlay(d){if(!d)return;d.cleared=d.cleared||{};var now=Date.now(),retry=[];
+  Object.keys(OBL).forEach(function(id){var e=OBL[id],p=id.split("||"),k=p[0],st=p[1];
+    if(!e.pending&&!e.draft&&now-(e.t||0)>180000){delete OBL[id];return}
+    var c=(d.cleared[k]=d.cleared[k]||{})[st]=d.cleared[k][st]||{on:false};
+    if(e.pending||now-(e.t||0)<=180000)["on","status","note"].forEach(function(f){if(e[f]!==undefined)c[f]=e[f]});
+    if(e.pending&&now-(e.t||0)>15000)retry.push(e)});
+  obLSave();retry.forEach(function(e){var o={action:"obClear",key:e.key,step:e.step,am:e.am};["on","status","note"].forEach(function(f){if(e[f]!==undefined)o[f]=e[f]});
+    post(o).then(function(r){if(r&&r.ok){e.pending=false;e.t=Date.now();obLSave()}}).catch(function(){})})}
 function obLoad(force){if(!force&&OBD&&Date.now()-OBT<60000)return Promise.resolve(OBD);
-  return netGet("action=onboard").then(function(d){OBD=obFixLive(d);OBT=Date.now();return d})}
+  return netGet("action=onboard").then(function(d){obOverlay(d);OBD=obFixLive(d);OBT=Date.now();return d})}
+function obBusy(){var a=document.activeElement;return !!(a&&$("obBody").contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))}
+function obRedraw(){if(obBusy())return;var y=window.scrollY;obDraw();window.scrollTo(0,y)}
 // LIVE = New onboarding Tracking, column V "Live Week (Week Num)" has a week -> live in that week.
 function obWeek(v){var m=String(v||"").match(/\d+/);return m?m[0]:""}
 function obRejKey(name,pin){return String(name||"").replace(/[\s\u00A0]+/g," ").trim().toLowerCase()+"|"+String(pin||"").replace(/\D/g,"")}
@@ -1352,7 +1366,7 @@ function obFixLive(d){obApplyRej(d);obFixTargets(d);
   return d}
 function obLiveDcs(){return(OBD.live||[]).filter(function(x){return x.isLive&&(!OBS.am||x.am===OBS.am)})}
 function obOpen(force){if(!READY||!has("ONBOARD"))return;if(!OBD)$("obBody").innerHTML="<div class='card empty'>Loading…</div>";
-  obLoad(force).then(obDraw).catch(function(){$("obBody").innerHTML="<div class='card empty'>Could not load – tap refresh</div>"})}
+  obLoad(force).then(force?obRedraw:obDraw).catch(function(){$("obBody").innerHTML="<div class='card empty'>Could not load – tap refresh</div>"})}
 function obCnt(list){return list.filter(function(x){return(!OBS.part||(OBS.ps>=0&&OBS.ps!=null?obReached(x,OBS.part):obPart(x)===OBS.part))&&(OBS.ps==null||OBS.ps<0||x.steps[OBS.ps]!=="done")&&(!OBS.stg||obPh(x)===OBS.stg)&&(!OBS.f||obAt(x)===OBS.f)}).length}
 function obScope(){var l=OBD.partners;return OBS.am?l.filter(function(x){return x.am===OBS.am}):l}
 function obRej(){var r=OBD.rejected||{};if(OBS.am)return r[OBS.am]||0;return Object.keys(r).reduce(function(a,k){return a+r[k]},0)}
@@ -1384,7 +1398,7 @@ function obRow(x){var r=el("div","pr2");r.appendChild(el("span","av3 dc",x.dc||"
   var cls=x.stage==="Live"?"g":(x.stage==="Ready"?"b":(d!=null&&d>10?"r":"y"));
   var pt=obPart(x);p.appendChild(el("span",pt==="live"?"g":(pi3.length?(d!=null&&d>10?"r":"y"):"b"),pt==="live"?"Live wk "+x.liveWk:(pi3.length?pi3.length+" pending":"Make live")));
   p.appendChild(el("em",null,x.stage==="Live"?(x.dc||""):(obDone(x)+"/"+OBD.steps.length+" steps"+(d!=null?" · "+d+"d":""))));r.appendChild(p);
-  r.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};return r}
+  obDbl(r,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});return r}
 function obSort(a,b){var o={"In process":0,"Ready":1,"Live":2};return(o[a.stage]-o[b.stage])||((obDays(b)||0)-(obDays(a)||0))}
 function obList(list,box){var q=OBS.q.trim().toUpperCase();
   var l=list.filter(function(x){return(!OBS.part||(OBS.ps>=0&&OBS.ps!=null?obReached(x,OBS.part):obPart(x)===OBS.part))&&(OBS.ps==null||OBS.ps<0||x.steps[OBS.ps]!=="done")&&(!OBS.stg||obPh(x)===OBS.stg)&&(!OBS.f||obAt(x)===OBS.f)&&(!q||(x.name+" "+x.dc+" "+x.city+" "+x.pin+" "+x.am).toUpperCase().indexOf(q)>-1)}).sort(obSort);
@@ -1459,7 +1473,7 @@ function obGrid(list){var B=$("obBody");B.className="one";
     if(!OBS.am)s.appendChild(el("div","amr",am+" · "+grp[am].length));
     grp[am].sort(function(a,b){return obDone(b)-obDone(a)}).forEach(function(x){var r=el("div","gr row");r.style.gridTemplateColumns=cols;r.appendChild(el("span","dc",x.dc||"NEW"));r.title=x.name;
       ALL.forEach(function(i){var c=el("span",i===OBS.ps?"hl":"");c.appendChild(el("i",x.steps[i]==="done"?"d":"p"));r.appendChild(c)});
-      r.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};s.appendChild(r)})});
+      obDbl(r,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});s.appendChild(r)})});
   B.appendChild(s)}
 // ===== Stage tabs: Selection / Pre-Onboarding / Post-Onboarding / Final =====
 var STAGES=[
@@ -1516,7 +1530,7 @@ function obStageView(list){var B=$("obBody");B.className="one";OBS.tab=OBS.tab||
   Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}).forEach(function(am){if(!OBS.am){var gh=el("div","amgrp");gh.appendChild(el("b",null,am));gh.appendChild(el("span",null,String(g[am].length)));cs.appendChild(gh)}
     g[am].forEach(function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));var d=obDays(x);if(d!=null)t1.appendChild(el("em",d>10?"r":"",d+"d"));amtEm(t1,x);c.appendChild(t1);
       pendTags(c,stg(OBS.tab).ix,x,OBS.ps);doneTags(c,stg(OBS.tab).ix,x,true);if(OBS.tab==="sel")obRejBtn(c,x);
-      c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};cs.appendChild(c)})});
+      obDbl(c,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});cs.appendChild(c)})});
   B.appendChild(cs);
   if(!OBS.am&&OBD.all)B.appendChild(obStageAms(list))}
 function obFinalTab(list,B){var L=obLiveDcs(),byDc={};OBD.partners.forEach(function(x){byDc[String(x.dc||"").toUpperCase()]=x});
@@ -1528,7 +1542,7 @@ function obFinalTab(list,B){var L=obLiveDcs(),byDc={};OBD.partners.forEach(funct
   L.slice().sort(function(a,b){return(b.wk-a.wk)||String(a.am).localeCompare(b.am)}).forEach(function(x){var p=byDc[String(x.dc).toUpperCase()];var r=el("div","stf lv");
     r.appendChild(el("b",null,x.dc));r.appendChild(el("span",null,p?p.name:"–"));r.appendChild(el("span",null,String(x.am).split(" ")[0]));
     r.appendChild(el("span","pill g","Wk "+x.wk));var hl=String(x.health||"").trim();r.appendChild(el("span","hl2 "+(/critical/i.test(hl)?"r":/attention/i.test(hl)?"y":/healthy/i.test(hl)?"g":""),hl&&hl!=="0"&&hl!=="-"?hl:"–"));
-    if(p)r.onclick=function(){push();OBS.p=p.row;obDraw();window.scrollTo(0,0)};t.appendChild(r)});B.appendChild(t)}
+    if(p)obDbl(r,function(){push();OBS.p=p.row;obDraw();window.scrollTo(0,0)});t.appendChild(r)});B.appendChild(t)}
 function obStageAms(list){var T=stg(OBS.tab),g={};list.forEach(function(x){(g[x.am]=g[x.am]||[]).push(x)});
   var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Area Managers – "+T.n));h.appendChild(el("small",null,"tap an AM to open the same tabs"));s.appendChild(h);
   Object.keys(g).map(function(am){var L=g[am],P=L.filter(function(x){return x.stage!=="Live"&&(OBS.tab==="fin"||stIn(x,OBS.tab))}),pc={};
@@ -1644,6 +1658,10 @@ function obWaitList(){var byDc={};OBD.partners.forEach(function(x){byDc[String(x
   return(OBD.live||[]).filter(function(x){return !x.isLive&&String(x.dc||"").trim()&&(!OBS.am||x.am===OBS.am)}).map(function(x){var p=byDc[String(x.dc).toUpperCase()];
     var pend=p?CG_ALL.filter(function(i){return p.steps[i]!=="done"}):null;return{x:x,p:p,pend:pend,amt:p?obAmt(p.sdv):0}})}
 // "Cleared from our side" ticks for pending onboarding steps (step still shows pending from the sheet)
+// open a lead only on double-click / double-tap (single click is for ticking & typing)
+function obDbl(node,fn){node.classList.add("dbl");node.title="Double-click to open";node.ondblclick=null;var last=0;
+  node.onclick=function(e){if(e.target.closest&&e.target.closest("input,select,label,textarea,button,a,.obclr"))return;var t=Date.now();
+    if(t-last<450){last=0;var sel=window.getSelection&&window.getSelection();if(sel&&sel.removeAllRanges)sel.removeAllRanges();fn(e)}else last=t}}
 function obClrKey(x){return obRejKey(x.name,x.pin)}
 function obClr(x,step){var m=OBD&&OBD.cleared&&OBD.cleared[obClrKey(x)];return m&&m[step]||null}
 function obClrOn(x,step){var c=obClr(x,step);return !!(c&&c.on)}
@@ -1657,8 +1675,12 @@ function obStOpts(step){return[""].concat(OB_ST_BY[step]||["Done","Not done"])}
 function obClrSave(x,step,patch,undo){var k=obClrKey(x);OBD.cleared=OBD.cleared||{};var m=OBD.cleared[k]=OBD.cleared[k]||{};var c=m[step]=m[step]||{on:false};
   Object.keys(patch).forEach(function(f){c[f]=patch[f]});
   var o={action:"obClear",key:k,step:step,am:x.am};Object.keys(patch).forEach(function(f){o[f]=patch[f]});
-  return post(o).then(function(r){if(!(r&&r.ok))throw new Error(r&&r.error||"Not saved");c.by=r.by;c.at=r.at;return r})
-    .catch(function(e){if(undo)undo(c);toast("Not saved – "+(e.message||"try again"));throw e})}
+  var id=k+"||"+step,L=OBL[id]=OBL[id]||{key:k,step:step,am:x.am};Object.keys(patch).forEach(function(f){L[f]=patch[f]});
+  if(patch.note!==undefined)delete L.draft;L.pending=true;L.t=Date.now();obLSave();
+  return post(o).then(function(r){if(!(r&&r.ok))throw new Error(r&&r.error||"Not saved");c.by=r.by;c.at=r.at;L.pending=false;L.t=Date.now();obLSave();return r})
+    .catch(function(e){var real=e&&e.message&&!/fetch|network|load/i.test(e.message);
+      if(real){Object.keys(patch).forEach(function(f){delete L[f]});L.pending=false;obLSave();if(undo)undo(c);toast("Not saved – "+e.message)}
+      else toast("No network – will save when online");throw e})}
 function obClrLabel(x,step,chips){var c=obClr(x,step)||{},w=el("div","obitem"),lb=el("label",c.on?"on":"");var cb=el("input");cb.type="checkbox";cb.checked=!!c.on;
   w.dataset.k=obClrKey(x);w.dataset.s=step;lb.dataset.k=obClrKey(x);lb.dataset.s=step;
   function tip(){var z=obClr(x,step)||{};w.title=z.by?"Updated by "+z.by+" · "+z.at:""}tip();
@@ -1672,7 +1694,7 @@ function obClrLabel(x,step,chips){var c=obClr(x,step)||{},w=el("div","obitem"),l
   sel.value=c.status||"";sel.classList.toggle("set",!!c.status);sel.classList.toggle("no",/\bnot\b/i.test(c.status||""));
   sel.onchange=function(){var prev=(obClr(x,step)||{}).status||"",v=sel.value;sel.classList.toggle("set",!!v);sel.classList.toggle("no",/\bnot\b/i.test(v));
     obClrSave(x,step,{status:v},function(z){z.status=prev;sel.value=prev}).then(tip,function(){})};w.appendChild(sel);
-  var nt=el("input","obnt");nt.type="text";nt.placeholder="note";nt.maxLength=200;nt.value=c.note||"";
+  var nt=el("input","obnt");nt.type="text";nt.placeholder="note";nt.maxLength=200;var dr=OBL[obClrKey(x)+"||"+step];nt.value=dr&&dr.draft!=null?dr.draft:(c.note||"");nt.oninput=function(){var id=obClrKey(x)+"||"+step,L=OBL[id]=OBL[id]||{key:obClrKey(x),step:step,am:x.am,t:Date.now()};L.draft=nt.value;obLSave()};
   nt.onkeydown=function(e){if(e.key==="Enter")nt.blur()};
   nt.onchange=function(){var prev=(obClr(x,step)||{}).note||"",v=nt.value.trim();obClrSave(x,step,{note:v},function(z){z.note=prev;nt.value=prev}).then(tip,function(){})};w.appendChild(nt);
   return w}
@@ -1703,7 +1725,7 @@ function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)O
   LL.sort(function(a,b){return String(a.x.am).localeCompare(b.x.am)||b.amt-a.amt}).forEach(function(z){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,(z.p?z.p.name:"–")+(OBS.am?"":" · "+String(z.x.am).split(" ")[0])));
     dayEm(t1,z.p);amtEm(t1,z.p);c.appendChild(t1);
     var tg2=el("div","ptag");if(!z.p)tg2.appendChild(el("em",null,"Not found in Leads sheet"));if(!z.p)c.appendChild(tg2);else{pendTags(c,CG_GROUPS[OBS.cg].ix,z.p,OBS.cgs);doneTags(c,CG_GROUPS[OBS.cg].ix,z.p,true)}
-    if(z.p)c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)};s.appendChild(c)});B.appendChild(s);
+    if(z.p)obDbl(c,function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)});s.appendChild(c)});B.appendChild(s);
   if(!OBS.am&&OBD.all){var g={};L.forEach(function(z){var a=g[z.x.am]||(g[z.x.am]={n:0,amt:0,pre:0,post:0});a.n++;a.amt+=z.amt;if(cgP(z,"pre").length)a.pre++;if(cgP(z,"post").length)a.post++});
     var s2=el("div","sec2 full");var h2=el("div","sth");h2.appendChild(el("b",null,"Area Managers – Can go live"));h2.appendChild(el("small",null,"tap an AM"));s2.appendChild(h2);
     Object.keys(g).sort(function(a,b){return g[b].amt-g[a].amt}).forEach(function(am){var r=el("div","sta");var t=el("div","sta1");t.appendChild(el("span","av3",am.split(" ").filter(Boolean).map(function(w){return w[0]}).slice(0,2).join("").toUpperCase()));
@@ -1767,11 +1789,11 @@ function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead
     var s=el("div","sec2 full tsec cgl");var h=el("div","sth");h.appendChild(el("b",null,"Can go live ("+r.cg.length+")"));h.appendChild(el("small",null,"Pre "+pre.length+" · Post "+post.length+(rdy.length?" · Ready "+rdy.length:"")));s.appendChild(h);
     if(!r.cg.length)s.appendChild(el("div","empty","None"));
     function card(z,tag,cls,g){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em","cgtag "+cls,tag));dayEm(t1,z.p);amtEm(t1,z.p);c.appendChild(t1);
-      if(z.p){var ix=g?CG_GROUPS[g].ix:CG_ALL;pendTags(c,ix,z.p);doneTags(c,ix,z.p,true);c.onclick=function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)}}return c}
+      if(z.p){var ix=g?CG_GROUPS[g].ix:CG_ALL;pendTags(c,ix,z.p);doneTags(c,ix,z.p,true);obDbl(c,function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)})}return c}
     function grp(title,arr,tag,cls,g){if(!arr.length)return;s.appendChild(el("div","cggh "+cls,title+" ("+arr.length+")"));arr.forEach(function(z){s.appendChild(card(z,tag,cls,g))})}
     grp("Pre-Onboarding pending",pre,"Pre pending","pre","pre");grp("Post-Onboarding pending",post,"Post pending","post","post");grp("Ready – only go-live pending",rdy,"Ready","rdy",null);grp("Not found in Leads sheet",nf,"–","na",null);
     B.appendChild(s)})();
-  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);amtEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);c.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};return c}}
+  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);amtEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);obDbl(c,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});return c}}
   lst("Pre-Onboarding",r.pre,pc(stg("pre").ix),"pre");if(r.post.length)lst("Post-Onboarding",r.post,pc(stg("post").ix),"post");lst("Leads (SD awaited)",r.leads,pc(stg("sel").ix),"lead");
 }
 function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Set targets – "+ymLabel(OBS.tm)));h.appendChild(el("small",null,"DCs to go live"));s.appendChild(h);
@@ -1920,7 +1942,7 @@ function uSilent(){if(uDirty())return;
 var busy=false;
 function autoRefresh(have){if(busy||document.hidden||!READY)return;busy=true;
   (have?Promise.resolve():bLoad(true)).then(function(){var p=null;
-    try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent();else if(VIEW==="onboard")p=obLoad(true).then(obDraw);else if(VIEW==="live"||VIEW==="daily")p=ltLoad()}catch(e){}
+    try{if(VIEW==="home")loadHome();else if(VIEW==="centers"&&has("CENTERS"))p=cSilent();else if(VIEW==="undel")p=uSilent();else if(VIEW==="onboard")p=obLoad(true).then(obRedraw);else if(VIEW==="live"||VIEW==="daily")p=ltLoad()}catch(e){}
     return p}).then(stamp,function(){}).then(function(){busy=false})}
 setInterval(autoRefresh,60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)autoRefresh()});
