@@ -445,8 +445,14 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .obclr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:auto;padding-left:10px}.obclr em{font-style:normal;font-size:11px;color:var(--muted)}
 .obclr label{display:inline-flex!important;align-items:center;gap:4px;font-size:11px!important;font-weight:400!important;border:1px solid #D0D7DE;border-radius:4px;padding:1px 7px 1px 4px!important;margin:0!important;height:auto!important;min-height:0!important;width:auto!important;line-height:1.5!important;background:#fff;cursor:pointer;user-select:none}
 .obclr label span{background:none!important;color:#3C4043!important;padding:0!important;font-size:11px}.obclr input{width:13px!important;height:13px!important;min-height:0!important;padding:0!important;margin:0!important;flex:none!important;box-shadow:none!important;accent-color:#188038;cursor:pointer}
-.obclr label.on{border-color:#188038;background:#E6F4EA}.obclr label.on span{color:#137333!important;font-weight:600}
-.obclr.one{display:inline-flex;margin-left:8px;padding:0;vertical-align:middle}.obclr.one label span{font-size:0!important}.obclr.one label span:after{content:"Cleared by us";font-size:11px}
+.obitem{display:inline-flex;flex-direction:column;gap:2px;align-items:stretch;width:max-content;min-width:74px;max-width:120px;padding:3px 4px;border:1px solid #E3E7EC;border-radius:6px;background:#FAFBFC}
+.obclr .obitem label{border:0!important;background:none!important;padding:0!important}
+.obclr select.obst,.obclr input.obnt{font:500 9.5px var(--f)!important;height:16px!important;min-height:0!important;padding:0 3px!important;margin:0!important;border:1px solid #E1E5EA!important;border-radius:4px!important;background:#fff!important;color:#8A94A3!important;width:100%!important;min-width:0!important;box-shadow:none!important;line-height:14px!important}
+.obclr select.obst.set{color:#137333!important;border-color:#A8DAB5!important;background:#E6F4EA!important}.obclr select.obst.no{color:#B3261E!important;border-color:#F4B4AE!important;background:#FCE8E6!important}
+.obclr input.obnt::placeholder{color:#B5BCC6}.obclr{align-items:flex-start;gap:4px}.obclr>em{align-self:center}
+.obitem:has(input[type=checkbox]:checked){border-color:#A8DAB5;background:#F3FBF5}
+.obclr .obitem label{font-size:10.5px!important;line-height:1.3!important;gap:3px}.obclr .obitem label span{font-size:10.5px!important}.obclr label.on{border-color:#188038;background:#E6F4EA}.obclr label.on span{color:#137333!important;font-weight:600}
+.obclr.one{display:inline-flex;margin-left:8px;padding:0;vertical-align:middle}.obclr.one .obitem{flex-direction:row;align-items:center}.obclr.one label span{font-size:0!important}.obclr.one label span:after{content:"Cleared by us";font-size:11px}
 @media(max-width:760px){.obclr.one{width:auto;margin:0 0 0 8px}.obclr{margin-left:0;padding-left:0;width:100%;margin-top:4px}}
 .ptag span{font-size:11px;background:#FDECEA;color:#B3261E;border-radius:3px;padding:1px 6px}.ptag span.hit{background:#B3261E;color:#fff}
 .stepc{margin-top:8px;align-items:center}.stepc small{font-size:11.5px;color:var(--muted);margin-right:2px}
@@ -1372,7 +1378,7 @@ function obChips(list,onpick){var w=el("div","chips2");var st=obStuck(list);
 function obRow(x){var r=el("div","pr2");r.appendChild(el("span","av3 dc",x.dc||"NEW"));
   var m=el("div");m.appendChild(el("b",null,x.name));m.appendChild(el("small",null,[OBS.am?"":x.am,(x.city||"")+(x.pin?" "+x.pin:"")].filter(Boolean).join(" · ")));
   var pg=el("div","prog2"),pi=el("i");pi.style.width=(obDone(x)/OBD.steps.length*100)+"%";pg.appendChild(pi);m.appendChild(pg);r.appendChild(m);
-  var pi3=obPendIn(x);if(pi3.length){var tg=el("div","ptag");tg.appendChild(el("em",null,"Pending:"));pi3.forEach(function(i){tg.appendChild(el("span",(OBS.ps===i?"hit":"")+(obClr(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(tg,pi3.filter(function(i){return i!==5}),x);m.appendChild(tg)}
+  var pi3=obPendIn(x);if(pi3.length){var tg=el("div","ptag");tg.appendChild(el("em",null,"Pending:"));pi3.forEach(function(i){tg.appendChild(el("span",(OBS.ps===i?"hit":"")+(obClrOn(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(tg,pi3.filter(function(i){return i!==5}),x);m.appendChild(tg)}
   if(x.stage!=="Live"){var ixAll=[];var rr=PRANK[obPart(x)];PARTS.slice(0,Math.min(rr,2)+1).forEach(function(z){ixAll=ixAll.concat(z.ix)});doneTags(m,ixAll,x)}
   var p=el("div","pp"),lab=obLabel(x),d=obDays(x);
   var cls=x.stage==="Live"?"g":(x.stage==="Ready"?"b":(d!=null&&d>10?"r":"y"));
@@ -1640,22 +1646,42 @@ function obWaitList(){var byDc={};OBD.partners.forEach(function(x){byDc[String(x
 // "Cleared from our side" ticks for pending onboarding steps (step still shows pending from the sheet)
 function obClrKey(x){return obRejKey(x.name,x.pin)}
 function obClr(x,step){var m=OBD&&OBD.cleared&&OBD.cleared[obClrKey(x)];return m&&m[step]||null}
-// one tick box for a lead + step; same saved value shows in every onboarding view
-function obClrLabel(x,step,chips){var c=obClr(x,step),lb=el("label",c?"on":"");var cb=el("input");cb.type="checkbox";cb.checked=!!c;lb.dataset.k=obClrKey(x);lb.dataset.s=step;
-  if(c)lb.title="Ticked by "+c.by+" · "+c.at;lb.appendChild(cb);lb.appendChild(el("span",null,step));
-  lb.onclick=function(e){e.stopPropagation()};
-  cb.onchange=function(){var on=cb.checked,k=obClrKey(x);OBD.cleared=OBD.cleared||{};var m=OBD.cleared[k]=OBD.cleared[k]||{};
-    function show(v){lb.classList.toggle("on",v);cb.checked=v;if(chips)[].forEach.call(chips.children,function(ch){if(ch.tagName==="SPAN"&&ch.textContent===step)ch.classList.toggle("clr",v)})}
-    if(on)m[step]={by:(ME&&ME.name)||"me",at:"now"};else delete m[step];show(on);cb.disabled=true;
-    post({action:"obClear",key:k,step:step,on:on,am:x.am}).then(function(r){cb.disabled=false;if(r&&r.ok){if(on){m[step]={by:r.by,at:r.at};lb.title="Ticked by "+r.by+" · "+r.at}else lb.title=""}else throw new Error(r&&r.error||"Not saved")})
-    .catch(function(e){cb.disabled=false;if(on)delete m[step];else m[step]={by:"",at:""};show(!on);toast("Not saved – "+(e.message||"try again"))})};
-  return lb}
+function obClrOn(x,step){var c=obClr(x,step);return !!(c&&c.on)}
+// one tick box + status dropdown + note for a lead + step; same saved value shows in every onboarding view
+var OB_ST_BY={"Fraud check":["Done","Not done"],"CH confirmation":["Done","Not done"],"SD mail sent":["Sent","Not sent"],
+  "SD form filled":["Filled","Not filled"],"SD confirmed":["Confirmed","Not confirmed"],"OB form":["Filled","Not filled"],
+  "O-paper":["O-paper created","O-paper not created"],"Training":["Assigned","Not assigned"],"Loadshare":["Shared","Not shared"],
+  "Design":["Raised","Not raised"],"Sort code":["Raised","Not raised"],"RFQ":["Raised","Not raised"],"Ops-Tech":["Raised","Not raised"],"DML":["Raised","Not raised"],
+  "Polygon":["Polygon created","Polygon not created"],"Pilot lead":["Assigned","Not assigned"],"Capacity":["Given","Not given"]};
+function obStOpts(step){return[""].concat(OB_ST_BY[step]||["Done","Not done"])}
+function obClrSave(x,step,patch,undo){var k=obClrKey(x);OBD.cleared=OBD.cleared||{};var m=OBD.cleared[k]=OBD.cleared[k]||{};var c=m[step]=m[step]||{on:false};
+  Object.keys(patch).forEach(function(f){c[f]=patch[f]});
+  var o={action:"obClear",key:k,step:step,am:x.am};Object.keys(patch).forEach(function(f){o[f]=patch[f]});
+  return post(o).then(function(r){if(!(r&&r.ok))throw new Error(r&&r.error||"Not saved");c.by=r.by;c.at=r.at;return r})
+    .catch(function(e){if(undo)undo(c);toast("Not saved – "+(e.message||"try again"));throw e})}
+function obClrLabel(x,step,chips){var c=obClr(x,step)||{},w=el("div","obitem"),lb=el("label",c.on?"on":"");var cb=el("input");cb.type="checkbox";cb.checked=!!c.on;
+  w.dataset.k=obClrKey(x);w.dataset.s=step;lb.dataset.k=obClrKey(x);lb.dataset.s=step;
+  function tip(){var z=obClr(x,step)||{};w.title=z.by?"Updated by "+z.by+" · "+z.at:""}tip();
+  lb.appendChild(cb);lb.appendChild(el("span",null,step));w.appendChild(lb);
+  w.onclick=function(e){e.stopPropagation()};
+  function show(v){lb.classList.toggle("on",v);cb.checked=v;if(chips)[].forEach.call(chips.children,function(ch){if(ch.tagName==="SPAN"&&ch.textContent===step)ch.classList.toggle("clr",v)})}
+  cb.onchange=function(){var on=cb.checked;show(on);cb.disabled=true;
+    obClrSave(x,step,{on:on},function(z){z.on=!on;show(!on)}).then(tip,function(){}).then(function(){cb.disabled=false})};
+  var sel=el("select","obst");var OB_ST=obStOpts(step);OB_ST.forEach(function(t){var o=el("option",null,t||"status");o.value=t;sel.appendChild(o)});
+  if(c.status&&OB_ST.indexOf(c.status)<0){var o2=el("option",null,c.status);o2.value=c.status;sel.appendChild(o2)}
+  sel.value=c.status||"";sel.classList.toggle("set",!!c.status);sel.classList.toggle("no",/\bnot\b/i.test(c.status||""));
+  sel.onchange=function(){var prev=(obClr(x,step)||{}).status||"",v=sel.value;sel.classList.toggle("set",!!v);sel.classList.toggle("no",/\bnot\b/i.test(v));
+    obClrSave(x,step,{status:v},function(z){z.status=prev;sel.value=prev}).then(tip,function(){})};w.appendChild(sel);
+  var nt=el("input","obnt");nt.type="text";nt.placeholder="note";nt.maxLength=200;nt.value=c.note||"";
+  nt.onkeydown=function(e){if(e.key==="Enter")nt.blur()};
+  nt.onchange=function(){var prev=(obClr(x,step)||{}).note||"",v=nt.value.trim();obClrSave(x,step,{note:v},function(z){z.note=prev;nt.value=prev}).then(tip,function(){})};w.appendChild(nt);
+  return w}
 function obClrBox(row,ix,x){if(!ix.length||!OBD)return;var box=el("div","obclr");box.appendChild(el("em",null,"Cleared by us:"));
   ix.forEach(function(i){box.appendChild(obClrLabel(x,OBD.steps[i],row))});row.appendChild(box)}
 function doneTags(c,ix,x,always){ix=ix.filter(function(i){return i!==5});var d=ix.filter(function(i){return x.steps[i]==="done"});if(!d.length&&!always)return;var t=el("div","ptag dn");t.appendChild(el("em",null,"Done:"));
   if(d.length)d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});else t.appendChild(el("i",null,"nothing done yet"));c.appendChild(t)}
 function pendTags(c,ix,x,hit){ix=ix.filter(function(i){return i!==5});var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
-  if(p.length){p.forEach(function(i){t.appendChild(el("span",(hit===i?"hit":"")+(obClr(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(t,p,x)}else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
+  if(p.length){p.forEach(function(i){t.appendChild(el("span",(hit===i?"hit":"")+(obClrOn(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(t,p,x)}else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
 function amtEm(t1,x){var a=x?obAmt(x.sdv):0;var w=el("em","sdbox");w.appendChild(el("b","sdamt"+(a?"":" none"),a?obRs(a):"SD –"));w.appendChild(el("small",a?"ok":"",a?"SD amount verified":"SD not verified"));t1.appendChild(w)}
 function dayEm(t1,x){var d=x?obDays(x):null;if(d!=null)t1.appendChild(el("em","dd"+(d>10?" r":""),d+"d"))}
 function cgP(z,g){return z.pend?CG_GROUPS[g].ix.filter(function(i){return z.pend.indexOf(i)>-1}):[]}
