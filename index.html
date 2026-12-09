@@ -441,6 +441,9 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .ams>span:nth-child(n+2){text-align:right}.ams.h{font-size:11px;color:var(--muted);cursor:default}.ams .v{font-weight:500}.ams .v.lk{text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ams.h>span{line-height:1.2}.ams .b{color:#1F6FE0;font-weight:500}.ams .g{color:var(--ok);font-weight:500}
 .ams.tot{font-weight:500;background:var(--soft);cursor:default;padding:9px 6px;border:0;border-radius:4px;margin-top:4px}
 .ptag{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}.ptag em{font-style:normal;font-size:11px;color:var(--muted)}
+.ptag.cs{gap:3px}.ptag.cs span{background:#F1F3F4;color:#5F6368;font-size:9.5px;padding:0 5px;border-radius:3px}.ptag.cs span b{font-weight:700}
+.ptag.cs span.y{background:#E6F4EA;color:#137333}.ptag.cs span.n{background:#FCE8E6;color:#B3261E}.ptag.cs span.v{background:#E8F0FE;color:#174EA6}.ptag.cs span.b{background:#F8F9FA;color:#9AA0A6}
+.ptag.cs .oplink{font-size:9.5px;font-weight:700;color:#1A73E8}.ptag.cs .fin{font-style:normal;font-size:9.5px;color:#B3261E;font-weight:600;flex-basis:100%;padding-left:2px}
 .ptag span.clr{background:#FFF4D6;color:#8A5300;box-shadow:inset 0 0 0 1px #F0C36D}
 .obclr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:auto;padding-left:10px}.obclr em{font-style:normal;font-size:11px;color:var(--muted)}
 .obclr label{display:inline-flex!important;align-items:center;gap:4px;font-size:11px!important;font-weight:400!important;border:1px solid #D0D7DE;border-radius:4px;padding:1px 7px 1px 4px!important;margin:0!important;height:auto!important;min-height:0!important;width:auto!important;line-height:1.5!important;background:#fff;cursor:pointer;user-select:none}
@@ -1734,7 +1737,14 @@ function obClrLabel(x,step,chips){var c=obClr(x,step)||{},w=el("div","obitem"),l
 function obClrBox(row,ix,x){if(!ix.length||!OBD)return;var box=el("div","obclr");box.appendChild(el("em",null,"Cleared by us:"));
   ix.forEach(function(i){box.appendChild(obClrLabel(x,OBD.steps[i],row))});row.appendChild(box)}
 function doneTags(c,ix,x,always){ix=ix.filter(function(i){return i!==5});var d=ix.filter(function(i){return x.steps[i]==="done"});if(!d.length&&!always)return;var t=el("div","ptag dn");t.appendChild(el("em",null,"Done:"));
-  if(d.length)d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});else t.appendChild(el("i",null,"nothing done yet"));c.appendChild(t)}
+  if(d.length)d.forEach(function(i){t.appendChild(el("span",null,OBD.steps[i]))});else t.appendChild(el("i",null,"nothing done yet"));c.appendChild(t);obCsRow(c,x)}
+// Latent_Onboarding_Check -> Check_Sheet: the sheet's own Yes / No per step, shown as-is on every card
+function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op)return;var t=el("div","ptag cs");t.appendChild(el("em",null,"Check sheet:"));var fin="";
+  (k.cs||[]).forEach(function(z){var h=z[0],v=String(z[1]||"").trim();if(/final/i.test(h)){fin=v;return}
+    var cls=/^yes$/i.test(v)?"y":(/^no$/i.test(v)?"n":(v?"v":"b")),txt=/^yes$/i.test(v)?"✓":(/^no$/i.test(v)?"✗":(v?(/^\d+(\.\d+)?$/.test(v)?"₹"+Number(v).toLocaleString("en-IN"):v):"–"));
+    var sp=el("span",cls);sp.appendChild(document.createTextNode(h+" "));sp.appendChild(el("b",null,txt));t.appendChild(sp)});
+  if(k.op&&k.op.link){var a=el("a","oplink","O-paper link ↗");a.href=/^https?:/i.test(k.op.link)?k.op.link:"http://"+k.op.link;a.target="_blank";a.rel="noopener";a.onclick=function(e){e.stopPropagation()};t.appendChild(a)}
+  if(fin)t.appendChild(el("i","fin","Final_Staus: "+fin));c.appendChild(t)}
 function pendTags(c,ix,x,hit){ix=ix.filter(function(i){return i!==5});var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
   if(p.length){p.forEach(function(i){t.appendChild(el("span",(hit===i?"hit":"")+(obClrOn(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(t,p,x)}else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
 function amtEm(t1,x){var a=x?obAmt(x.sdv):0;var w=el("em","sdbox");w.appendChild(el("b","sdamt"+(a?"":" none"),a?obRs(a):"SD –"));w.appendChild(el("small",a?"ok":"",a?"SD amount verified":"SD not verified"));t1.appendChild(w)}
