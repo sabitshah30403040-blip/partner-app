@@ -610,8 +610,8 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .vsseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 10px;background:#fff}.vsseg button{border:0;background:#fff;padding:6px 12px;font:600 12px var(--f);color:var(--muted);cursor:pointer}.vsseg button+button{border-left:1px solid var(--line)}.vsseg button.on{background:#E8F0FE;color:#1A57B0}
 .vssec{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}.vssec b{font-size:14px;color:#0B2A5B}.vssec small{font-size:11px;color:var(--muted)}
 .vsdate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px}
-#v-visit .vsin{width:150px!important;height:auto!important;margin:0!important;padding:5px 8px!important;font:600 13px var(--f)!important;border:1px solid #F0C36D!important;border-radius:8px;background:#FFF8E1!important}
-.vschips{display:flex;flex-wrap:wrap;gap:5px;flex-basis:100%}.vschips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:600 11.5px var(--f);color:#334;cursor:pointer}.vschips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.vsnone{font-size:11.5px;color:#B3261E}.vscv .lttbl td{vertical-align:middle}.vsdc{line-height:1.15;padding:3px 8px!important}.vsdc small{display:block;font-size:9.5px;color:#5F6368;font-weight:500;white-space:nowrap}.vsdc b{font-size:12px}.vsct{font-weight:700}tr.vszero td{background:#FCE8E6;color:#A50E0E}
+#v-visit .vsin,#v-onboard .vsin{width:150px!important;height:auto!important;margin:0!important;padding:5px 8px!important;font:600 13px var(--f)!important;border:1px solid #F0C36D!important;border-radius:8px;background:#FFF8E1!important}
+.vschips{display:flex;flex-wrap:wrap;gap:5px;flex-basis:100%}.vschips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:600 11.5px var(--f);color:#334;cursor:pointer}.vschips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.vsnone{font-size:11.5px;color:#B3261E}.sdftbl td.amc small{display:block}.ldb.came{opacity:.85;background:#E6F4EA!important;border-color:#A8DAB5!important}.vsleg{font-size:10.5px;color:var(--muted)}.sdok,.sdno{display:inline-block;margin:1px 6px 1px 0;font-size:11px;white-space:nowrap}.sdok{color:#188038}.sdno{color:#B3261E}.sdftbl td.g{color:#188038;font-weight:700}.sdftbl tr.sdz td{color:#9AA0A6}.sdftbl td.r{color:#B3261E;font-weight:700}.vscv .lttbl td{vertical-align:middle}.vsdc{line-height:1.15;padding:3px 8px!important}.vsdc small{display:block;font-size:9.5px;color:#5F6368;font-weight:500;white-space:nowrap}.vsdc b{font-size:12px}.vsct{font-weight:700}tr.vszero td{background:#FCE8E6;color:#A50E0E}
 @media(max-width:760px){#v-visit .lttabs,#v-visit .ltbar,#vsBody{margin-left:8px;margin-right:8px}}
 .ltupd{flex-basis:100%;margin:0;font-size:10px;color:var(--muted);line-height:1.3}
 .lttabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lttabs button{padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px var(--f);color:var(--muted);cursor:pointer}
@@ -1931,9 +1931,10 @@ function obSdPlanRow(c,x){if(!obSdPend(x)||!OBD)return;var p=obSdP(x),r=el("div"
   c.appendChild(r)}
 // AM promised new leads (target gap): one tiny box per missing lead, with a date
 function obLeadX(am){return{name:"AM new leads "+am+" "+(OBS.tm||ymNow()),pin:"",am:am}}
-function obLeadPromise(am,need){var x=obLeadX(am),out=[];for(var i=1;i<=need;i++){var c=obClr(x,"Lead "+i)||{};out.push({i:i,on:!!c.on,date:c.date||"",n:obDaysTo(c.date)})}return out}
-function obLeadBoxes(s,am,need){if(!need)return;var x=obLeadX(am),w=el("div","ldp");w.appendChild(el("div","ldph","New leads – by when will "+String(am).replace(/\d+$/,"")+" bring them?"));
-  var g=el("div","ldpg");obLeadPromise(am,need).forEach(function(z){var step="Lead "+z.i,b=el("div","ldb"+(z.on?" on":""));b.onclick=function(e){e.stopPropagation()};
+function obLeadPromise(am,need,from){var x=obLeadX(am),out=[];from=from||0;for(var i=from+1;i<=from+need;i++){var c=obClr(x,"Lead "+i)||{};out.push({i:i,on:!!c.on,date:c.date||"",n:obDaysTo(c.date)})}return out}
+function obLeadBoxes(s,am,need){var came=tgtCame(am).length;if(!need&&!came)return;var x=obLeadX(am),w=el("div","ldp");w.appendChild(el("div","ldph","New leads – by when will "+String(am).replace(/\d+$/,"")+" bring them? ("+came+" came this month · "+need+" still needed)"));
+  var g=el("div","ldpg");for(var ci=1;ci<=came;ci++){var cb0=el("div","ldb on came");cb0.appendChild(el("span",null,"Lead "+ci));cb0.appendChild(el("b","sdday g","✓ came"));g.appendChild(cb0)}
+  obLeadPromise(am,need,came).forEach(function(z){var step="Lead "+z.i,b=el("div","ldb"+(z.on?" on":""));b.onclick=function(e){e.stopPropagation()};
     var lb=el("label"),cb=el("input");cb.type="checkbox";cb.checked=z.on;lb.appendChild(cb);lb.appendChild(el("span",null,step));b.appendChild(lb);
     var dt=el("input","ldd");dt.type="date";dt.value=z.date;b.appendChild(dt);var ch=el("b","sdday "+obDaysCls(z.n),obDaysTxt(z.n));b.appendChild(ch);
     function save(pt){obClrSave(x,step,pt,function(){}).catch(function(){})}
@@ -1942,7 +1943,8 @@ function obLeadBoxes(s,am,need){if(!need)return;var x=obLeadX(am),w=el("div","ld
     g.appendChild(b)});w.appendChild(g);s.appendChild(w)}
 function obDateChips(td,list){list.sort(function(a,b){return(a.n==null?999:a.n)-(b.n==null?999:b.n)});if(!list.length){td.textContent="–";return}
   list.forEach(function(z){td.appendChild(el("span","dch "+(z.n==null?"none":obDaysCls(z.n)),z.date?obFmtD(z.date)+" · "+obDaysTxt(z.n):"date not given"))})}
-function obSdForecast(B){OBS.tm=OBS.tm||ymNow();var today=new Date(),card=el("div","sdfc");var hd=el("div","sdfh");hd.appendChild(el("b",null,"SD & Leads summary"+(OBS.am?" · "+OBS.am:"")));
+function obSdForecast(B){obSdPlanVsFilled(B);obSdForecast2(B)}
+function obSdForecast2(B){OBS.tm=OBS.tm||ymNow();var today=new Date(),card=el("div","sdfc");var hd=el("div","sdfh");hd.appendChild(el("b",null,"SD & Leads summary"+(OBS.am?" · "+OBS.am:"")));
   hd.appendChild(el("span",null,today.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+(ME&&ME.name?" · "+ME.name:"")));card.appendChild(hd);
   // 1) SD confirmed by AM
   var byAm={},order=[];obScope().filter(obSdPend).forEach(function(x){var p=obSdP(x);if(!p.on)return;var a=x.am||"–";if(!byAm[a]){byAm[a]={amt:0,n:0,d:[]};order.push(a)}
@@ -1955,14 +1957,55 @@ function obSdForecast(B){OBS.tm=OBS.tm||ymNow();var today=new Date(),card=el("di
   else{var tt=el("tr","tot");tt.appendChild(el("td","l","Total"));var tc=el("td","amc");tc.appendChild(el("b",null,String(TN)));tc.appendChild(el("small",null,"partners"));tt.appendChild(tc);tt.appendChild(el("td",null,""));t.appendChild(tt)}
   var w=el("div","sdfw");w.appendChild(t);card.appendChild(w);
   // 2) New leads promised by AM (from AM Target)
-  var lr=[];try{tgtAms().map(tgtCalc).forEach(function(r){if(OBS.am&&r.am!==OBS.am)return;if(!r.need)return;var pr=obLeadPromise(r.am,r.need),on=pr.filter(function(z){return z.on});lr.push({am:r.am,need:r.need,on:on})})}catch(e){}
-  card.appendChild(el("div","sdfst","New leads promised by AM ("+ymLabel(OBS.tm||ymNow())+")"));var t2=el("table","sdftbl s3"),h2=el("tr");["Area Manager","Leads confirmed","Date"].forEach(function(x,i){h2.appendChild(el("th",i===1?null:"l",x))});t2.appendChild(h2);
-  var LN=0,LT=0;lr.forEach(function(r){var tr=el("tr");tr.appendChild(el("td","l nm",r.am));var c=el("td","amc");c.appendChild(el("b",r.on.length>=r.need?"g":(r.on.length?"a":"r"),r.on.length+" / "+r.need));c.appendChild(el("small",null,"leads needed "+r.need));tr.appendChild(c);
-    var d=el("td","l dts");obDateChips(d,r.on);tr.appendChild(d);t2.appendChild(tr);LN+=r.on.length;LT+=r.need});
-  if(!lr.length){var e2=el("tr");var ec2=el("td","l mut","No new leads needed (targets covered) or no target set");ec2.colSpan=3;e2.appendChild(ec2);t2.appendChild(e2)}
-  else{var t3=el("tr","tot");t3.appendChild(el("td","l","Total"));var c3=el("td","amc");c3.appendChild(el("b",null,LN+" / "+LT));t3.appendChild(c3);t3.appendChild(el("td",null,""));t2.appendChild(t3)}
+  var lr=[];try{tgtAms().map(tgtCalc).forEach(function(r){if(OBS.am&&r.am!==OBS.am)return;if(!r.needAll)return;var pr=obLeadPromise(r.am,r.need,r.came),on=pr.filter(function(z){return z.on});lr.push({am:r.am,all:r.needAll,came:r.came,need:r.need,on:on})})}catch(e){}
+  card.appendChild(el("div","sdfst","New leads by AM ("+ymLabel(OBS.tm||ymNow())+")"));var t2=el("table","sdftbl"),h2=el("tr");["Area Manager","Leads came / needed","Still needed","Promised date"].forEach(function(x,i){h2.appendChild(el("th",i===0||i===3?"l":null,x))});t2.appendChild(h2);
+  var LC=0,LA=0,LN=0,LP=0;lr.forEach(function(r){var tr=el("tr");tr.appendChild(el("td","l nm",r.am));var c=el("td","amc");c.appendChild(el("b",r.came>=r.all?"g":(r.came?"a":"r"),r.came+" / "+r.all));c.appendChild(el("small",null,"came this month"));tr.appendChild(c);
+    var c2=el("td","amc");c2.appendChild(el("b",r.need?(r.on.length>=r.need?"a":"r"):"g",String(r.need)));c2.appendChild(el("small",null,r.need?r.on.length+" promised":"done"));tr.appendChild(c2);
+    var d=el("td","l dts");if(r.need&&r.on.length)obDateChips(d,r.on);else if(r.need)d.appendChild(el("span","sdno","No date promised yet"));else d.textContent="–";tr.appendChild(d);t2.appendChild(tr);LC+=r.came;LA+=r.all;LN+=r.need;LP+=r.on.length});
+  if(!lr.length){var e2=el("tr");var ec2=el("td","l mut","No new leads needed (targets covered) or no target set");ec2.colSpan=4;e2.appendChild(ec2);t2.appendChild(e2)}
+  else{var t3=el("tr","tot");t3.appendChild(el("td","l","Total"));var c3=el("td","amc");c3.appendChild(el("b",null,LC+" / "+LA));t3.appendChild(c3);var c4=el("td","amc");c4.appendChild(el("b",null,String(LN)));c4.appendChild(el("small",null,LP+" promised"));t3.appendChild(c4);t3.appendChild(el("td",null,""));t2.appendChild(t3)}
   var w2=el("div","sdfw");w2.appendChild(t2);card.appendChild(w2);
   card.appendChild(el("div","obnote","SD: tick “AM confirmed SD” and set the date on the lead card. Leads: AM Target → tap the AM → tick each lead and set the date."));
+  B.appendChild(card)}
+// ---------- SD forms: planned (SD plan date on the lead) vs filled (SD form filled date) ----------
+function obSdFillDate(x){var done=(x.steps||[])[3]==="done";if(!done)return null;return x.sdf||x.sdr||""}   // "" = filled, date not known
+function obSdPlanVsFilled(B){var today=vsToday(),P=obScope(),ym=today.slice(0,7);
+  var plan={},fill={},ams={},unk=[];
+  P.forEach(function(x){var a=x.am||"–",p=obSdP(x),f=obSdFillDate(x);ams[a]=1;
+    if(p.on&&p.date)(plan[p.date]=plan[p.date]||[]).push(x);
+    if(f)(fill[f]=fill[f]||[]).push(x);else if(f==="")unk.push(x)});
+  var days=vsUniq(Object.keys(plan).concat(Object.keys(fill)).concat([today])).sort().reverse();if(!OBS.sdd)OBS.sdd=today;
+  var card=el("div","sdfc");var hd=el("div","sdfh");hd.appendChild(el("b",null,"SD forms – planned vs filled"+(OBS.am?" · "+OBS.am:"")));card.appendChild(hd);
+  // date box: type the day (8) -> every month's 8th; or tap a date
+  var box=el("div","vsdate"),inp=el("input","vsin");inp.placeholder="Type date, e.g. 8";inp.inputMode="numeric";inp.value=OBS.sdq||"";box.appendChild(el("span","ltlab","Date"));box.appendChild(inp);box.appendChild(el("small","vsleg","number on each date = SD planned / SD form filled"));var chips=el("div","vschips");box.appendChild(chips);
+  function cnt(d){return(plan[d]||[]).length+"/"+(fill[d]||[]).length}
+  function fillChips(){var q=inp.value.trim().toLowerCase(),L=!q?days.slice(0,8):(/^\d{1,2}$/.test(q)?days.filter(function(x){return +x.slice(8)===+q}):days.filter(function(x){return vsDayLab(x).toLowerCase().indexOf(q)>-1}));
+    chips.innerHTML="";if(!L.length)chips.appendChild(el("span","vsnone","No SD plan or form on date "+q));
+    L.forEach(function(x){var b=el("button",x===OBS.sdd?"on":"",vsDayLab(x)+" · "+cnt(x));b.title="planned / filled";b.onclick=function(){OBS.sdd=x;OBS.sdq=inp.value;obDraw()};chips.appendChild(b)})}
+  inp.oninput=function(){OBS.sdq=inp.value;fillChips()};fillChips();card.appendChild(box);
+  var d=OBS.sdd,list=Object.keys(ams).sort();
+  function nm(x){return x.name+(x.dc?" ("+x.dc+")":"")}
+  // 1) on the chosen date
+  card.appendChild(el("div","sdfst","On "+vsDayLab(d)+" – planned vs filled"));
+  var t=el("table","sdftbl"),h=el("tr");["Area Manager","SD planned","SD form filled","Partners"].forEach(function(x,i){h.appendChild(el("th",i===0||i===3?"l":null,x))});t.appendChild(h);
+  var TP=0,TF=0;list.forEach(function(a){var pl=(plan[d]||[]).filter(function(x){return(x.am||"–")===a}),fl=(fill[d]||[]).filter(function(x){return(x.am||"–")===a});
+    var tr=el("tr",pl.length||fl.length?"":"sdz");tr.appendChild(el("td","l nm",a));tr.appendChild(el("td",null,String(pl.length)));
+    tr.appendChild(el("td",fl.length>=pl.length&&fl.length?"g":(pl.length?"r":""),String(fl.length)));
+    var pc=el("td","l dts"),seen={};fl.forEach(function(x){seen[x.name]=1;pc.appendChild(el("span","sdok","✓ "+nm(x)))});pl.forEach(function(x){if(!seen[x.name])pc.appendChild(el("span","sdno","✗ "+nm(x)+" – not filled"))});if(!pl.length&&!fl.length)pc.textContent="–";
+    tr.appendChild(pc);t.appendChild(tr);TP+=pl.length;TF+=fl.length});
+  var tt=el("tr","tot");["Total",String(TP),String(TF),""].forEach(function(v,i){tt.appendChild(el("td",i===0?"l":null,v))});t.appendChild(tt);
+  var w=el("div","sdfw");w.appendChild(t);card.appendChild(w);
+  // 2) this month
+  var mon=d.slice(0,7);card.appendChild(el("div","sdfst","Month "+ymLabel(mon)+" – till "+vsNice(d)));
+  var t2=el("table","sdftbl"),h2=el("tr");["Area Manager","SD planned","SD form filled","Missed (plan date passed, not filled)"].forEach(function(x,i){h2.appendChild(el("th",i===0||i===3?"l":null,x))});t2.appendChild(h2);
+  var MP=0,MF=0,MM=0;list.forEach(function(a){var pl=[],fl=[],ms=[];
+    Object.keys(plan).forEach(function(k){if(k.slice(0,7)===mon&&k<=d)plan[k].forEach(function(x){if((x.am||"–")===a){pl.push(x);var f=obSdFillDate(x);if(f==null)ms.push(x)}})});
+    Object.keys(fill).forEach(function(k){if(k.slice(0,7)===mon&&k<=d)fill[k].forEach(function(x){if((x.am||"–")===a)fl.push(x)})});
+    var tr=el("tr",pl.length||fl.length?"":"sdz");tr.appendChild(el("td","l nm",a));tr.appendChild(el("td",null,String(pl.length)));tr.appendChild(el("td",fl.length>=pl.length&&fl.length?"g":"",String(fl.length)));
+    var mc=el("td","l dts");if(ms.length)ms.forEach(function(x){mc.appendChild(el("span","sdno",nm(x)+" · "+vsNice(obSdP(x).date)))});else mc.textContent="–";tr.appendChild(mc);t2.appendChild(tr);MP+=pl.length;MF+=fl.length;MM+=ms.length});
+  var t3=el("tr","tot");["Total",String(MP),String(MF),MM?MM+" missed":"–"].forEach(function(v,i){t3.appendChild(el("td",i===0?"l":null,v))});t2.appendChild(t3);
+  var w2=el("div","sdfw");w2.appendChild(t2);card.appendChild(w2);
+  card.appendChild(el("div","obnote","Planned = SD plan date on the lead (AM confirmed SD). Filled = date in SD_Form_Filled column (or SD received date)."+(unk.length?" "+unk.length+" partner(s) have SD form filled with no date in the sheet – not counted on any date.":"")));
   B.appendChild(card)}
 function obFmtD(d){var t=Date.parse(d+"T00:00:00");return isNaN(t)?d:new Date(t).toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}
 function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op&&!k.ob2&&!k.vo&&!k.pg)return;
@@ -2031,7 +2074,9 @@ function tgtCalc(am){var t=((OBD.targets||{})[OBS.tm]||{})[am]||0;
   var sv=OBS.am;OBS.am=am;var cg=obWaitList();OBS.am=sv;
   var pre=L.filter(function(x){return stIn(x,"pre")}),post=L.filter(function(x){return stIn(x,"post")&&!stIn(x,"pre")}),leads=L.filter(function(x){return stIn(x,"sel")});
   var left=t,pipe=cg.length+pre.length+post.length+leads.length,need=Math.max(0,left-pipe);
-  return{am:am,t:t,live:live,cg:cg,pre:pre,post:post,leads:leads,left:left,pipe:pipe,need:need}}
+  var came=tgtCame(am).length;                                   // new leads that came this month (already inside pipe)
+  return{am:am,t:t,live:live,cg:cg,pre:pre,post:post,leads:leads,left:left,pipe:pipe,need:need,came:came,needAll:need+came}}
+function tgtCame(am){var m=OBS.tm||ymNow();return OBD.partners.filter(function(x){return x.am===am&&String(x.date||"").slice(0,7)===m})}
 function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   if(OBS.tedit&&isBoss()){obTargetEdit(B);return}
   if(!OBD.all){OBS.tam=OBS.tam||(OBD.partners[0]||{}).am||((OBD.live||[])[0]||{}).am||""}
