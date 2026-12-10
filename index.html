@@ -611,7 +611,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .vssec{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}.vssec b{font-size:14px;color:#0B2A5B}.vssec small{font-size:11px;color:var(--muted)}
 .vsdate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px}
 #v-visit .vsin{width:150px!important;height:auto!important;margin:0!important;padding:5px 8px!important;font:600 13px var(--f)!important;border:1px solid #F0C36D!important;border-radius:8px;background:#FFF8E1!important}
-.vschips{display:flex;flex-wrap:wrap;gap:5px;flex-basis:100%}.vschips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:600 11.5px var(--f);color:#334;cursor:pointer}.vschips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.vsnone{font-size:11.5px;color:#B3261E}
+.vschips{display:flex;flex-wrap:wrap;gap:5px;flex-basis:100%}.vschips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:600 11.5px var(--f);color:#334;cursor:pointer}.vschips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.vsnone{font-size:11.5px;color:#B3261E}.vscv .lttbl td{vertical-align:middle}.vsdc{line-height:1.15;padding:3px 8px!important}.vsdc small{display:block;font-size:9.5px;color:#5F6368;font-weight:500;white-space:nowrap}.vsdc b{font-size:12px}.vsct{font-weight:700}tr.vszero td{background:#FCE8E6;color:#A50E0E}
 @media(max-width:760px){#v-visit .lttabs,#v-visit .ltbar,#vsBody{margin-left:8px;margin-right:8px}}
 .ltupd{flex-basis:100%;margin:0;font-size:10px;color:var(--muted);line-height:1.3}
 .lttabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lttabs button{padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px var(--f);color:var(--muted);cursor:pointer}
@@ -1370,25 +1370,37 @@ function vsDateBox(V,B,onPick){var days=vsUniq(V.map(function(x){return x[4]})).
 function vsVisitTable(L,opt){var rows=L.slice().sort(function(a,b){return(b[4]+b[5])<(a[4]+a[5])?-1:1}).map(function(x){return[vsDayLab(x[4]).replace(/^(Today|Yesterday) – /,""),x[0],x[2],/new/i.test(x[3])?"New DC":(x[3]||"–"),x[5]||"–",x[6]||"–",x[7]?x[7]+" min":"–",x[8]||""]});
   var h=["Date","AM","DC","Visit type","Check-in","Check-out","Time spent","Status"];if(opt.noAm){h.splice(1,1);rows.forEach(function(r){r.splice(1,1)})}
   var w=el("div","vswrap");w.appendChild(vsCard(h,rows,{title:opt.title,note:opt.note,color:opt.color||"indigo",sticky:true,tall:true}));return w}
+function vsSpent(x){if(!x[5])return"";if(!x[6])return"in progress";var m=(+x[6].slice(0,2)*60+ +x[6].slice(3))-(+x[5].slice(0,2)*60+ +x[5].slice(3));if(isNaN(m)||m<0)return x[7]?x[7]+" min":"";return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+" min"}
 function vsGap(d){if(!d)return"";var a=new Date(d+"T00:00:00"),t=new Date(vsToday()+"T00:00:00");return Math.round((t-a)/864e5)}
 function vsDraw(){var d=VS.d,B=$("vsBody"),bar=$("vsBar");updBar();B.innerHTML="";bar.innerHTML="";
   if(!d){B.innerHTML="<div class='empty'>Loading…</div>";return}
   if(!d.ok){B.innerHTML="<div class='empty'>"+(d.msg||"No data")+"</div>";return}
   var V=d.v||[],N=d.n||[],last=V.length?V.map(function(x){return x[4]}).sort().pop():"";
-  var ams=vsUniq(V.map(function(x){return x[0]}).concat(N.map(function(x){return x[1]}))).sort();
-  if(d.all||ams.length>1)vsSel("AM",[["","All AMs"]].concat(ams.map(function(a){return[a,a]})),VS.am,function(v){VS.am=v});
+  var ams=(d.m&&d.m.length?d.m.slice():vsUniq(V.map(function(x){return x[0]}).concat(N.map(function(x){return x[1]})))).sort();
+  if(VS.am&&ams.indexOf(VS.am)<0)VS.am="";
+  if(d.all||ams.length>1)vsSel("AM",[["","All AMs ("+ams.length+")"]].concat(ams.map(function(a){return[a,a]})),VS.am,function(v){VS.am=v});
   else{VS.am="";bar.appendChild(el("span","ltlab","AM"));bar.appendChild(el("b",null,ams[0]||ME.name||"–"))}
-  bar.appendChild(el("span","ltupd","Visit Tracker › Visit History · updated "+(d.at||"–")+" · latest visit in sheet: "+(last?vsDayLab(last):"–")));
+  bar.appendChild(el("span","ltupd","AMs = mapped to you in AM Mapping (today) · Visit Tracker › Visit Log · updated "+(d.at||"–")+" · latest visit in sheet: "+(last?vsDayLab(last):"–")));
   var mine=function(name){return !VS.am||vsK(name)===vsK(VS.am)};
   // 1) centers visited on a date
   if(!VS.day)VS.day=vsToday();
   vsDateBox(V,B,vsDraw);
-  var L=V.filter(function(x){return x[4]===VS.day&&mine(x[0])}).sort(function(a,b){return a[5]<b[5]?-1:1}),A={},ao=[];
-  L.forEach(function(x){if(!A[x[0]]){A[x[0]]=[];ao.push(x[0])}A[x[0]].push(x)});ao.sort();
-  var rows=ao.map(function(a){var z=A[a];return[a,String(z.length),z.map(function(x){return x[2]}).join(", "),z.map(function(x){return x[5]||"–"}).join(", "),z.map(function(x){return x[6]||"–"}).join(", ")]});
-  if(rows.length>1)rows.push(["Total",String(L.length),"","",""]);
-  var c1=vsCard(["AM name","Visited count","Centers visited","Check-in","Check-out"],rows,{title:"Centers visited – "+vsDayLab(VS.day),color:"blue"});
-  if(!L.length){c1=el("div","empty","No visit on "+vsDayLab(VS.day)+(VS.am?" by "+VS.am:"")+" in Visit History"+(last&&VS.day>last?" (sheet has visits only till "+vsNice(last)+")":""))}
+  var L=V.filter(function(x){return x[4]===VS.day&&mine(x[0])}).sort(function(a,b){return a[5]<b[5]?-1:1}),A={};
+  L.forEach(function(x){(A[x[0]]=A[x[0]]||[]).push(x)});
+  var list=VS.am?[VS.am]:ams.slice();Object.keys(A).forEach(function(a){if(list.indexOf(a)<0)list.push(a)});
+  list.sort(function(p,q){return(A[q]||[]).length-(A[p]||[]).length||(p<q?-1:1)});
+  var c1=el("div","card ltcard vscv");c1.style.setProperty("--c","#1A73E8");var hd=el("div","lth");hd.appendChild(el("b",null,"Centers visited – "+vsDayLab(VS.day)));
+  hd.appendChild(el("small",null,L.length+" visits · "+list.filter(function(a){return !A[a]}).length+" AMs with 0 visit"));c1.appendChild(hd);
+  var wr=el("div","ltwrap"),tb=el("table","lttbl"),tr=el("tr");["AM name","Visited count","Centers visited","Check-in","Check-out"].forEach(function(h,i){tr.appendChild(el("th",i===0?"l":null,h))});tb.appendChild(tr);
+  list.forEach(function(a){var z=A[a]||[],n=Math.max(z.length,1);
+    for(var i=0;i<n;i++){var r=el("tr",z.length?"":"vszero"),x=z[i];
+      if(i===0){var t1=el("td","l",a);t1.rowSpan=n;r.appendChild(t1);var t2=el("td","vsct",String(z.length));t2.rowSpan=n;r.appendChild(t2)}
+      if(!x){r.appendChild(el("td",null,"No visit"));r.appendChild(el("td",null,"–"));r.appendChild(el("td",null,"–"))}
+      else{var cc=el("td","vsdc"),sm=el("small",null,[x[9]||(/new/i.test(x[3])?"New DC":x[3])||"",vsSpent(x)].filter(Boolean).join(" · "));cc.appendChild(sm);cc.appendChild(el("b",null,x[2]));r.appendChild(cc);
+        r.appendChild(el("td",null,x[5]||"–"));r.appendChild(el("td",null,x[6]||"–"))}
+      tb.appendChild(r)}});
+  var tt=el("tr","tot");[ "Total",String(L.length),vsUniq(L.map(function(x){return x[2]})).length+" centers","",""].forEach(function(v,i){tt.appendChild(el("td",i===0?"l":null,v))});tb.appendChild(tt);
+  wr.appendChild(tb);c1.appendChild(wr);
   B.appendChild(c1);
   // 2) new centers live
   if(d.err){B.appendChild(el("div","empty","Could not read the new center list: "+d.err));return}
