@@ -605,6 +605,9 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 @media(max-width:560px){.susTbl .sr{grid-template-columns:minmax(0,1fr) 92px 84px 12px;gap:8px;padding:11px 12px}.susTbl .sdone .bt{display:none}}
 .ltbar{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:12.5px}
 .ltlab{color:var(--muted);font-weight:600}#tabs button>span:last-child{text-align:left;line-height:1.2}#v-live .ltsel,#v-daily .ltsel{display:inline-block;width:auto!important;height:auto!important;margin:0!important;font:600 12.5px var(--f)!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#1b2433);max-width:100%}
+#v-visit .ltsel{display:inline-block;width:auto!important;height:auto!important;margin:0!important;font:600 12.5px var(--f)!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#1b2433);max-width:100%}
+.lttbl tr.vsred td{background:#FCE8E6!important;color:#A50E0E}.vswrap td.l{white-space:normal}.vsnote{font-size:10.5px;color:var(--muted);margin:-2px 0 8px}
+@media(max-width:760px){#v-visit .lttabs,#v-visit .ltbar,#vsBody{margin-left:8px;margin-right:8px}}
 .ltupd{flex-basis:100%;margin:0;font-size:10px;color:var(--muted);line-height:1.3}
 .lttabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lttabs button{padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px var(--f);color:var(--muted);cursor:pointer}
 .lttabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -738,6 +741,11 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 </section>
 
 <!-- DAILY TRACKING -->
+<section class="view" id="v-visit">
+  <div class="lttabs" id="vsTabs"><button data-t="date" class="on">Date-wise visits</button><button data-t="new">New DC visits</button><button data-t="check">New DC visit check</button></div>
+  <div class="ltbar" id="vsBar"></div>
+  <div id="vsBody"><div class="empty">Loading…</div></div>
+</section>
 <section class="view" id="v-daily">
   <div class="ltbar" id="dtBar"></div>
   <div id="dtBody"><div class="empty">Loading…</div></div>
@@ -850,7 +858,7 @@ function svg(n){return '<svg class="svg" viewBox="0 0 24 24">'+(IC[n]||"")+'</sv
 function greet(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 document.querySelectorAll("[data-i]").forEach(function(e){e.insertAdjacentHTML("afterbegin",svg(e.dataset.i))});
 (function(){try{$("today").textContent=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}catch(e){}})();
-var MODS={HOME:{i:"home",t:"Home"},UNDEL:{i:"phone",t:"UNDEL",d:"Update calling results",c:"#E7F0FD"},LEADS:{i:"users",t:"Leads",d:"Add & track partners",c:"#E8F6EE"},CENTERS:{i:"alert",t:"Suspicious Shipments",d:"Center-wise suspicious calls – done / pending",c:"#FCE8E6"},LIVE:{i:"pulse",t:"Live Tracking Pendency/DRS",d:"Pendency, trips, FAD live",c:"#E6F4EA"},DAILY:{i:"cal",t:"Daily Tracking",d:"DC-wise last 7 days",c:"#E8F0FE"},ONBOARD:{i:"flag",t:"Onboarding",d:"Partner onboarding status",c:"#EDE7F6"},ACCT:{i:"user",t:"Account"}};
+var MODS={HOME:{i:"home",t:"Home"},UNDEL:{i:"phone",t:"UNDEL",d:"Update calling results",c:"#E7F0FD"},LEADS:{i:"users",t:"Leads",d:"Add & track partners",c:"#E8F6EE"},CENTERS:{i:"alert",t:"Suspicious Shipments",d:"Center-wise suspicious calls – done / pending",c:"#FCE8E6"},LIVE:{i:"pulse",t:"Live Tracking Pendency/DRS",d:"Pendency, trips, FAD live",c:"#E6F4EA"},DAILY:{i:"cal",t:"Daily Tracking",d:"DC-wise last 7 days",c:"#E8F0FE"},VISIT:{i:"pin",t:"DC Visits",d:"AM visits – date-wise, new DCs",c:"#FFF4E5"},ONBOARD:{i:"flag",t:"Onboarding",d:"Partner onboarding status",c:"#EDE7F6"},ACCT:{i:"user",t:"Account"}};
 function store(k,v){try{if(v===null)localStorage.removeItem(k);else if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)||""}catch(e){return ""}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function digits(v){return String(v||"").replace(/\D/g,"")}
@@ -908,7 +916,7 @@ function has(m){return ME.modules.indexOf(m)>-1}
 
 // ---------- navigation ----------
 var VIEW="home";
-function tabsList(){var l=["HOME","UNDEL"];if(has("CENTERS")){l.push("CENTERS");l.push("LIVE")}if(has("ONBOARD"))l.push("ONBOARD");if(has("LEADS"))l.push("LEADS");l.push("ACCT");return l}
+function tabsList(){var l=["HOME","UNDEL"];if(has("CENTERS")){l.push("CENTERS");l.push("LIVE");l.push("VISIT")}if(has("ONBOARD"))l.push("ONBOARD");if(has("LEADS"))l.push("LEADS");l.push("ACCT");return l}
 function drawTabs(){var box=$("tabs");box.innerHTML="";tabsList().forEach(function(k){var b=el("button",VIEW===k.toLowerCase()?"on":"");
   var ii=el("span","i");ii.innerHTML=svg(MODS[k].i);b.appendChild(ii);b.appendChild(el("span",null,MODS[k].t));b.onclick=function(){if(k==="CENTERS")cSusOpen();go(k.toLowerCase())};box.appendChild(b)});
   var t=$("tiles");t.innerHTML="";["UNDEL","CENTERS","LEADS"].forEach(function(k){var ok=has(k),b=el("button","tile"+(ok?"":" lock"));
@@ -916,9 +924,9 @@ function drawTabs(){var box=$("tabs");box.innerHTML="";tabsList().forEach(functi
     b.onclick=function(){if(ok&&k==="CENTERS")cSusOpen();go(ok?k.toLowerCase():"acct")};t.appendChild(b)})}
 function go(v){if(v!==VIEW&&!NAV_SKIP)push();VIEW=v;document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v)});drawTabs();
   $("uBar").classList.toggle("hide",!(v==="undel"&&FE));window.scrollTo(0,0);updBar();
-  if(v==="home")loadHome();if(v==="leads")leadsOpen();if(v==="centers")cOpen();if(v==="onboard")obOpen();if(v==="live")ltOpen();if(v==="daily")dtOpen();if(v==="acct")drawAcct()}
+  if(v==="home")loadHome();if(v==="leads")leadsOpen();if(v==="centers")cOpen();if(v==="onboard")obOpen();if(v==="live")ltOpen();if(v==="visit")vsOpen();if(v==="daily")dtOpen();if(v==="acct")drawAcct()}
 $("rf").onclick=function(){$("rf").style.transform="rotate(360deg)";$("rf").style.transition=".5s";setTimeout(function(){$("rf").style.transform="";$("rf").style.transition=""},500);
-  if(VIEW==="undel")undelInit(true);else if(VIEW==="onboard")obOpen(true);else if(VIEW==="centers")cOpen(true);else if(VIEW==="live")ltOpen(true);else if(VIEW==="daily")dtOpen(true);else if(VIEW==="leads")leadsOpen(true);else loadHome()};
+  if(VIEW==="undel")undelInit(true);else if(VIEW==="onboard")obOpen(true);else if(VIEW==="centers")cOpen(true);else if(VIEW==="live")ltOpen(true);else if(VIEW==="visit")vsOpen(true);else if(VIEW==="daily")dtOpen(true);else if(VIEW==="leads")leadsOpen(true);else loadHome()};
 
 // ---------- back button + screen titles ----------
 var NAV_SKIP=false;
@@ -931,6 +939,7 @@ function updBar(){var t="Latent Ops",sub="";
   else if(VIEW==="leads"){t="Partner leads";sub=ME.name||""}
   else if(VIEW==="onboard"){var P=obCur();t=P?P.name:(OBS.am||"Onboarding");sub=P?("DC "+(P.dc||"–")+" · "+P.am):(OBS.am?"AM breakup":(OBD&&OBD.updated?"Updated "+OBD.updated:"Partner onboarding"))}
   else if(VIEW==="live"){t=LT.am||"Live Tracking Pendency/DRS";sub=LT.am?"Live Tracking Pendency/DRS · AM view":(LT.d&&LT.d.all?"All AMs · CH view":"Pendency / DRS")}
+  else if(VIEW==="visit"){t="DC Visits";sub=(VS.am||(VS.d&&VS.d.all?"All AMs":"My visits"))+" · "+({date:"Date-wise",new:"New DC visits",check:"New DC check"}[VS.tab]||"")}
   else if(VIEW==="daily"){t="Daily Tracking";sub=(LT.am||(LT.d&&LT.d.all?"All AMs":"My centers"))+" · DC last 7 days"}
   else if(VIEW==="acct"){t="Account"}
   $("ttl").textContent=t;$("sub").textContent=sub;
@@ -1218,7 +1227,7 @@ function ltTable(b,opt){opt=opt||{};var c=el("div","card ltcard");if(opt.id)c.id
   if(opt.total)tot=[ltTotRow(b,rows,cols)];
   var key=opt.key||opt.title,lim=opt.limit&&!LT.more[key]?opt.limit:1e9;
   var wrap=el("div","ltwrap"+(opt.sticky?" ltstick":"")+(opt.tall?" lttall":"")),t=el("table","lttbl"),tr=el("tr");cols.forEach(function(i,j){tr.appendChild(el("th",j===0||i===b.am||/name/i.test(b.h[i])?"l":null,ltH(b.h[i])))});t.appendChild(tr);
-  function row(r,isTot){var tr=el("tr",isTot?"tot":(opt.click?"clk":""));if(opt.rowKey!=null&&!isTot){tr.dataset.k=String(r[opt.rowKey]||"").trim().toUpperCase();if(tr.dataset.k===LT.dc7)tr.classList.add("sel")}cols.forEach(function(i,j){var h=b.h[i]||"",v=ltFmt(r[i],h),td=el("td",(j===0||i===b.am||/name/i.test(h)?"l":"")+(j>0?ltColCls(h):""),v);
+  function row(r,isTot){var tr=el("tr",isTot?"tot":(opt.click?"clk":""));if(opt.rowCls&&!isTot){var rc=opt.rowCls(r);if(rc)tr.classList.add(rc)}if(opt.rowKey!=null&&!isTot){tr.dataset.k=String(r[opt.rowKey]||"").trim().toUpperCase();if(tr.dataset.k===LT.dc7)tr.classList.add("sel")}cols.forEach(function(i,j){var h=b.h[i]||"",v=ltFmt(r[i],h),td=el("td",(j===0||i===b.am||/name/i.test(h)?"l":"")+(j>0?ltColCls(h):""),v);
       if(!isTot&&opt.heat&&opt.heat.indexOf(i)>-1){var n=ltN(r[i]);if(n>0)td.className+=" heat"+(n>=5?"2":"1")}
       if(ltIsPct(h)){var p=ltPctVal(r[i]);if(!isNaN(p))td.className+=p>=85?" g":(p>=75?" a":" r")}
       tr.appendChild(td)});
@@ -1289,6 +1298,77 @@ function dtDraw(){var d=LT.d,bar=$("dtBar"),B=$("dtBody");bar.innerHTML="";B.inn
   var c=ltDc7(!!LT.am||!d.all);c.classList.add("dtcard");B.appendChild(c)}
 function ltSelRows(){document.querySelectorAll("#ltBody tr[data-k]").forEach(function(t){t.classList.toggle("sel",t.dataset.k===LT.dc7)})}
 function ltGrid(n){return el("div","ltgrid g"+n)}
+// ---------- DC Visits (from Visit Tracker → personal sheet tab "DC Visits") ----------
+// row: [AM, CH, DC, Type, Day yyyy-mm-dd, In, Out, Duration, Status]; new DC: [DC, AM, CH, Live status, Live week, First manifest]
+var VS={d:null,tab:"date",day:"",am:"",st:""};
+function vsLoad(){return netGet("action=visits").then(function(d){VS.d=d;if(VIEW==="visit")vsDraw()})}
+function vsOpen(force){if(!READY||!has("CENTERS"))return;if(!VS.d||force){if(!VS.d)$("vsBody").innerHTML="<div class='empty'>Loading…</div>";
+  vsLoad().catch(function(){$("vsBody").innerHTML="<div class='empty'>Could not load – tap refresh</div>"})}else vsDraw()}
+function vsK(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function vsNice(d){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p=String(d).split("-");return p.length<3?d:(+p[2])+"-"+M[+p[1]-1]}
+function vsWeek(){var t=new Date(),w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
+function vsUniq(a){var s={},o=[];a.forEach(function(x){if(x&&!s[x]){s[x]=1;o.push(x)}});return o}
+function vsSel(lab,list,val,fn){var bar=$("vsBar");bar.appendChild(el("span","ltlab",lab));var s=el("select","ltsel");list.forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];s.appendChild(o)});s.value=val;s.onchange=function(){fn(s.value);vsDraw()};bar.appendChild(s)}
+function vsCard(h,r,opt){return ltTable({h:h,r:r,am:-1},opt)}
+// pure tables (also used by the test)
+function vsDateT(V,day,am){var L=V.filter(function(x){return(day==="ALL"||x[4]===day)&&(!am||x[0]===am)});
+  L.sort(function(a,b){return a[4]<b[4]?1:a[4]>b[4]?-1:(a[0]<b[0]?-1:a[0]>b[0]?1:(a[5]<b[5]?-1:1))});
+  var det=L.map(function(x){return[x[0],x[2],x[3]||"–",vsNice(x[4]),x[5]||"–",x[6]||"–",x[7]||"",x[8]||""]});
+  var M={},o=[];L.slice().sort(function(a,b){return(a[4]+a[5])<(b[4]+b[5])?-1:1}).forEach(function(x){if(!M[x[0]]){M[x[0]]={n:0,dc:{},nw:0,fi:"",lo:"",tx:[]};o.push(x[0])}var m=M[x[0]];m.n++;m.dc[x[2]]=1;if(/new/i.test(x[3]))m.nw++;
+    if(x[5]&&(!m.fi||x[5]<m.fi))m.fi=x[5];if(x[6]&&(!m.lo||x[6]>m.lo))m.lo=x[6];m.tx.push(x[2]+(day==="ALL"?" "+vsNice(x[4]):"")+" ("+(x[5]||"?")+"–"+(x[6]||"?")+")")});
+  o.sort(function(a,b){return M[b].n-M[a].n||(a<b?-1:1)});
+  var sum=o.map(function(a){var m=M[a];return[a,String(m.n),String(Object.keys(m.dc).length),String(m.nw),m.fi||"–",m.lo||"–",m.tx.join(", ")]});
+  return{det:det,sum:sum,n:L.length,dcs:vsUniq(L.map(function(x){return x[2]})).length,ams:o.length,nw:L.filter(function(x){return /new/i.test(x[3])}).length}}
+function vsNewT(V,am,ws){var nset={};V.forEach(function(x){if(/new/i.test(x[3]))nset[x[2]]=1});
+  var L=V.filter(function(x){return nset[x[2]]&&(!am||x[0]===am)}),K={},ko=[],A={},ao=[];
+  L.forEach(function(x){var k=x[0]+"|"+x[2];if(!K[k]){K[k]={am:x[0],dc:x[2],d:[]};ko.push(k)}K[k].d.push(x[4]);if(!A[x[0]]){A[x[0]]={dc:{},n:0,w:0};ao.push(x[0])}var a=A[x[0]];a.dc[x[2]]=1;a.n++;if(x[4]>=ws)a.w++});
+  ao.sort(function(p,q){return A[q].n-A[p].n||(p<q?-1:1)});
+  var T=[0,0,0],sum=ao.map(function(a){var z=A[a],c=Object.keys(z.dc).length;T[0]+=c;T[1]+=z.n;T[2]+=z.w;return[a,String(c),String(z.n),String(z.w)]});if(ao.length)sum.push(["Total",String(T[0]),String(T[1]),String(T[2])]);
+  ko.sort(function(p,q){return K[p].am<K[q].am?-1:K[p].am>K[q].am?1:K[q].d.length-K[p].d.length});
+  var det=ko.map(function(k){var z=K[k],d=z.d.slice().sort(),c={};d.forEach(function(x){c[x]=(c[x]||0)+1});
+    return[z.am,z.dc,String(d.length),String(d.filter(function(x){return x>=ws}).length),Object.keys(c).sort().map(function(x){return vsNice(x)+(c[x]>1?" ×"+c[x]:"")}).join(", "),vsNice(d[d.length-1])]});
+  return{sum:sum,det:det,T:T}}
+function vsCheckT(V,N,am,st,ws){var vis={};V.forEach(function(x){(vis[x[2]]=vis[x[2]]||[]).push(x)});
+  var L=N.filter(function(d){return(!am||vsK(d[1])===vsK(am))&&(!st||d[3]===st)}).slice().sort(function(a,b){return a[1]<b[1]?-1:a[1]>b[1]?1:(a[0]<b[0]?-1:1)});
+  var A={},ao=[],T={dc:0,seen:0,not:0,n:0,w:0},det=[];
+  L.forEach(function(d){var all=vis[d[0]]||[],own=all.filter(function(x){return vsK(x[0])===vsK(d[1])}),oth=all.length-own.length,days=own.map(function(x){return x[4]}).sort(),wk=days.filter(function(x){return x>=ws}).length,c={};
+    days.forEach(function(x){c[x]=(c[x]||0)+1});
+    det.push([d[1],d[0],d[3]||"–",d[4]||"–",String(own.length),String(wk),Object.keys(c).sort().map(function(x){return vsNice(x)+(c[x]>1?" ×"+c[x]:"")}).join(", ")||"Not visited",days.length?vsNice(days[days.length-1]):"–",String(oth)]);
+    if(!A[d[1]]){A[d[1]]={dc:0,seen:0,not:0,n:0,w:0};ao.push(d[1])}var a=A[d[1]];a.dc++;a.n+=own.length;a.w+=wk;if(own.length)a.seen++;else a.not++;
+    T.dc++;T.n+=own.length;T.w+=wk;if(own.length)T.seen++;else T.not++});
+  ao.sort(function(p,q){return A[q].not-A[p].not||A[q].dc-A[p].dc});
+  var sum=ao.map(function(k){var a=A[k];return[k,String(a.dc),String(a.seen),String(a.not),String(a.n),String(a.w)]});if(ao.length)sum.push(["Total",String(T.dc),String(T.seen),String(T.not),String(T.n),String(T.w)]);
+  return{sum:sum,det:det,T:T}}
+function vsDraw(){var d=VS.d,B=$("vsBody"),bar=$("vsBar");updBar();B.innerHTML="";bar.innerHTML="";
+  document.querySelectorAll("#vsTabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===VS.tab);x.onclick=function(){VS.tab=x.dataset.t;vsDraw()}});
+  if(!d){B.innerHTML="<div class='empty'>Loading…</div>";return}
+  if(!d.ok){B.innerHTML="<div class='empty'>"+(d.msg||"No data")+"</div>";return}
+  var V=d.v||[],N=d.n||[],ws=vsWeek();
+  var ams=vsUniq(V.map(function(x){return x[0]}).concat(N.map(function(x){return x[1]}))).sort();
+  if(d.all||ams.length>1)vsSel("AM",[["","All AMs"]].concat(ams.map(function(a){return[a,a]})),VS.am,function(v){VS.am=v});
+  else{bar.appendChild(el("span","ltlab","AM"));bar.appendChild(el("b",null,ams[0]||ME.name||"–"))}
+  if(VS.tab==="date"){var days=vsUniq(V.map(function(x){return x[4]})).sort().reverse();if(!VS.day||(VS.day!=="ALL"&&days.indexOf(VS.day)<0))VS.day=days[0]||"ALL";
+    vsSel("Date",days.map(function(x){return[x,vsNice(x)+" "+x.slice(0,4)]}).concat([["ALL","All dates"]]),VS.day,function(v){VS.day=v})}
+  if(VS.tab==="check"){var sts=vsUniq(N.map(function(x){return x[3]})).sort();vsSel("Live status",[["","All"]].concat(sts.map(function(s){return[s,s]})),VS.st,function(v){VS.st=v})}
+  bar.appendChild(el("span","ltupd","Visit Tracker › Visit History"+(VS.tab==="check"?" + LM Expansion › New onboarding Tracking":"")+" · copied "+(d.at||"–")+(d.checked?" · checked "+d.checked:"")));
+  var we=new Date(ws+"T00:00:00");we.setDate(we.getDate()+6);var wtxt=vsNice(ws)+" – "+we.getDate()+"-"+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][we.getMonth()];
+  if(VS.tab==="date"){var t=vsDateT(V,VS.day,VS.am);
+    B.appendChild(ltKpis([["Visits",String(t.n),"t"],["DCs visited",String(t.dcs)],["AMs",String(t.ams)],["New DC visits",String(t.nw),"a"]]));
+    var g=el("div","ltsplit");
+    g.appendChild(vsCard(["AM","DC","Type","Date","Check-in","Check-out","Min","Status"],t.det,{title:"All visits",note:VS.day==="ALL"?"all dates":vsNice(VS.day),color:"indigo",sticky:true,tall:true}));
+    var r=el("div","ltcolR vswrap");r.appendChild(vsCard(["AM","Visits","DCs","New DC","First in","Last out","DC (check-in – check-out)"],t.sum,{title:"AM-wise summary",note:"how many DCs visited",color:"blue",sticky:true,tall:true}));g.appendChild(r);B.appendChild(g);return}
+  if(VS.tab==="new"){var n=vsNewT(V,VS.am,ws);
+    B.appendChild(ltKpis([["New DCs visited",String(n.T[0]),"t"],["Total visits",String(n.T[1])],["This week",String(n.T[2]),"a",wtxt]]));
+    B.appendChild(el("div","vsnote","New DC = any DC marked New DC in Visit History (all its visits counted)"));
+    var g2=ltGrid(2);g2.appendChild(vsCard(["AM","New DCs","Visits","This week"],n.sum,{title:"AM-wise – New DC visits",color:"green"}));
+    var w2=el("div","vswrap");w2.appendChild(vsCard(["AM","New DC","Times visited","This week","Visit dates","Last visit"],n.det,{title:"Each New DC – times visited",color:"teal",sticky:true,tall:true}));g2.appendChild(w2);B.appendChild(g2);return}
+  if(d.err){B.appendChild(el("div","empty","Could not read the new DC list: "+d.err));return}
+  var c=vsCheckT(V,N,VS.am,VS.st,ws);
+  B.appendChild(ltKpis([["New DCs",String(c.T.dc),"t"],["Visited",String(c.T.seen)],["NOT visited",String(c.T.not),"r"],["Total visits",String(c.T.n)],["This week",String(c.T.w),"a",wtxt]]));
+  B.appendChild(el("div","vsnote","Visits = by the DC's own AM · red = not visited yet"));
+  var g3=ltGrid(2);g3.appendChild(vsCard(["AM","New DCs","Visited","Not visited","Total visits","This week"],c.sum,{title:"AM-wise – new DCs and visits",color:"green"}));
+  var w3=el("div","vswrap");w3.appendChild(vsCard(["AM","New DC","Live status","Live week","Visits by own AM","This week","Visit dates","Last visit","Visits by others"],c.det,{title:"Each new DC – visits",color:"teal",sticky:true,tall:true,rowCls:function(r){return r[4]==="0"?"vsred":""}}));g3.appendChild(w3);B.appendChild(g3)}
+
 // days-at-DC block, cut right after its "Total" column (nothing after it is shown)
 function ltAge(){var b=ltB("ageing"),t=-1;for(var i=0;i<b.h.length;i++)if(i!==b.am&&/total/i.test(b.h[i])){t=i;break}
   if(t<0)return b;return{h:b.h.slice(0,t+1),am:b.am<=t?b.am:-1,r:b.r.map(function(r){return r.slice(0,t+1)})}}
