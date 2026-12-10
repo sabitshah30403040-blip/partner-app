@@ -607,6 +607,11 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .ltlab{color:var(--muted);font-weight:600}#tabs button>span:last-child{text-align:left;line-height:1.2}#v-live .ltsel,#v-daily .ltsel{display:inline-block;width:auto!important;height:auto!important;margin:0!important;font:600 12.5px var(--f)!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#1b2433);max-width:100%}
 #v-visit .ltsel{display:inline-block;width:auto!important;height:auto!important;margin:0!important;font:600 12.5px var(--f)!important;padding:4px 8px!important;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink,#1b2433);max-width:100%}
 .lttbl tr.vsred td{background:#FCE8E6!important;color:#A50E0E}.vswrap td.l{white-space:normal}.vsnote{font-size:10.5px;color:var(--muted);margin:-2px 0 8px}.vshead{font:700 14px var(--f);color:#0B2A5B;margin:0 0 8px}
+.vsseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 10px;background:#fff}.vsseg button{border:0;background:#fff;padding:6px 12px;font:600 12px var(--f);color:var(--muted);cursor:pointer}.vsseg button+button{border-left:1px solid var(--line)}.vsseg button.on{background:#E8F0FE;color:#1A57B0}
+.vssec{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}.vssec b{font-size:14px;color:#0B2A5B}.vssec small{font-size:11px;color:var(--muted)}
+.vsdate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px}
+#v-visit .vsin{width:150px!important;height:auto!important;margin:0!important;padding:5px 8px!important;font:600 13px var(--f)!important;border:1px solid #F0C36D!important;border-radius:8px;background:#FFF8E1!important}
+.vschips{display:flex;flex-wrap:wrap;gap:5px;flex-basis:100%}.vschips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:600 11.5px var(--f);color:#334;cursor:pointer}.vschips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.vsnone{font-size:11.5px;color:#B3261E}
 @media(max-width:760px){#v-visit .lttabs,#v-visit .ltbar,#vsBody{margin-left:8px;margin-right:8px}}
 .ltupd{flex-basis:100%;margin:0;font-size:10px;color:var(--muted);line-height:1.3}
 .lttabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.lttabs button{padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px var(--f);color:var(--muted);cursor:pointer}
@@ -742,7 +747,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 
 <!-- DAILY TRACKING -->
 <section class="view" id="v-visit">
-  <div class="lttabs" id="vsTabs"><button data-t="date" class="on">Date-wise visits</button><button data-t="check">New DCs – AM-wise</button></div>
+  
   <div class="ltbar" id="vsBar"></div>
   <div id="vsBody"><div class="empty">Loading…</div></div>
 </section>
@@ -939,7 +944,7 @@ function updBar(){var t="Latent Ops",sub="";
   else if(VIEW==="leads"){t="Partner leads";sub=ME.name||""}
   else if(VIEW==="onboard"){var P=obCur();t=P?P.name:(OBS.am||"Onboarding");sub=P?("DC "+(P.dc||"–")+" · "+P.am):(OBS.am?"AM breakup":(OBD&&OBD.updated?"Updated "+OBD.updated:"Partner onboarding"))}
   else if(VIEW==="live"){t=LT.am||"Live Tracking Pendency/DRS";sub=LT.am?"Live Tracking Pendency/DRS · AM view":(LT.d&&LT.d.all?"All AMs · CH view":"Pendency / DRS")}
-  else if(VIEW==="visit"){t="DC Visits";sub=(VS.am||(VS.d&&VS.d.all?"All AMs":"My visits"))+" · "+({date:"Date-wise",check:"New DCs"}[VS.tab]||"")}
+  else if(VIEW==="visit"){t="DC Visits";sub=(VS.am||(VS.d&&VS.d.all?"All AMs – CH view":"My centers"))}
   else if(VIEW==="daily"){t="Daily Tracking";sub=(LT.am||(LT.d&&LT.d.all?"All AMs":"My centers"))+" · DC last 7 days"}
   else if(VIEW==="acct"){t="Account"}
   $("ttl").textContent=t;$("sub").textContent=sub;
@@ -1300,9 +1305,9 @@ function ltSelRows(){document.querySelectorAll("#ltBody tr[data-k]").forEach(fun
 function ltGrid(n){return el("div","ltgrid g"+n)}
 // ---------- DC Visits (from Visit Tracker → personal sheet tab "DC Visits") ----------
 // row: [AM, CH, DC, Type, Day yyyy-mm-dd, In, Out, Duration, Status]; new DC: [DC, AM, CH, Live status, Live week, First manifest]
-var VS={d:null,tab:"date",day:"",am:"",st:""};
-function vsLoad(){return netGet("action=visits").then(function(d){VS.d=d;if(VIEW==="visit")vsDraw()})}
-function vsOpen(force){if(!READY||!has("CENTERS"))return;if(!VS.d||force){if(!VS.d)$("vsBody").innerHTML="<div class='empty'>Loading…</div>";
+var VS={d:null,tab:"ch",day:"",dq:"",am:"",st:"",full:false,sec:"date"};
+function vsLoad(){return netGet("action=visits").then(function(d){VS.d=d;VS.t=Date.now();if(VIEW==="visit")vsDraw()})}
+function vsOpen(force){if(!READY||!has("CENTERS"))return;if(VS.d&&Date.now()-(VS.t||0)>120000){force=true;vsDraw()}if(!VS.d||force){if(!VS.d)$("vsBody").innerHTML="<div class='empty'>Loading…</div>";
   vsLoad().catch(function(){$("vsBody").innerHTML="<div class='empty'>Could not load – tap refresh</div>"})}else vsDraw()}
 function vsK(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function vsNice(d){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p=String(d).split("-");return p.length<3?d:(+p[2])+"-"+M[+p[1]-1]}
@@ -1341,35 +1346,58 @@ function vsCheckT(V,N,am,st,ws){var vis={};V.forEach(function(x){(vis[x[2]]=vis[
   return{sum:sum,det:det,T:T}}
 function vsToday(o){var t=new Date();t.setDate(t.getDate()-(o||0));return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
 function vsDayLab(d){var x=new Date(d+"T00:00:00"),w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][x.getDay()],base=w+" "+vsNice(d);return d===vsToday()?"Today – "+base:(d===vsToday(1)?"Yesterday – "+base:base)}
-function vsDraw(){var d=VS.d,B=$("vsBody"),bar=$("vsBar");if(VS.tab!=="date"&&VS.tab!=="check")VS.tab="date";updBar();B.innerHTML="";bar.innerHTML="";
-  document.querySelectorAll("#vsTabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===VS.tab);x.onclick=function(){VS.tab=x.dataset.t;vsDraw()}});
+var VS_NEED=2;   // rule: every new DC needs at least 2 visits by its AM in the last 7 days
+function vsBtns(list,val,fn){var g=el("div","vsseg");list.forEach(function(x){var b=el("button",x[0]===val?"on":"",x[1]);b.onclick=function(){fn(x[0]);vsDraw()};g.appendChild(b)});return g}
+function vsSec(t,sub){var h=el("div","vssec");h.appendChild(el("b",null,t));if(sub)h.appendChild(el("small",null,sub));return h}
+// new DCs with own-AM visits: last 7 days, total, dates, others
+function vsNewRows(V,N,am,st){var l7=vsToday(6),vis={};V.forEach(function(x){(vis[x[2]]=vis[x[2]]||[]).push(x)});
+  return N.filter(function(d){return(!am||vsK(d[1])===vsK(am))&&(!st||d[3]===st)}).map(function(d){var all=vis[d[0]]||[],own=all.filter(function(x){return vsK(x[0])===vsK(d[1])}),days=own.map(function(x){return x[4]}).sort(),c={},o={};
+    days.forEach(function(x){c[x]=(c[x]||0)+1});all.forEach(function(x){if(vsK(x[0])!==vsK(d[1]))o[x[0]]=(o[x[0]]||0)+1});
+    var w=days.filter(function(x){return x>=l7}).length;
+    return{dc:d[0],am:d[1],st:d[3]||"–",w:w,n:own.length,last:days.length?vsNice(days[days.length-1]):"–",dates:Object.keys(c).sort().map(function(x){return vsNice(x)+(c[x]>1?" ×"+c[x]:"")}).join(", ")||"Not visited",
+      oth:Object.keys(o).map(function(k){return k.split(" ")[0]+" "+o[k]}).join(", ")||"–",ok:w>=VS_NEED}}).sort(function(a,b){return a.am<b.am?-1:a.am>b.am?1:a.w-b.w})}
+function vsRule(r){return r.ok?"✓ OK":"✗ "+r.w+"/"+VS_NEED}
+function vsDateBox(V,B,onPick){var days=vsUniq(V.map(function(x){return x[4]})).sort().reverse(),cnt={};V.forEach(function(x){cnt[x[4]]=(cnt[x[4]]||0)+1});
+  var box=el("div","vsdate"),inp=el("input","vsin");inp.placeholder="Type date, e.g. 8";inp.inputMode="numeric";inp.value=VS.dq;box.appendChild(el("span","ltlab","Date"));box.appendChild(inp);
+  var chips=el("div","vschips");box.appendChild(chips);
+  function fill(){var q=inp.value.trim().toLowerCase(),L;
+    if(!q)L=vsUniq([vsToday(),vsToday(1)].concat(days)).sort().reverse().slice(0,8);
+    else if(/^\d{1,2}$/.test(q))L=days.filter(function(x){return +x.slice(8)===+q});
+    else L=days.filter(function(x){return vsDayLab(x).toLowerCase().indexOf(q)>-1||x.indexOf(q)>-1});
+    chips.innerHTML="";if(!L.length)chips.appendChild(el("span","vsnone","No visit on date "+q));
+    L.forEach(function(x){var b=el("button",x===VS.day?"on":"",vsDayLab(x)+" · "+(cnt[x]||0));b.onclick=function(){VS.day=x;VS.dq=inp.value;onPick()};chips.appendChild(b)})}
+  inp.oninput=function(){VS.dq=inp.value;fill()};fill();B.appendChild(box)}
+function vsVisitTable(L,opt){var rows=L.slice().sort(function(a,b){return(b[4]+b[5])<(a[4]+a[5])?-1:1}).map(function(x){return[vsDayLab(x[4]).replace(/^(Today|Yesterday) – /,""),x[0],x[2],/new/i.test(x[3])?"New DC":(x[3]||"–"),x[5]||"–",x[6]||"–",x[7]?x[7]+" min":"–",x[8]||""]});
+  var h=["Date","AM","DC","Visit type","Check-in","Check-out","Time spent","Status"];if(opt.noAm){h.splice(1,1);rows.forEach(function(r){r.splice(1,1)})}
+  var w=el("div","vswrap");w.appendChild(vsCard(h,rows,{title:opt.title,note:opt.note,color:opt.color||"indigo",sticky:true,tall:true}));return w}
+function vsGap(d){if(!d)return"";var a=new Date(d+"T00:00:00"),t=new Date(vsToday()+"T00:00:00");return Math.round((t-a)/864e5)}
+function vsDraw(){var d=VS.d,B=$("vsBody"),bar=$("vsBar");updBar();B.innerHTML="";bar.innerHTML="";
   if(!d){B.innerHTML="<div class='empty'>Loading…</div>";return}
   if(!d.ok){B.innerHTML="<div class='empty'>"+(d.msg||"No data")+"</div>";return}
-  var V=d.v||[],N=d.n||[],ws=vsWeek();
+  var V=d.v||[],N=d.n||[],last=V.length?V.map(function(x){return x[4]}).sort().pop():"";
   var ams=vsUniq(V.map(function(x){return x[0]}).concat(N.map(function(x){return x[1]}))).sort();
   if(d.all||ams.length>1)vsSel("AM",[["","All AMs"]].concat(ams.map(function(a){return[a,a]})),VS.am,function(v){VS.am=v});
-  else{bar.appendChild(el("span","ltlab","AM"));bar.appendChild(el("b",null,ams[0]||ME.name||"–"))}
-  var we=new Date(ws+"T00:00:00");we.setDate(we.getDate()+6);var wtxt=vsNice(ws)+" – "+vsNice(we.getFullYear()+"-"+("0"+(we.getMonth()+1)).slice(-2)+"-"+("0"+we.getDate()).slice(-2));
-  if(VS.tab==="date"){var days=vsUniq([vsToday(),vsToday(1)].concat(V.map(function(x){return x[4]}))).sort().reverse();if(!VS.day||(VS.day!=="ALL"&&days.indexOf(VS.day)<0))VS.day=vsToday();
-    vsSel("Date",days.map(function(x){return[x,vsDayLab(x)]}).concat([["ALL","All dates"]]),VS.day,function(v){VS.day=v});
-    bar.appendChild(el("span","ltupd","From Visit Tracker › Visit History (date = Check-in Time) · updated "+(d.at||"–")+" · latest visit in sheet: "+(V.length?vsDayLab(V.map(function(x){return x[4]}).sort().pop()):"–")));
-    var t=vsDateT(V,VS.day,VS.am),all=VS.day==="ALL";
-    B.appendChild(ltKpis([["Visits",String(t.n),"t"],["DCs visited",String(t.dcs)],["AMs who visited",String(t.ams)],["New DC visits",String(t.nw),"a"]]));
-    if(!t.n){B.appendChild(el("div","empty","No visits "+(all?"":"on "+vsDayLab(VS.day))+(VS.am?" by "+VS.am:"")+" in Visit History yet"));return}
-    var sum=t.sum.map(function(r){return[r[0],r[1],r[6]]});
-    B.appendChild(vsCard(["AM","Visits","DCs visited (check-in – check-out)"],sum,{title:"AM-wise",note:all?"all dates":vsDayLab(VS.day),color:"blue"}));
-    var det=t.det.map(function(r){var x=[r[0],r[1],/new/i.test(r[2])?"New DC":(r[2]||"–")];if(all)x.push(r[3]);return x.concat([r[4],r[5],r[6]?r[6]+" min":"–",r[7]])});
-    var w=el("div","vswrap");w.appendChild(vsCard(["AM","DC","Visit type"].concat(all?["Date"]:[]).concat(["Check-in","Check-out","Time spent","Status"]),det,{title:"Every visit",note:"latest first",color:"indigo",sticky:true,tall:true}));B.appendChild(w);return}
-  // New DCs – AM-wise (new DC list = LM Expansion › New onboarding Tracking)
-  var sts=vsUniq(N.map(function(x){return x[3]})).sort();vsSel("Live status",[["","All"]].concat(sts.map(function(s){return[s,s]})),VS.st,function(v){VS.st=v});
-  bar.appendChild(el("span","ltupd","New DC list: LM Expansion › New onboarding Tracking · visits: Visit History (only the DC's own AM counted) · updated "+(d.at||"–")));
-  if(d.err){B.appendChild(el("div","empty","Could not read the new DC list: "+d.err));return}
-  var c=vsCheckT(V,N,VS.am,VS.st,ws);
-  if(VS.am)B.appendChild(el("div","vshead",VS.am+": "+c.T.dc+" new DC"+(c.T.dc===1?"":"s")+" opened · visited "+c.T.n+" time"+(c.T.n===1?"":"s")+" · "+c.T.not+" not visited yet"));
-  B.appendChild(ltKpis([["New DCs opened",String(c.T.dc),"t"],["Visited",String(c.T.seen)],["Not visited yet",String(c.T.not),"r"],["Total visits",String(c.T.n)],["Visits this week",String(c.T.w),"a",wtxt]]));
-  if(!VS.am)B.appendChild(vsCard(["AM","New DCs opened","Visited","Not visited","Total visits","This week"],c.sum,{title:"AM-wise – tap an AM to see his DCs",color:"green",click:function(r){VS.am=r[0];vsDraw()}}));
-  var dl=c.det.map(function(r){return[r[0],r[1],r[2],r[4],r[5],r[7],r[6]]});
-  var w3=el("div","vswrap");w3.appendChild(vsCard(["AM","New DC","Live status","Times visited","This week","Last visit","Visit dates"],dl,{title:VS.am?"His new DCs":"Every new DC",note:"red = not visited yet",color:"teal",sticky:true,tall:true,rowCls:function(r){return r[3]==="0"?"vsred":""}}));B.appendChild(w3)}
+  else{VS.am="";bar.appendChild(el("span","ltlab","AM"));bar.appendChild(el("b",null,ams[0]||ME.name||"–"))}
+  bar.appendChild(el("span","ltupd","Visit Tracker › Visit History · updated "+(d.at||"–")+" · latest visit in sheet: "+(last?vsDayLab(last):"–")));
+  var mine=function(name){return !VS.am||vsK(name)===vsK(VS.am)};
+  // 1) centers visited on a date
+  if(!VS.day)VS.day=vsToday();
+  vsDateBox(V,B,vsDraw);
+  var L=V.filter(function(x){return x[4]===VS.day&&mine(x[0])}).sort(function(a,b){return a[5]<b[5]?-1:1}),A={},ao=[];
+  L.forEach(function(x){if(!A[x[0]]){A[x[0]]=[];ao.push(x[0])}A[x[0]].push(x)});ao.sort();
+  var rows=ao.map(function(a){var z=A[a];return[a,String(z.length),z.map(function(x){return x[2]}).join(", "),z.map(function(x){return x[5]||"–"}).join(", "),z.map(function(x){return x[6]||"–"}).join(", ")]});
+  if(rows.length>1)rows.push(["Total",String(L.length),"","",""]);
+  var c1=vsCard(["AM name","Visited count","Centers visited","Check-in","Check-out"],rows,{title:"Centers visited – "+vsDayLab(VS.day),color:"blue"});
+  if(!L.length){c1=el("div","empty","No visit on "+vsDayLab(VS.day)+(VS.am?" by "+VS.am:"")+" in Visit History"+(last&&VS.day>last?" (sheet has visits only till "+vsNice(last)+")":""))}
+  B.appendChild(c1);
+  // 2) new centers live
+  if(d.err){B.appendChild(el("div","empty","Could not read the new center list: "+d.err));return}
+  var vis={};V.forEach(function(x){(vis[x[2]]=vis[x[2]]||[]).push(x[4])});
+  var R=N.filter(function(n){return mine(n[1])}).map(function(n){var dd=(vis[n[0]]||[]).slice().sort(),c={};dd.forEach(function(x){c[x]=(c[x]||0)+1});var g=dd.length?vsGap(dd[dd.length-1]):"";
+    return[n[1],n[0],n[3]||"–",n[4]||"–",String(dd.length),Object.keys(c).sort().map(function(x){return vsNice(x)+(c[x]>1?" ×"+c[x]:"")}).join(", ")||"Not visited",dd.length?(g===0?"Today":g+(g===1?" day":" days")):"Not visited"]})
+    .sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:(a[1]<b[1]?-1:1)});
+  B.appendChild(vsCard(["AM name","Center","Live status","Live week","Visited count","Visit dates","Days since last visit"],R,{title:"New centers live",note:"red = not visited in last 7 days",color:"teal",sticky:true,tall:true,
+    rowCls:function(r){var n=parseInt(r[6],10);return r[6]==="Not visited"||n>=7?"vsred":""}}))}
 
 // days-at-DC block, cut right after its "Total" column (nothing after it is shown)
 function ltAge(){var b=ltB("ageing"),t=-1;for(var i=0;i<b.h.length;i++)if(i!==b.am&&/total/i.test(b.h[i])){t=i;break}
