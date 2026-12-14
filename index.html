@@ -555,7 +555,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .tbtn{border:0;background:#FB8C00;color:#fff;border-radius:6px;padding:9px 14px;font:500 13.5px var(--f);cursor:pointer;margin-top:10px}
 .stk .r b{color:var(--red)}
 .tgw{padding-top:10px}.tgk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-items:stretch;margin-bottom:6px}.tgk small{display:block;font-size:9.5px;font-weight:500;color:#0B6F69;margin-top:2px}
-.tgk .t b{color:#0C9A93}.tgk .g b,.stk .g b,.tgr .lv{color:#188038;font-weight:600}.tglv{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #E6F4EA;background:#F6FBF7;border-radius:8px;padding:6px 10px;margin-top:5px;font-size:12.5px}.tglv b{color:#0B2A5B}.tglv em{font-style:normal;background:#E6F4EA;color:#188038;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap}.tgk .p b{color:#7B57D1}.tgk .o b{color:#D98400}.tgedit{padding:7px 12px!important;margin:0 0 8px}
+.tgk .t b{color:#0C9A93}.tgk .g b,.stk .g b,.tgr .lv{color:#188038;font-weight:600}.tgwk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px}.tgwkt{font-size:11px;color:var(--muted);font-weight:600;margin-right:2px}.tgwke{font-size:11px;color:var(--muted)}.tgwkb{display:inline-flex;align-items:center;gap:6px;background:#E6F4EA;border:1px solid #CEEAD6;border-radius:8px;padding:3px 9px}.tgwkb b{color:#188038;font-size:15px}.tgwkb small{font-size:10.5px;color:#3C4043}.tglv{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #E6F4EA;background:#F6FBF7;border-radius:8px;padding:6px 10px;margin-top:5px;font-size:12.5px}.tglv b{color:#0B2A5B}.tglv em{font-style:normal;background:#E6F4EA;color:#188038;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap}.tgk .p b{color:#7B57D1}.tgk .o b{color:#D98400}.tgedit{padding:7px 12px!important;margin:0 0 8px}
 .tgk div{border-radius:6px;background:#F5F8FC;padding:6px 8px}.tgk b{display:block;font-size:18px;font-weight:500;line-height:1.1}.tgk span{display:block;font-size:10.5px;line-height:1.2;color:var(--muted)}.tgk .b b{color:#1F6FE0}.tgk .r b{color:var(--red)}
 .tgedit{border:0;background:#FB8C00;color:#fff;border-radius:6px;padding:0 10px;font:500 12px var(--f);cursor:pointer;white-space:nowrap}
 .tgr{display:grid;grid-template-columns:minmax(0,1fr) 38px 38px 42px 62px 38px 60px;gap:4px;align-items:center;padding:6px 2px;border-bottom:1px solid #F1F3F6;font-size:13px;cursor:pointer}
@@ -2200,6 +2200,10 @@ function tgtCalc(am){var t=((OBD.targets||{})[OBS.tm]||{})[am]||0;
   return{am:am,t:t,live:live,cg:cg,pre:pre,post:post,leads:leads,left:left,pipe:pipe,need:need,came:came,needAll:need+came}}
 function wkRange(w){w=+w;if(!w)return"";var y=new Date().getFullYear();if(w>isoWeekNow()+4)y--;var j4=new Date(y,0,4),mon=new Date(j4);mon.setDate(j4.getDate()-((j4.getDay()+6)%7)+(w-1)*7);var sun=new Date(mon);sun.setDate(mon.getDate()+6);
   var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return mon.getDate()+(mon.getMonth()!==sun.getMonth()?" "+M[mon.getMonth()]:"")+"–"+sun.getDate()+" "+M[sun.getMonth()]}
+// week-wise live count strip: [{w, n}] for this month
+function tgtWkStrip(live,title){var c={};live.forEach(function(y){c[+y.wk]=(c[+y.wk]||0)+1});var ws=Object.keys(c).map(Number).sort(function(a,b){return a-b});
+  var d=el("div","tgwk");d.appendChild(el("span","tgwkt",title));if(!ws.length)d.appendChild(el("span","tgwke","No center live in a "+ymLabel(OBS.tm)+" week yet"));
+  ws.forEach(function(w){var b=el("span","tgwkb");b.appendChild(el("b",null,String(c[w])));b.appendChild(el("small",null,"Week "+w+" · "+wkRange(w)));d.appendChild(b)});return d}
 function tgtCame(am){var m=OBS.tm||ymNow();return OBD.partners.filter(function(x){return x.am===am&&String(x.date||"").slice(0,7)===m})}
 function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   if(OBS.tedit&&isBoss()){obTargetEdit(B);return}
@@ -2208,10 +2212,11 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   var ms=el("div","tmon");var pv=el("button","btn2s","‹");pv.onclick=function(){OBS.tm=ymAdd(OBS.tm,-1);obDraw()};var nx=el("button","btn2s","›");nx.onclick=function(){OBS.tm=ymAdd(OBS.tm,1);obDraw()};
   ms.appendChild(el("small",null,"Target month"));ms.appendChild(pv);ms.appendChild(el("b",null,ymLabel(OBS.tm).replace(/^(\w{3})\w*/,"$1")));ms.appendChild(nx);B.appendChild(ms);
   if(OBS.tam){obTargetDetail(B,tgtCalc(OBS.tam));return}
-  var rows=tgtAms().map(tgtCalc),T={t:0,p:0,n:0,cg:0,cgpre:0,cgpost:0,pp:0,ld:0,lv:0};rows.forEach(function(r){T.t+=r.t;T.lv+=r.live.length;T.p+=r.pipe;T.n+=r.need;T.cg+=r.cg.length;T.pp+=r.pre.length+r.post.length;T.ld+=r.leads.length;
+  var rows=tgtAms().map(tgtCalc).sort(function(a,b){return b.need-a.need||(b.t?1:0)-(a.t?1:0)||b.t-a.t||(String(a.am)<String(b.am)?-1:1)}),T={t:0,p:0,n:0,cg:0,cgpre:0,cgpost:0,pp:0,ld:0,lv:0};rows.forEach(function(r){T.t+=r.t;T.lv+=r.live.length;T.p+=r.pipe;T.n+=r.need;T.cg+=r.cg.length;T.pp+=r.pre.length+r.post.length;T.ld+=r.leads.length;
     r.cg.forEach(function(z){if(cgP(z,"pre").length)T.cgpre++;else if(cgP(z,"post").length)T.cgpost++})});
   var t=el("div","sec2 full tgw");
   var k=el("div","tgk");[["",T.t,"Target"],["g",T.lv,"Live in "+ymLabel(OBS.tm).slice(0,3)],["t",T.cg,"Can go live","Pre "+T.cgpre+" · Post "+T.cgpost],["p",T.pp,"Pre / Post Onboarding"],["o",T.ld,"Leads"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));if(z[3])d.appendChild(el("small",null,z[3]));k.appendChild(d)});t.appendChild(k);
+  t.appendChild(tgtWkStrip(rows.reduce(function(a,r){return a.concat(r.live)},[]),"Live centers by week"));
   if(isBoss()){var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};t.appendChild(eb)}
   var hr=el("div","tgr h");["Area Manager","Target","Live<br>"+ymLabel(OBS.tm).slice(0,3),"Can go<br>live","Pre / Post<br>Onboarding","Leads","Result"].forEach(function(x){var c=el("span");c.innerHTML=x;hr.appendChild(c)});t.appendChild(hr);
   function shortName(n){var w=String(n).replace(/\d+/g,"").trim().split(/\s+/);return w.length>1?w[0]+" "+w[w.length-1].charAt(0)+".":w[0]}
@@ -2226,7 +2231,7 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
 function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
   if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(isBoss()?" – use Edit targets":"")));}
-  (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live in "+ymLabel(OBS.tm)+" ("+r.live.length+")"));h2.appendChild(el("small",null,"counted in the target"));s2.appendChild(h2);
+  (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live in "+ymLabel(OBS.tm)+" ("+r.live.length+")"));h2.appendChild(el("small",null,"counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
     if(!r.live.length)s2.appendChild(el("div","empty","No center live in a "+ymLabel(OBS.tm)+" week yet"));
     r.live.slice().sort(function(a,b){return(+a.wk)-(+b.wk)}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
       var c=el("div","tglv");var a=el("span");a.appendChild(el("b",null,y.dc));a.appendChild(document.createTextNode(" "+(p?p.name:"")));c.appendChild(a);c.appendChild(el("em",null,"Week "+y.wk+" · "+wkRange(y.wk)));s2.appendChild(c)});
