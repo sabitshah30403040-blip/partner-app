@@ -2178,15 +2178,20 @@ function ymNow(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+
 function ymLabel(m){var p=m.split("-");return["January","February","March","April","May","June","July","August","September","October","November","December"][+p[1]-1]+" "+p[0]}
 function ymAdd(m,k){var p=m.split("-"),d=new Date(+p[0],+p[1]-1+k,1);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
 function isoWeekNow(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+3-((d.getDay()+6)%7));var w1=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-w1)/864e5-3+((w1.getDay()+6)%7))/7)}
-// month (yyyy-MM) of an ISO week number: month of that week's Thursday; a week far ahead of today = last year
+// month (yyyy-MM) of an ISO week number = month of that week's MONDAY (a week that starts in November, like 30 Nov–6 Dec, stays in November);
+// a week far ahead of today = last year
+// does ISO week w have at least one day (Mon–Sun) in month ym (yyyy-MM)? 30 Nov–6 Dec -> yes for December (and for November)
+function weekIn(w,ym){w=+w;if(!w||!ym)return false;var y=new Date().getFullYear();if(w>isoWeekNow()+4)y--;
+  var j4=new Date(y,0,4),mon=new Date(j4);mon.setDate(j4.getDate()-((j4.getDay()+6)%7)+(w-1)*7);var sun=new Date(mon);sun.setDate(mon.getDate()+6);
+  function k(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}return k(mon)===ym||k(sun)===ym}
 function weekMonth(w){w=+w;if(!w)return"";var y=new Date().getFullYear();if(w>isoWeekNow()+4)y--;
-  var j4=new Date(y,0,4),mon=new Date(j4);mon.setDate(j4.getDate()-((j4.getDay()+6)%7)+(w-1)*7);var th=new Date(mon);th.setDate(mon.getDate()+3);
-  return th.getFullYear()+"-"+("0"+(th.getMonth()+1)).slice(-2)}
+  var j4=new Date(y,0,4),mon=new Date(j4);mon.setDate(j4.getDate()-((j4.getDay()+6)%7)+(w-1)*7);
+  return mon.getFullYear()+"-"+("0"+(mon.getMonth()+1)).slice(-2)}
 function tgtAms(){var s={};OBD.partners.forEach(function(x){if(x.am)s[x.am]=1});(OBD.live||[]).forEach(function(y){if(y.am)s[y.am]=1});Object.keys((OBD.targets||{})[OBS.tm]||{}).forEach(function(a){s[a]=1});
   return Object.keys(s).filter(function(a){return OBD.all||!OBS.amOnly||a===OBS.amOnly}).sort()}
 function tgtCalc(am){var t=((OBD.targets||{})[OBS.tm]||{})[am]||0;
   var L=OBD.partners.filter(function(x){return x.am===am&&x.stage!=="Live"});
-  var live=(OBD.live||[]).filter(function(y){return y.am===am&&y.isLive&&weekMonth(y.wk)===OBS.tm});
+  var live=(OBD.live||[]).filter(function(y){return y.am===am&&y.isLive&&weekIn(y.wk,OBS.tm)});
   var sv=OBS.am;OBS.am=am;var cg=obWaitList();OBS.am=sv;
   var pre=L.filter(function(x){return stIn(x,"pre")}),post=L.filter(function(x){return stIn(x,"post")&&!stIn(x,"pre")}),leads=L.filter(function(x){return stIn(x,"sel")});
   // centers already LIVE in a week of this month stay counted in the target
@@ -2216,7 +2221,7 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
     e.onclick=function(){push();OBS.tam=r.am;obDraw();window.scrollTo(0,0)};t.appendChild(e)});
   if(!rows.length)t.appendChild(el("div","empty","No AMs yet"));
 
-  t.appendChild(el("div","obnote","New leads needed = Target − Live this month − Can go live − Pre/Post Onboarding − Leads. A center that went live in a week of "+ymLabel(OBS.tm)+" stays counted in "+ymLabel(OBS.tm)+" (week belongs to the month of its Thursday). Tap an Area Manager for details."));
+  t.appendChild(el("div","obnote","New leads needed = Target − Live this month − Can go live − Pre/Post Onboarding − Leads. A center that went live in a week of "+ymLabel(OBS.tm)+" stays counted in "+ymLabel(OBS.tm)+". A week counts if any of its days is in this month (30 Nov – 6 Dec counts in December; 23–29 Nov does not). Tap an Area Manager for details."));
   B.appendChild(t)}
 function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
