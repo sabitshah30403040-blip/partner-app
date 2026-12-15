@@ -538,7 +538,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stc1 em.sdamt{flex:0 0 auto;margin-left:auto;font-style:normal;font-weight:500;font-size:13px;color:#0B6F69;background:#E6F6F4;border-radius:4px;padding:1px 7px;white-space:nowrap}
 .wkchips{display:flex;flex-wrap:wrap;gap:6px}.wkchips span{font-size:12px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:3px 10px;font-weight:500}
 .stf.lv{grid-template-columns:44px 1fr 60px 52px 92px}.hl2{font-size:11px;text-align:center;border-radius:10px;padding:2px 6px;color:var(--muted)}.hl2.r{background:#FDECEA;color:#B3261E}.hl2.y{background:#FFF6DC;color:#8A5A00}.hl2.g{background:var(--okbg);color:var(--ok)}
-#obseg{grid-template-columns:repeat(5,1fr)}#obseg button{font-size:11.5px;white-space:nowrap;padding-left:0;padding-right:0}
+#obseg{grid-template-columns:repeat(4,1fr)}#obseg button{font-size:11.5px;white-space:nowrap;padding-left:0;padding-right:0}
 .cgtog{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.cgtog button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 8px;text-align:left;font:inherit;cursor:pointer}
 .cgtog button b{display:block;font-size:22px;font-weight:500;color:#B3261E}.cgtog button span{font-size:12.5px;font-weight:500;color:var(--ink)}.cgtog button.on{border:2px solid #0C9A93;background:#F2FBFA}
 .str.cg{grid-template-columns:1fr 70px 90px}.str b.a{color:#0B6F69;font-size:13px}
@@ -652,6 +652,39 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .lt7who b{font-size:13px;margin-right:6px}.lt7who small{font-size:11px;color:var(--muted)}.lt7t td.l{text-align:left!important;font-weight:600;white-space:nowrap}.lt7t th.l{text-align:left}.lt7t td.l,.lt7t th.l{position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 #C4CBD4}.lt7t td.l{background:#fff}.lt7t th.last,.lt7t td.last{background:#E8F0FE}.lt7t td{min-width:56px}
 .ltempty{padding:8px 10px;font-size:11.5px;color:var(--muted)}.ltq{margin:0 0 8px;padding:6px 10px!important;font-size:12.5px!important}
 @media(max-width:760px){#v-live .lttabs,#v-live .ltbar,#ltBody{margin-left:8px;margin-right:8px}.ltk{flex:1 1 40%}.ltgrid>.ltcard{flex-basis:100%}.ltupd{margin-left:0;width:100%}.lttbl{font-size:11px}}
+
+.pln{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;background:#fff}
+.pln th,.pln td{border:1px solid var(--line);padding:5px 2px;text-align:center}
+.pln th{background:var(--navy);color:#fff;font-weight:600;font-size:11.5px}
+.pln td.nm{text-align:left;padding-left:8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pln td b{display:block;font-size:14px}.pln td small{display:block;font-size:10.5px;color:var(--muted)}
+.pln td.ok{background:#DDF3E4}.pln td.ok small{color:#12753C;font-weight:600}
+.pln td.bad{background:#FBE1DE}.pln td.bad small{color:#B3261E;font-weight:600}
+.pln tr.tt td{background:var(--soft);font-weight:700}
+.plnw{overflow-x:auto;margin:6px 0 14px}.plnh{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 4px}
+.plnh b{font-size:14px}.plnh span{font-size:11.5px;color:var(--muted)}
+.plnk{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+
+.spc{background:#fff;border:1px solid #D0D7DE;border-radius:12px;padding:12px;margin-bottom:10px}
+.sph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.sph b{font-size:15px}
+.spw{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted)}.spw button{border:1px solid var(--line);background:#fff;border-radius:8px;width:26px;height:24px;font-size:14px;cursor:pointer}
+.spk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.spk div{background:#F5F8FC;border-radius:10px;padding:6px;text-align:center}
+.spk b{display:block;font-size:18px}.spk span{font-size:10.5px;color:var(--muted)}.spk .g b{color:#12753C}.spk .r b{color:#B3261E}
+.spt{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.spt th,.spt td{border:1px solid #E1E6EE;padding:4px 1px;text-align:center;vertical-align:middle}
+.spt th{background:var(--navy);color:#fff;font-weight:600;font-size:11px}
+.spt td.n{text-align:left;padding-left:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spt td.c{cursor:pointer}.spt td.c:hover{outline:2px solid #1A73E8;outline-offset:-2px}
+.spt td b{display:block;font-size:14px}.spt td i{display:block;font-style:normal;font-size:10px;font-weight:700}.spt td em{display:block;font-style:normal;font-size:9.5px;color:var(--muted)}
+.spt td.ok{background:#DDF3E4}.spt td.ok i{color:#12753C}.spt td.ok em.lt{color:#8A5A00;font-weight:700}
+.spt td.bad{background:#FBE1DE}.spt td.bad i{color:#B3261E}.spt td.wt{background:#FFF4D6}.spt td.wt i{color:#8A5A00}
+.spt td{color:#212121;opacity:1;background-clip:padding-box}.spt td.add{color:#9AA5B4;font-size:16px}.spt td.spr{color:#B3261E;font-weight:700}.spt td.spg{color:#12753C;font-weight:700}
+.spt tr.tt td{background:#F5F8FC;font-weight:700}
+.spt input{width:100%;max-width:48px;height:26px;font-size:14px;text-align:center;border:1px solid #1A73E8;border-radius:6px;padding:0}
+.spd{display:block;font-size:11px;font-weight:700;border-radius:8px;padding:3px 6px;margin:2px 0;text-align:left}.spd small{display:block;font-weight:400;font-size:10px}
+.spd.ok{background:#DDF3E4;color:#12753C}.spd.due{background:#FFF4D6;color:#8A5A00}.spd.miss{background:#FBE1DE;color:#B3261E}.spd.none{background:#F5F8FC;color:#6B7280;font-weight:500}
+.spn{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.spold{display:block;margin:4px auto 10px;border:1px dashed #9AA5B4;background:#fff;border-radius:99px;font:600 11.5px var(--f);color:#456;padding:5px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1591,7 +1624,10 @@ function amMatch(name,canon){var t=amToks(name);if(!t.length)return name;var bes
   return best&&!tie?best:name}
 function obFixTargets(d){var cs={};(d.partners||[]).forEach(function(x){if(x.am)cs[x.am]=1});(d.live||[]).forEach(function(y){if(y.am)cs[y.am]=1});var canon=Object.keys(cs);
   Object.keys(d.targets||{}).forEach(function(m){var o={};Object.keys(d.targets[m]).forEach(function(n){var c=amMatch(n,canon);o[c]=(o[c]||0)+d.targets[m][n]});d.targets[m]=o})}
-function obFixLive(d){obApplyRej(d);obFixTargets(d);
+// same AM written two ways (leads sheet vs live sheet) -> use the leads-sheet spelling everywhere, so one AM = one row
+function obSameAm(d){var cs={};(d.partners||[]).forEach(function(x){if(x.am)cs[x.am]=1});var canon=Object.keys(cs);
+  (d.live||[]).forEach(function(y){if(y.am&&!cs[y.am]){var c=amMatch(y.am,canon);if(c!==y.am)y.am=c}})}
+function obFixLive(d){obApplyRej(d);obSameAm(d);obFixTargets(d);
   (d.partners||[]).forEach(function(x){if(obAmt(x.sdv)>0&&x.steps)x.steps[5]="done"});var wk={};(d.live||[]).forEach(function(x){var w=obWeek(x.liveWk);x.isLive=!!w;x.wk=w;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
   (d.partners||[]).forEach(function(x){var w=wk[String(x.dc||"").trim().toUpperCase()];
     if(w){x.stage="Live";x.liveWk=w}else if(x.stage==="Live"){x.stage=/complete/i.test(String(x.pend||""))?"Ready":"In process";x.liveWk=""}});
@@ -1862,8 +1898,112 @@ function obDraw(){if(!OBD)return;updBar();var B=$("obBody");B.innerHTML="";B.cla
   if(OBS.sub==="live"){B.className="one";B.appendChild(obLiveSec(obLiveDcs()))}
   if(OBS.sub==="wait"){B.className="one";obWaitSec(B)}
   if(OBS.sub==="rej"){B.className="one";obRejSec(B)}
-  if(OBS.sub==="sdf"){B.className="one";obSdForecast(B)}
-  if(OBS.sub==="pre"){B.className="one";obPreBoard(B)}}
+  if(OBS.sub==="sdf"){B.className="one";obSdLeadsPage(B)}
+  if(OBS.sub==="pre"){B.className="one";obPreBoard(B)}
+  if(OBS.sub==="plan"){B.className="one";obPlanView(B)}}
+
+// ----- Weekly plan (SD + Lead): typed in sheet tab "SD Lead Plan", actual comes from forms -----
+var PLN={d:null,t:0};
+function plEsc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function obPlanView(B){if(PLN.d&&Date.now()-PLN.t<60000){obPlanDraw(B);return}
+  B.appendChild(el("div","card empty","Loading…"));
+  netGet("action=plan").then(function(d){PLN.d=d;PLN.t=Date.now();if(VIEW==="onboard"&&OBS.sub==="plan")obDraw()}).catch(function(e){B.innerHTML="";B.appendChild(el("div","card empty",String(e&&e.message||e)))})}
+function obPlanDraw(B){var d=PLN.d;if(!d||!d.ok){B.appendChild(el("div","card empty",(d&&d.msg)||"Plan not set yet. In the sheet run setupSdLeadPlan."));return}
+  var s=obSec("Weekly plan · "+d.week,d.updated?("updated "+d.updated):"");
+  s.appendChild(el("div","plnk","Top = plan · below = came from form · green = plan done · red = day over, less came"));
+  [["sd","SD"],["ld","Leads"]].forEach(function(z){var h=el("div","plnh");h.appendChild(el("b",null,z[1]));var tp=0,ta=0;
+    var rows=d.rows.filter(function(r){return r[z[0]+"P"].some(function(v){return v!==""})||r[z[0]+"A"].some(function(v){return v!==""})});
+    rows.forEach(function(r){r[z[0]+"P"].forEach(function(v){tp+=+v||0});r[z[0]+"A"].forEach(function(v){ta+=+v||0})});
+    h.appendChild(el("span",null,"came "+ta+" / plan "+tp));s.appendChild(h);
+    if(!rows.length){s.appendChild(el("div","card empty","No "+z[1]+" plan typed for this week."));return}
+    var w=el("div","plnw"),t=el("table","pln"),cg="<colgroup><col style='width:30%'>"+d.days.map(function(){return"<col>"}).join("")+"<col style='width:12%'></colgroup>";
+    var hd="<tr><th style='text-align:left;padding-left:8px'>Name</th>"+d.days.map(function(x){return"<th>"+plEsc(x)+"</th>"}).join("")+"<th>Total</th></tr>";
+    var body="",colP=d.days.map(function(){return 0}),colA=colP.slice();
+    rows.forEach(function(r){var P=r[z[0]+"P"],A=r[z[0]+"A"],sp=0,sa=0,tds="";
+      d.days.forEach(function(_,i){var p=P[i],a=A[i],pn=+p||0,an=+a||0;sp+=pn;sa+=an;colP[i]+=pn;colA[i]+=an;
+        var cls=p!==""&&an>=pn?"ok":(p!==""&&an<pn&&i<d.todayIx?"bad":"");if(p===""&&an>0)cls="ok";
+        tds+="<td class='"+cls+"'>"+(p!==""?"<b>"+plEsc(p)+"</b>":"")+(a!==""||p!==""?"<small>"+an+"</small>":"")+"</td>"});
+      body+="<tr><td class='nm'>"+plEsc(r.name)+"</td>"+tds+"<td><b>"+sa+" / "+sp+"</b></td></tr>"});
+    body+="<tr class='tt'><td class='nm'>Total</td>"+colP.map(function(p,i){return"<td>"+colA[i]+" / "+p+"</td>"}).join("")+"<td>"+ta+" / "+tp+"</td></tr>";
+    t.innerHTML=cg+hd+body;w.appendChild(t);s.appendChild(w)});
+  B.appendChild(s)}
+
+// ===== SD & Leads (new): SD promised (typed per AM per day) vs SD form filled; Lead pending vs promised dates =====
+var SPW={off:0,edit:""};
+function spYmd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function spToday(){return spYmd(new Date())}
+function spWeek(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+SPW.off*7);var o=[];for(var i=0;i<6;i++){var x=new Date(d);x.setDate(d.getDate()+i);o.push(x)}return o}
+function spX(am){return{name:"SD promise "+am,pin:"",am:am}}
+function spGet(am,k){var c=obClr(spX(am),k);var n=c&&c.status?parseInt(c.status,10):0;return isNaN(n)||n<0?0:n}
+function spAms(){return tgtAms().filter(function(a){return !OBS.am||a===OBS.am})}
+// one AM, one week -> per day {p,got,dates[],late}
+function spCalc(am,keys,endKey){var slots=[],today=spToday();
+  keys.forEach(function(k,i){var p=spGet(am,k);for(var j=0;j<p;j++)slots.push({i:i,k:k,e:null})});
+  var ev=OBD.partners.filter(function(x){return x.am===am&&x.sdf&&x.sdf>=keys[0]&&x.sdf<=endKey}).map(function(x){return x.sdf}).sort();
+  var extra=keys.map(function(){return[]});
+  ev.forEach(function(d){var s=null;for(var a=0;a<slots.length;a++)if(!slots[a].e&&slots[a].k<=d){s=slots[a];break}
+    if(!s)for(var b=0;b<slots.length;b++)if(!slots[b].e){s=slots[b];break}
+    if(s)s.e=d;else{var ix=keys.indexOf(d);if(ix<0)ix=keys.length-1;extra[ix].push(d)}});
+  var days=keys.map(function(k,i){var my=slots.filter(function(z){return z.i===i}),got=my.filter(function(z){return z.e});
+    var dates=got.map(function(z){return z.e}).concat(extra[i]);var late=got.some(function(z){return z.e>z.k});
+    return{k:k,p:my.length,got:got.length+extra[i].length,gotP:got.length,dates:dates,late:late,past:k<today,today:k===today}});
+  var pend=days.reduce(function(a,d){return a+(d.past?Math.max(0,d.p-d.gotP):0)},0);
+  return{am:am,days:days,pend:pend,ev:ev.length}}
+function spUniq(a){var o={},r=[];a.forEach(function(x){if(!o[x]){o[x]=1;r.push(x)}});return r}
+function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.setDate(sun.getDate()+1);var endKey=spYmd(sun);
+  var c=el("div","spc"),h=el("div","sph");h.appendChild(el("b",null,"SD promised vs received"));
+  var w=el("div","spw"),pv=el("button",null,"‹"),nx=el("button",null,"›");pv.onclick=function(){SPW.off--;obDraw()};nx.onclick=function(){SPW.off++;obDraw()};
+  w.appendChild(pv);w.appendChild(el("span",null,obFmtD(keys[0])+" – "+obFmtD(keys[5])));w.appendChild(nx);h.appendChild(w);c.appendChild(h);
+  var rows=spAms().map(function(a){return spCalc(a,keys,endKey)});
+  var TP=0,TG=0,TPe=0;rows.forEach(function(r){r.days.forEach(function(d){TP+=d.p;TG+=d.got});TPe+=r.pend});
+  var k=el("div","spk");[["",TP,"Promised"],["g",TG,"Got SD"],["r",TPe,"Pending (past days)"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});c.appendChild(k);
+  var t=el("table","spt");var cg="<colgroup><col style='width:22%'>"+keys.map(function(){return"<col>"}).join("")+"<col style='width:10%'></colgroup>";
+  var DN=["Mon","Tue","Wed","Thu","Fri","Sat"];t.innerHTML=cg+"<tr><th style='text-align:left;padding-left:6px'>AM</th>"+wk.map(function(d,i){return"<th>"+DN[i]+"<br>"+d.getDate()+"</th>"}).join("")+"<th>Pend</th></tr>";
+  var colP=keys.map(function(){return 0}),colG=colP.slice();
+  rows.forEach(function(r){var tr=el("tr");var nm=el("td","n",String(r.am).replace(/\d+$/,""));nm.title=r.am;tr.appendChild(nm);
+    r.days.forEach(function(d,i){colP[i]+=d.p;colG[i]+=d.got;var id=r.am+"|"+d.k,td=el("td","c");
+      if(SPW.edit===id){var inp=el("input");inp.type="number";inp.min="0";inp.inputMode="numeric";inp.value=d.p||"";td.appendChild(inp);
+        var done=false,fin=function(){if(done)return;done=true;var v=parseInt(inp.value,10);v=isNaN(v)||v<0?0:Math.min(v,99);SPW.edit="";
+          if(v!==d.p)obClrSave(spX(r.am),d.k,{status:v?String(v):""}).catch(function(e){toast("Not saved – "+String(e.message||e))});obDraw()};
+        inp.onblur=fin;inp.onkeydown=function(e){if(e.key==="Enter")inp.blur();if(e.key==="Escape"){done=true;SPW.edit="";obDraw()}};setTimeout(function(){inp.focus();inp.select()},0)}
+      else{var cls="";if(d.p>0){cls=d.got>=d.p?"ok":d.past?"bad":d.today?"wt":""}else if(d.got>0)cls="ok";
+        if(cls)td.classList.add(cls);
+        if(!d.p&&!d.got){td.classList.add("add");td.textContent="+"}
+        else{td.appendChild(el("b",null,d.p?String(d.p):"–"));
+          if(d.got||d.past||d.today){if(d.p||d.got)td.appendChild(el("i",null,(d.got>=d.p&&d.got?"✓ ":d.past&&d.got<d.p?"✗ ":"")+"Got "+d.got));
+            var ud=spUniq(d.dates);if(ud.length)td.appendChild(el("em",d.late?"lt":null,ud.map(obFmtD).join(", ")+(d.late?" · late":"")))}}
+        td.onclick=function(){SPW.edit=id;obDraw()}}
+      tr.appendChild(td)});
+    tr.appendChild(el("td",r.pend?"spr":null,String(r.pend)));t.appendChild(tr)});
+  if(!rows.length){var e=el("tr"),ec=el("td",null,"No AMs yet");ec.colSpan=8;e.appendChild(ec);t.appendChild(e)}
+  else{var tt=el("tr","tt");tt.appendChild(el("td","n","Total"));colP.forEach(function(p,i){tt.appendChild(el("td",null,colG[i]+"/"+p))});tt.appendChild(el("td",null,String(TPe)));t.appendChild(tt)}
+  var sw=el("div");sw.style.overflowX="auto";sw.appendChild(t);c.appendChild(sw);
+  c.appendChild(el("div","spn","Big number = SD the AM promised for that day (tap the box to type) · Got = SD form filled in the LM Expansion sheet, date below = the day it came · late = came after the promised day · an SD that comes early fills the next promise · yellow = today, still due · red = day over, less received · Pend = promised on past days and not received"));
+  B.appendChild(c)}
+function spLeadCard(B){OBS.tm=OBS.tm||ymNow();var c=el("div","spc"),h=el("div","sph");h.appendChild(el("b",null,"Lead pending – "+ymLabel(OBS.tm)));h.appendChild(el("span","spw","dates from AM Target"));c.appendChild(h);
+  var rows=tgtAms().filter(function(a){return !OBS.am||a===OBS.am}).map(tgtCalc).filter(function(r){return r.t>0||r.need>0}).sort(function(a,b){return b.need-a.need||b.t-a.t});
+  var t=el("table","spt");t.innerHTML="<colgroup><col style='width:24%'><col style='width:10%'><col style='width:11%'><col style='width:9%'><col style='width:10%'><col></colgroup><tr><th style='text-align:left;padding-left:6px'>AM</th><th>Target</th><th>Pipe<br>line</th><th>Live</th><th>Pend</th><th>Promised dates</th></tr>";
+  var T={t:0,p:0,l:0,n:0,ok:0,due:0,miss:0};
+  rows.forEach(function(r){var tr=el("tr");var nm=el("td","n",String(r.am).replace(/\d+$/,""));nm.title=r.am;tr.appendChild(nm);
+    [r.t,r.pipe,r.live.length].forEach(function(v){tr.appendChild(el("td",null,String(v)))});tr.appendChild(el("td",r.need?"spr":"spg",String(r.need)));
+    T.t+=r.t;T.p+=r.pipe;T.l+=r.live.length;T.n+=r.need;
+    var came=tgtCame(r.am).map(function(x){return x.date||""}).sort(),x=obLeadX(r.am),td=el("td");td.style.textAlign="left";td.style.padding="4px";var any=false,anyOpen=false;
+    for(var i=1;i<=came.length+r.need;i++){var z=obClr(x,"Lead "+i);if(!z||!z.on||!z.date)continue;any=true;var n=obDaysTo(z.date);
+      if(i<=came.length){var cd=came[i-1];var s=el("span","spd ok",obFmtD(z.date)+" ✓");s.appendChild(el("small",null,"came "+(cd?obFmtD(cd):"")));td.appendChild(s);T.ok++}
+      else if(n!=null&&n<0){var s2=el("span","spd miss",obFmtD(z.date)+" ✗");s2.appendChild(el("small",null,"not came"));td.appendChild(s2);T.miss++;anyOpen=true}
+      else{td.appendChild(el("span","spd due",obFmtD(z.date)+" · "+(n===0?"today":"due")));T.due++;anyOpen=true}}
+    if(r.need>0&&!anyOpen)td.appendChild(el("span","spd none",any?"more dates not given":"no date given"));
+    if(!r.need&&!any){td.appendChild(el("span",null,"Covered"));td.style.color="#12753C";td.style.fontWeight="600";td.style.fontSize="11px"}
+    tr.appendChild(td);tr.style.cursor="pointer";tr.onclick=function(){push();OBS.mode="tgt";OBS.tam=r.am;obDraw();window.scrollTo(0,0)};t.appendChild(tr)});
+  if(!rows.length){var e=el("tr"),ec=el("td",null,"No targets for "+ymLabel(OBS.tm));ec.colSpan=6;e.appendChild(ec);t.appendChild(e)}
+  else{var tt=el("tr","tt");tt.appendChild(el("td","n","Total"));[T.t,T.p,T.l,T.n].forEach(function(v){tt.appendChild(el("td",null,String(v)))});
+    var lc=el("td",null,T.ok+" came · "+T.due+" due · "+T.miss+" missed");lc.style.textAlign="left";lc.style.paddingLeft="6px";tt.appendChild(lc);t.appendChild(tt)}
+  var sw=el("div");sw.style.overflowX="auto";sw.appendChild(t);c.appendChild(sw);
+  c.appendChild(el("div","spn","Pend = Target − Pipeline − Live (same as AM Target) · Promised dates = the dates you tick in AM Target (tap a row to open it) · ✓ = that lead came in the LM Expansion Leads sheet, date it came shown below (counts even if it came a day before or after) · ✗ = date over, no lead"));
+  B.appendChild(c)}
+function obSdLeadsPage(B){spSdCard(B);spLeadCard(B);
+  var ob=el("button","spold",OBS.oldsd?"Hide earlier SD summary ▴":"Show earlier SD summary ▾");ob.onclick=function(){OBS.oldsd=!OBS.oldsd;obDraw()};B.appendChild(ob);
+  if(OBS.oldsd)obSdForecast2(B)}
 // ----- Reject a lead (Leads tab) / Rejected tab -----
 var RJ_REASONS=["Not interested","SD not coming","Not reachable","Duplicate lead","Location not suitable","Other"];
 function obRejBtn(c,x){var w=el("div","rjw");var b=el("button","rjb","Reject");w.appendChild(b);
