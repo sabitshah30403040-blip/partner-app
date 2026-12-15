@@ -680,12 +680,12 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .spt td.bad{background:#FBE1DE}.spt td.bad i{color:#B3261E}.spt td.wt{background:#FFF4D6}.spt td.wt i{color:#8A5A00}
 .spt td{color:#212121;opacity:1;background-clip:padding-box}.spt td.add{color:#9AA5B4;font-size:16px}.spt td.spr{color:#B3261E;font-weight:700}.spt td.spg{color:#12753C;font-weight:700}
 .spt tr.tt td{background:#F5F8FC;font-weight:700}
-.spt input{width:100%;max-width:48px;height:26px;font-size:14px;text-align:center;border:1px solid #1A73E8;border-radius:6px;padding:0}
+.spt td.in{padding:3px}.spt td.in input{border:1px solid #D5DCE6;background:#FBFCFE}.spt td.in input:focus{border-color:#1A73E8;background:#fff;outline:none}.spt input{width:100%;max-width:48px;height:26px;font-size:14px;text-align:center;border:1px solid #1A73E8;border-radius:6px;padding:0}
 .spd{display:block;font-size:11px;font-weight:700;border-radius:8px;padding:3px 6px;margin:2px 0;text-align:left}.spd small{display:block;font-weight:400;font-size:10px}
 .spd.ok{background:#DDF3E4;color:#12753C}.spd.due{background:#FFF4D6;color:#8A5A00}.spd.miss{background:#FBE1DE;color:#B3261E}.spd.none{background:#F5F8FC;color:#6B7280;font-weight:500}
 .spn{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 .spold{display:block;margin:4px auto 10px;border:1px dashed #9AA5B4;background:#fff;border-radius:99px;font:600 11.5px var(--f);color:#456;padding:5px 12px;cursor:pointer}
-</style>
+.tgar{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:7px 2px;border-top:1px solid var(--line);font-size:12.5px}.tgar b{font-size:12px}.tgar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgs{font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}.tgs.lv{background:#DDF3E4;color:#12753C}.tgs.cg{background:#D8F3F1;color:#0C6E69}.tgs.po{background:#E3EDFC;color:#1F5FC0}.tgs.pr{background:#EEE7FB;color:#6240B8}.tgs.ld{background:#FFF1D6;color:#8A5A00}</style>
 </head>
 <body>
 <header><div class="hin">
@@ -1612,8 +1612,14 @@ function obRedraw(){if(obBusy())return;var y=window.scrollY;obDraw();window.scro
 // LIVE = New onboarding Tracking, column V "Live Week (Week Num)" has a week -> live in that week.
 function obWeek(v){var m=String(v||"").match(/\d+/);return m?m[0]:""}
 function obRejKey(name,pin){return String(name||"").replace(/[\s\u00A0]+/g," ").trim().toLowerCase()+"|"+String(pin||"").replace(/\D/g,"")}
-function obApplyRej(d){var rk={};(d.appRejected||[]).forEach(function(r){rk[r.key]=r});d.rejList=[];
-  d.partners=(d.partners||[]).filter(function(x){var r=rk[obRejKey(x.name,x.pin)];if(r){r.p=x;d.rejList.push(r);return false}return true});
+function obApplyRej(d){var rk={};(d.appRejected||[]).forEach(function(r){(rk[r.key]=rk[r.key]||[]).push(r)});d.rejList=[];
+  // rejected = same partner name AND same DC code. Same name with a DIFFERENT DC code is a new lead and counts.
+  // (if the rejection was saved without a DC code, name + pincode is used, as before)
+  function dcOf(v){return String(v||"").trim().toUpperCase()}
+  d.partners=(d.partners||[]).filter(function(x){var L=rk[obRejKey(x.name,x.pin)]||[],xd=dcOf(x.dc),hit=null;
+    if(!L.length){var nk=obRejKey(x.name,"");Object.keys(rk).forEach(function(k){if(!hit&&k.split("|")[0]===nk.split("|")[0])rk[k].forEach(function(r){if(!hit&&dcOf(r.dc)&&dcOf(r.dc)===xd)hit=r})})}
+    L.forEach(function(r){if(hit)return;var rd=dcOf(r.dc);if(rd?rd===xd:true)hit=r});
+    if(hit){hit.p=x;d.rejList.push(hit);return false}return true});
   (d.appRejected||[]).forEach(function(r){if(!r.p)d.rejList.push(r)});return d}
 // target sheet names can be typed any way -> match to the AM name used in the data
 function amToks(n){return String(n||"").toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(function(w){return w.length>1}).map(function(w){return /^(mohd|md|mohammad|mohammed|muhammad)$/.test(w)?"mohd":w})}
@@ -1968,17 +1974,19 @@ function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.
         inp.onblur=fin;inp.onkeydown=function(e){if(e.key==="Enter")inp.blur();if(e.key==="Escape"){done=true;SPW.edit="";obDraw()}};setTimeout(function(){inp.focus();inp.select()},0)}
       else{var cls="";if(d.p>0){cls=d.got>=d.p?"ok":d.past?"bad":d.today?"wt":""}else if(d.got>0)cls="ok";
         if(cls)td.classList.add(cls);
-        if(!d.p&&!d.got){td.classList.add("add");td.textContent="+"}
+        if(!d.p&&!d.got){td.classList.remove("c");td.classList.add("in");var qi=el("input");qi.type="text";qi.inputMode="numeric";qi.maxLength=2;qi.setAttribute("aria-label",r.am+" "+d.k);
+          (function(am,k){qi.onkeydown=function(e){if(e.key==="Enter")this.blur()};qi.onchange=function(){var v=parseInt(String(this.value).replace(/\D/g,""),10);if(isNaN(v)||v<=0){this.value="";return}
+            v=Math.min(v,99);obClrSave(spX(am),k,{status:String(v)}).catch(function(e){toast("Not saved – "+String(e.message||e))});setTimeout(obRedraw,0)}})(r.am,d.k);td.appendChild(qi)}
         else{td.appendChild(el("b",null,d.p?String(d.p):"–"));
           if(d.got||d.past||d.today){if(d.p||d.got)td.appendChild(el("i",null,(d.got>=d.p&&d.got?"✓ ":d.past&&d.got<d.p?"✗ ":"")+"Got "+d.got));
             var ud=spUniq(d.dates);if(ud.length)td.appendChild(el("em",d.late?"lt":null,ud.map(obFmtD).join(", ")+(d.late?" · late":"")))}}
-        td.onclick=function(){SPW.edit=id;obDraw()}}
+        if(d.p||d.got)td.onclick=function(){SPW.edit=id;obDraw()}}
       tr.appendChild(td)});
     tr.appendChild(el("td",r.pend?"spr":null,String(r.pend)));t.appendChild(tr)});
   if(!rows.length){var e=el("tr"),ec=el("td",null,"No AMs yet");ec.colSpan=8;e.appendChild(ec);t.appendChild(e)}
   else{var tt=el("tr","tt");tt.appendChild(el("td","n","Total"));colP.forEach(function(p,i){tt.appendChild(el("td",null,colG[i]+"/"+p))});tt.appendChild(el("td",null,String(TPe)));t.appendChild(tt)}
   var sw=el("div");sw.style.overflowX="auto";sw.appendChild(t);c.appendChild(sw);
-  c.appendChild(el("div","spn","Big number = SD the AM promised for that day (tap the box to type) · Got = SD form filled in the LM Expansion sheet, date below = the day it came · late = came after the promised day · an SD that comes early fills the next promise · yellow = today, still due · red = day over, less received · Pend = promised on past days and not received"));
+  c.appendChild(el("div","spn","Big number = SD the AM promised for that day (type the number in the box; tap a filled box to change it) · Got = SD form filled in the LM Expansion sheet, date below = the day it came · late = came after the promised day · an SD that comes early fills the next promise · yellow = today, still due · red = day over, less received · Pend = promised on past days and not received"));
   B.appendChild(c)}
 function spLeadCard(B){OBS.tm=OBS.tm||ymNow();var c=el("div","spc"),h=el("div","sph");h.appendChild(el("b",null,"Lead pending – "+ymLabel(OBS.tm)));h.appendChild(el("span","spw","dates from AM Target"));c.appendChild(h);
   var rows=tgtAms().filter(function(a){return !OBS.am||a===OBS.am}).map(tgtCalc).filter(function(r){return r.t>0||r.need>0}).sort(function(a,b){return b.need-a.need||b.t-a.t});
@@ -2370,6 +2378,7 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   B.appendChild(t)}
 function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
+  tgtAllStatus(B,r);
   if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(isBoss()?" – use Edit targets":"")));}
   (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live in "+ymLabel(OBS.tm)+" ("+r.live.length+")"));h2.appendChild(el("small",null,"counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
     if(!r.live.length)s2.appendChild(el("div","empty","No center live in a "+ymLabel(OBS.tm)+" week yet"));
@@ -2393,8 +2402,22 @@ function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead
     grp("Pre-Onboarding pending",pre,"Pre pending","pre","pre");grp("Post-Onboarding pending",post,"Post pending","post","post");grp("Ready – only go-live pending",rdy,"Ready","rdy",null);grp("Not found in Leads sheet",nf,"–","na",null);
     B.appendChild(s)})();
   function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);amtEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);obDbl(c,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});return c}}
-  lst("Pre-Onboarding",r.pre,pc(stg("pre").ix),"pre");if(r.post.length)lst("Post-Onboarding",r.post,pc(stg("post").ix),"post");lst("Leads (SD awaited)",r.leads,pc(stg("sel").ix),"lead");
+  lst("Pre-Onboarding",r.pre,pc(stg("pre").ix),"pre");lst("Post-Onboarding",r.post,pc(stg("post").ix),"post");lst("Leads – SD pending",r.leads,pc(stg("sel").ix),"lead");
 }
+
+// AM Target detail: every partner of this AM with where it is now (same lists that make the counts)
+function tgtAllStatus(B,r){var list=[];
+  r.live.forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];list.push({o:0,t:"Live",c:"lv",dc:y.dc,n:p?p.name:"",x:p})});
+  r.cg.forEach(function(z){list.push({o:1,t:"Can go live",c:"cg",dc:z.x.dc,n:z.p?z.p.name:"",x:z.p})});
+  r.post.forEach(function(x){list.push({o:2,t:"Post-onboarding",c:"po",dc:x.dc,n:x.name,x:x})});
+  r.pre.forEach(function(x){list.push({o:3,t:"Pre-onboarding",c:"pr",dc:x.dc,n:x.name,x:x})});
+  r.leads.forEach(function(x){list.push({o:4,t:"Lead – SD pending",c:"ld",dc:x.dc,n:x.name,x:x})});
+  var s=el("div","sec2 full tgall"),h=el("div","sth");h.appendChild(el("b",null,"Where every partner is ("+list.length+")"));
+  var cnt={};list.forEach(function(z){cnt[z.t]=(cnt[z.t]||0)+1});h.appendChild(el("small",null,Object.keys(cnt).map(function(k){return k+" "+cnt[k]}).join(" · ")));s.appendChild(h);
+  if(!list.length)s.appendChild(el("div","empty","No partner yet"));
+  list.sort(function(a,b){return a.o-b.o}).forEach(function(z){var rw=el("div","tgar");rw.appendChild(el("b",null,z.dc||"NEW"));rw.appendChild(el("span",null,z.n||"–"));rw.appendChild(el("em","tgs "+z.c,z.t));
+    if(z.x)obDbl(rw,function(){push();OBS.p=z.x.row;obDraw();window.scrollTo(0,0)});s.appendChild(rw)});
+  B.appendChild(s)}
 function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Set targets – "+ymLabel(OBS.tm)));h.appendChild(el("small",null,"DCs to go live"));s.appendChild(h);
   var cur=(OBD.targets||{})[OBS.tm]||{},inp={};
   tgtAms().forEach(function(am){var r=el("div","tge");r.appendChild(el("span","av3",am.split(" ").filter(Boolean).map(function(w){return w[0]}).slice(0,2).join("").toUpperCase()));r.appendChild(el("span",null,am));
