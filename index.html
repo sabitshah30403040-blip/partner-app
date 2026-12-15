@@ -685,7 +685,24 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .spd.ok{background:#DDF3E4;color:#12753C}.spd.due{background:#FFF4D6;color:#8A5A00}.spd.miss{background:#FBE1DE;color:#B3261E}.spd.none{background:#F5F8FC;color:#6B7280;font-weight:500}
 .spn{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 .spold{display:block;margin:4px auto 10px;border:1px dashed #9AA5B4;background:#fff;border-radius:99px;font:600 11.5px var(--f);color:#456;padding:5px 12px;cursor:pointer}
-.tgar{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:7px 2px;border-top:1px solid var(--line);font-size:12.5px}.tgar b{font-size:12px}.tgar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgs{font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}.tgs.lv{background:#DDF3E4;color:#12753C}.tgs.cg{background:#D8F3F1;color:#0C6E69}.tgs.po{background:#E3EDFC;color:#1F5FC0}.tgs.pr{background:#EEE7FB;color:#6240B8}.tgs.ld{background:#FFF1D6;color:#8A5A00}</style>
+.tgar{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:7px 2px;border-top:1px solid var(--line);font-size:12.5px}.tgar b{font-size:12px}.tgar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tgs{font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}.tgs.lv{background:#DDF3E4;color:#12753C}.tgs.cg{background:#D8F3F1;color:#0C6E69}.tgs.po{background:#E3EDFC;color:#1F5FC0}.tgs.pr{background:#EEE7FB;color:#6240B8}.tgs.ld{background:#FFF1D6;color:#8A5A00}
+/* compact SD & Leads + AM detail (v105) */
+.spt td.in input,.spt input{height:20px!important;min-height:0!important;line-height:20px;padding:0!important;box-sizing:border-box}
+.tgdet{padding:8px 10px!important}.tgdet .sthead small{font-size:10.5px}.tgdet .sthead b{font-size:15px}
+.tgdet .stk{gap:5px!important;margin-top:5px}.tgdet .stk>div{padding:5px 6px!important;min-height:0!important}.tgdet .stk>div{display:flex;align-items:baseline;gap:5px}.tgdet .stk b{font-size:16px!important;display:inline!important}.tgdet .stk span{font-size:10px!important;line-height:1.2}
+.tgall{padding:8px 10px!important}.tgall .sth b{font-size:13px}.tgall .sth small{font-size:10px}
+.spc{padding:8px 9px;margin-bottom:8px;border-radius:10px}
+.sph{margin-bottom:4px}.sph b{font-size:13.5px}.spw{font-size:10.5px}.spw button{width:22px;height:20px;font-size:12px}
+.spk{gap:4px;margin:4px 0 6px}.spk div{padding:3px 4px;border-radius:8px;display:flex;align-items:baseline;justify-content:center;gap:5px}
+.spk b{display:inline;font-size:14px}.spk span{font-size:10px}
+.spt{font-size:11px}.spt th,.spt td{padding:2px 1px}.spt th{font-size:10px;line-height:1.15}
+.spt td.n{padding-left:4px;font-size:11px}.spt td b{font-size:12px;line-height:1.1}.spt td i{font-size:9px;line-height:1.1}.spt td em{font-size:8.5px;line-height:1.1}
+.spt td.in{padding:2px}.spt input{height:20px;font-size:12px;max-width:34px;border-radius:5px}
+.spd{font-size:10px;padding:1px 5px;margin:1px 0;border-radius:6px;display:inline-block;margin-right:3px}.spd small{display:inline;font-size:9.5px;margin-left:3px}
+.spn{font-size:9.5px;margin-top:5px;line-height:1.35}
+.spold{font-size:10.5px;padding:3px 10px;margin:2px auto 8px}
+.tgall .sth{margin-bottom:2px}.tgar{grid-template-columns:48px 1fr auto;gap:6px;padding:3px 2px;font-size:11.5px}.tgar b{font-size:11px}.tgs{font-size:9.5px;padding:1px 6px}
+</style>
 </head>
 <body>
 <header><div class="hin">
@@ -1962,8 +1979,8 @@ function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.
   w.appendChild(pv);w.appendChild(el("span",null,obFmtD(keys[0])+" – "+obFmtD(keys[5])));w.appendChild(nx);h.appendChild(w);c.appendChild(h);
   var rows=spAms().map(function(a){return spCalc(a,keys,endKey)});
   var TP=0,TG=0,TPe=0;rows.forEach(function(r){r.days.forEach(function(d){TP+=d.p;TG+=d.got});TPe+=r.pend});
-  var k=el("div","spk");[["",TP,"Promised"],["g",TG,"Got SD"],["r",TPe,"Pending (past days)"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});c.appendChild(k);
-  var t=el("table","spt");var cg="<colgroup><col style='width:22%'>"+keys.map(function(){return"<col>"}).join("")+"<col style='width:10%'></colgroup>";
+  var k=el("div","spk");[["",TP,"Promised"],["g",TG,"Got SD"],["r",TPe,"Pending"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});c.appendChild(k);
+  var t=el("table","spt");var cg="<colgroup><col style='width:24%'>"+keys.map(function(){return"<col>"}).join("")+"<col style='width:10%'></colgroup>";
   var DN=["Mon","Tue","Wed","Thu","Fri","Sat"];t.innerHTML=cg+"<tr><th style='text-align:left;padding-left:6px'>AM</th>"+wk.map(function(d,i){return"<th>"+DN[i]+"<br>"+d.getDate()+"</th>"}).join("")+"<th>Pend</th></tr>";
   var colP=keys.map(function(){return 0}),colG=colP.slice();
   rows.forEach(function(r){var tr=el("tr");var nm=el("td","n",String(r.am).replace(/\d+$/,""));nm.title=r.am;tr.appendChild(nm);
@@ -1986,7 +2003,7 @@ function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.
   if(!rows.length){var e=el("tr"),ec=el("td",null,"No AMs yet");ec.colSpan=8;e.appendChild(ec);t.appendChild(e)}
   else{var tt=el("tr","tt");tt.appendChild(el("td","n","Total"));colP.forEach(function(p,i){tt.appendChild(el("td",null,colG[i]+"/"+p))});tt.appendChild(el("td",null,String(TPe)));t.appendChild(tt)}
   var sw=el("div");sw.style.overflowX="auto";sw.appendChild(t);c.appendChild(sw);
-  c.appendChild(el("div","spn","Big number = SD the AM promised for that day (type the number in the box; tap a filled box to change it) · Got = SD form filled in the LM Expansion sheet, date below = the day it came · late = came after the promised day · an SD that comes early fills the next promise · yellow = today, still due · red = day over, less received · Pend = promised on past days and not received"));
+  c.appendChild(el("div","spn","Type SD promised in the box · Got = SD form filled (date below) · late = after promised day · yellow = today · red = missed · Pend = past days not received"));
   B.appendChild(c)}
 function spLeadCard(B){OBS.tm=OBS.tm||ymNow();var c=el("div","spc"),h=el("div","sph");h.appendChild(el("b",null,"Lead pending – "+ymLabel(OBS.tm)));h.appendChild(el("span","spw","dates from AM Target"));c.appendChild(h);
   var rows=tgtAms().filter(function(a){return !OBS.am||a===OBS.am}).map(tgtCalc).filter(function(r){return r.t>0||r.need>0}).sort(function(a,b){return b.need-a.need||b.t-a.t});
@@ -1998,7 +2015,7 @@ function spLeadCard(B){OBS.tm=OBS.tm||ymNow();var c=el("div","spc"),h=el("div","
     var came=tgtCame(r.am).map(function(x){return x.date||""}).sort(),x=obLeadX(r.am),td=el("td");td.style.textAlign="left";td.style.padding="4px";var any=false,anyOpen=false;
     for(var i=1;i<=came.length+r.need;i++){var z=obClr(x,"Lead "+i);if(!z||!z.on||!z.date)continue;any=true;var n=obDaysTo(z.date);
       if(i<=came.length){var cd=came[i-1];var s=el("span","spd ok",obFmtD(z.date)+" ✓");s.appendChild(el("small",null,"came "+(cd?obFmtD(cd):"")));td.appendChild(s);T.ok++}
-      else if(n!=null&&n<0){var s2=el("span","spd miss",obFmtD(z.date)+" ✗");s2.appendChild(el("small",null,"not came"));td.appendChild(s2);T.miss++;anyOpen=true}
+      else if(n!=null&&n<0){var s2=el("span","spd miss",obFmtD(z.date)+" ✗");;td.appendChild(s2);T.miss++;anyOpen=true}
       else{td.appendChild(el("span","spd due",obFmtD(z.date)+" · "+(n===0?"today":"due")));T.due++;anyOpen=true}}
     if(r.need>0&&!anyOpen)td.appendChild(el("span","spd none",any?"more dates not given":"no date given"));
     if(!r.need&&!any){td.appendChild(el("span",null,"Covered"));td.style.color="#12753C";td.style.fontWeight="600";td.style.fontSize="11px"}
@@ -2007,7 +2024,7 @@ function spLeadCard(B){OBS.tm=OBS.tm||ymNow();var c=el("div","spc"),h=el("div","
   else{var tt=el("tr","tt");tt.appendChild(el("td","n","Total"));[T.t,T.p,T.l,T.n].forEach(function(v){tt.appendChild(el("td",null,String(v)))});
     var lc=el("td",null,T.ok+" came · "+T.due+" due · "+T.miss+" missed");lc.style.textAlign="left";lc.style.paddingLeft="6px";tt.appendChild(lc);t.appendChild(tt)}
   var sw=el("div");sw.style.overflowX="auto";sw.appendChild(t);c.appendChild(sw);
-  c.appendChild(el("div","spn","Pend = Target − Pipeline − Live (same as AM Target) · Promised dates = the dates you tick in AM Target (tap a row to open it) · ✓ = that lead came in the LM Expansion Leads sheet, date it came shown below (counts even if it came a day before or after) · ✗ = date over, no lead"));
+  c.appendChild(el("div","spn","Pend = Target − Pipeline − Live · dates from AM Target (tap a row) · ✓ lead came in LM sheet · ✗ date over"));
   B.appendChild(c)}
 function obSdLeadsPage(B){spSdCard(B);spLeadCard(B);
   var ob=el("button","spold",OBS.oldsd?"Hide earlier SD summary ▴":"Show earlier SD summary ▾");ob.onclick=function(){OBS.oldsd=!OBS.oldsd;obDraw()};B.appendChild(ob);
@@ -2376,8 +2393,8 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
 
   t.appendChild(el("div","obnote","New leads needed = Target − Live this month − Can go live − Pre/Post Onboarding − Leads. A center that went live in a week of "+ymLabel(OBS.tm)+" stays counted in "+ymLabel(OBS.tm)+". A week counts if any of its days is in this month (30 Nov – 6 Dec counts in December; 23–29 Nov does not). Tap an Area Manager for details."));
   B.appendChild(t)}
-function obTargetDetail(B,r){var s=el("div","sec2 full");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
-  var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
+function obTargetDetail(B,r){var s=el("div","sec2 full tgdet");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
+  var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"Need"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
   tgtAllStatus(B,r);
   if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(isBoss()?" – use Edit targets":"")));}
   (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live in "+ymLabel(OBS.tm)+" ("+r.live.length+")"));h2.appendChild(el("small",null,"counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
