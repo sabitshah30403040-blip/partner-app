@@ -725,7 +725,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .ppch{display:flex;gap:3px;flex-wrap:wrap;margin:5px 0}.ppch span{font-size:9.5px;font-weight:700;border-radius:99px;padding:1px 6px;background:#EEF2F7;color:#33415C}
 .ppln .ppbar span{font-weight:600;line-height:1.3}.ppln{display:grid;grid-template-columns:46px 1fr;gap:6px;border-top:1px dashed #E1E6EE;padding:4px 0;align-items:start;cursor:pointer}.ppln b{font-size:11px}.ppln .ppbar{margin-top:0}
 .ppleg{font-size:9.5px;color:var(--muted);margin-top:6px;line-height:1.35}
-.tgmh{font-size:10.5px;font-weight:700;color:#33415C;background:#F5F8FC;border-radius:6px;padding:3px 6px;margin-top:6px}.tger{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tger .tgedit{flex:none}.tgx{flex:1;min-width:180px;font-size:10px;color:#6B7280;line-height:1.5;margin-top:2px}.tgx b{display:block;font-weight:600;color:#6B7280;font-size:9.5px}.tgx span{display:inline-block;margin-right:10px;color:#33415C;font-weight:600}.spw select.spsel{height:24px!important;min-height:0!important;border:1px solid var(--line);border-radius:8px;font:500 11px var(--f)!important;padding:0 4px!important;background:#fff;max-width:190px;width:auto!important}.spw .sptw{width:auto;padding:0 8px;font-size:10.5px}</style>
+.tgmh{font-size:10.5px;font-weight:700;color:#33415C;background:#F5F8FC;border-radius:6px;padding:3px 6px;margin-top:6px}.tger{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tger .tgedit{flex:none}.tgx{flex:1;min-width:180px;font-size:10px;color:#6B7280;line-height:1.5;margin-top:2px}.tgx b{display:block;font-weight:600;color:#6B7280;font-size:9.5px}.tgx span{display:inline-block;margin-right:10px;color:#33415C;font-weight:600}.spw select.spsel{height:24px!important;min-height:0!important;border:1px solid var(--line);border-radius:8px;font:500 11px var(--f)!important;padding:0 4px!important;background:#fff;max-width:190px;width:auto!important}.spw .sptw{width:auto;padding:0 8px;font-size:10.5px}.rjw.rjsm{justify-content:flex-end;margin-top:3px;gap:4px}.rjsm .rjb{padding:1px 8px;font-size:10.5px;border-radius:99px;border-color:#F3CFCB;color:#C0392B}.rjsm select.rjs{height:26px!important;min-height:0!important;font-size:11px!important;padding:0 6px!important;width:auto!important;max-width:170px}.rjsm .rjc,.rjsm .rjn{padding:2px 8px;font-size:11px}.tgrj{margin:-2px 0 2px}.tgrj .rjw{margin-top:0}</style>
 </head>
 <body>
 <header><div class="hin">
@@ -1853,7 +1853,7 @@ function obStageView(list){var B=$("obBody");B.className="one";OBS.tab=OBS.tab||
   var g={};L.forEach(function(x){(g[x.am]=g[x.am]||[]).push(x)});
   Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}).forEach(function(am){if(!OBS.am){var gh=el("div","amgrp");gh.appendChild(el("b",null,am));gh.appendChild(el("span",null,String(g[am].length)));cs.appendChild(gh)}
     g[am].forEach(function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));var d=obDays(x);if(d!=null)t1.appendChild(el("em",d>10?"r":"",d+"d"));amtEm(t1,x);c.appendChild(t1);
-      pendTags(c,stg(OBS.tab).ix,x,OBS.ps);doneTags(c,stg(OBS.tab).ix,x,true);if(OBS.tab==="sel")obRejBtn(c,x);
+      pendTags(c,stg(OBS.tab).ix,x,OBS.ps);doneTags(c,stg(OBS.tab).ix,x,true);obRejBtn(c,x,OBS.tab!=="sel");
       obDbl(c,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});cs.appendChild(c)})});
   B.appendChild(cs);
   if(!OBS.am&&OBD.all)B.appendChild(obStageAms(list))}
@@ -2123,8 +2123,8 @@ function obProcPage(B){var all=ppAll(),mode=OBS.ppm||"proc",amSel=OBS.ppam||"";
     if(!rows.length)c.appendChild(el("div","ppn","Nobody pending ✓"));
     rows.sort(function(a,b){return(b.it.days||0)-(a.it.days||0)}).forEach(function(r){var x=r.c.x,it=r.it,d=el("div","ppr"),r1=el("div","r1");
       r1.appendChild(el("b",null,(x.dc||"NEW")+" · "+x.name));if(it.days!=null)r1.appendChild(el("span","ppd"+(it.days>=10?" r":""),it.days+" days"));d.appendChild(r1);
-      d.appendChild(el("div","sub",(x.am||"–")+" · "+r.c.stage));d.appendChild(ppBar(it,false));if(it.note)d.appendChild(el("div","ppn","Note: "+it.note));
-      d.onclick=function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};c.appendChild(d)});
+      d.appendChild(el("div","sub",(x.am||"–")+" · "+r.c.stage));d.appendChild(ppBar(it,false));if(it.note)d.appendChild(el("div","ppn","Note: "+it.note));obRejBtn(d,x,true);
+      d.onclick=function(e){if(e.target.closest&&e.target.closest(".rjw"))return;push();OBS.p=x.row;obDraw();window.scrollTo(0,0)};c.appendChild(d)});
     B.appendChild(c);B.appendChild(el("div","ppleg","LM sheet = what the LM Expansion sheet says · Ops = Vendor Onboarding / OB sheet status · Cleared by us = your tick on the partner card · days = since it reached this step (or since OB/SD received) · tap a centre to open it"));return}
   // ---- By AM ----
   B.appendChild(top);var ams=vsUniq(all.map(function(r){return r.c.x.am||"–"})).sort(),used=PP_ST.filter(function(p){return cnt[p[0]]>0});
@@ -2149,7 +2149,7 @@ function obProcPage(B){var all=ppAll(),mode=OBS.ppm||"proc",amSel=OBS.ppam||"";
   B.appendChild(c2);B.appendChild(el("div","ppleg","Red number = 3+ steps pending for that AM · under a name: every centre and each pending step with LM sheet status, Ops status, cleared by us and days · Download gives the selected AM (or all)"))}
 // ----- Reject a lead (Leads tab) / Rejected tab -----
 var RJ_REASONS=["Not interested","SD not coming","Not reachable","Duplicate lead","Location not suitable","Other"];
-function obRejBtn(c,x){var w=el("div","rjw");var b=el("button","rjb","Reject");w.appendChild(b);
+function obRejBtn(c,x,small){if(!x||x.stage==="Live")return;var w=el("div","rjw"+(small?" rjsm":""));var b=el("button","rjb",small?"✕ Reject":"Reject");w.appendChild(b);
   b.onclick=function(ev){ev.stopPropagation();w.innerHTML="";var sel=el("select","rjs");RJ_REASONS.forEach(function(r){var o=el("option",null,r);o.value=r;sel.appendChild(o)});
     var ok=el("button","rjc","Confirm reject"),no=el("button","rjn","Cancel");sel.onclick=function(e){e.stopPropagation()};
     ok.onclick=function(e){e.stopPropagation();obDoReject(x,sel.value)};no.onclick=function(e){e.stopPropagation();obDraw()};
@@ -2545,11 +2545,11 @@ function obTargetDetail(B,r){var s=el("div","sec2 full tgdet");var hd=el("div","
     var s=el("div","sec2 full tsec cgl");var h=el("div","sth");h.appendChild(el("b",null,"Can go live ("+r.cg.length+")"));h.appendChild(el("small",null,"Pre "+pre.length+" · Post "+post.length+(rdy.length?" · Ready "+rdy.length:"")));s.appendChild(h);
     if(!r.cg.length)s.appendChild(el("div","empty","None"));
     function card(z,tag,cls,g){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,z.x.dc));t1.appendChild(el("span",null,z.p?z.p.name:"–"));t1.appendChild(el("em","cgtag "+cls,tag));dayEm(t1,z.p);amtEm(t1,z.p);c.appendChild(t1);
-      if(z.p){var ix=g?CG_GROUPS[g].ix:CG_ALL;pendTags(c,ix,z.p);doneTags(c,ix,z.p,true);obDbl(c,function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)})}return c}
+      if(z.p){var ix=g?CG_GROUPS[g].ix:CG_ALL;pendTags(c,ix,z.p);doneTags(c,ix,z.p,true);obRejBtn(c,z.p,true);obDbl(c,function(){push();OBS.p=z.p.row;obDraw();window.scrollTo(0,0)})}return c}
     function grp(title,arr,tag,cls,g){if(!arr.length)return;s.appendChild(el("div","cggh "+cls,title+" ("+arr.length+")"));arr.forEach(function(z){s.appendChild(card(z,tag,cls,g))})}
     grp("Pre-Onboarding pending",pre,"Pre pending","pre","pre");grp("Post-Onboarding pending",post,"Post pending","post","post");grp("Ready – only go-live pending",rdy,"Ready","rdy",null);grp("Not found in Leads sheet",nf,"–","na",null);
     B.appendChild(s)})();
-  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);amtEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);obDbl(c,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});return c}}
+  function pc(ix){return function(x){var c=el("div","stc");var t1=el("div","stc1");t1.appendChild(el("b",null,x.dc||"NEW"));t1.appendChild(el("span",null,x.name));dayEm(t1,x);amtEm(t1,x);c.appendChild(t1);pendTags(c,ix,x);doneTags(c,ix,x,true);obRejBtn(c,x,true);obDbl(c,function(){push();OBS.p=x.row;obDraw();window.scrollTo(0,0)});return c}}
   lst("Pre-Onboarding",r.pre,pc(stg("pre").ix),"pre");lst("Post-Onboarding",r.post,pc(stg("post").ix),"post");lst("Leads – SD pending",r.leads,pc(stg("sel").ix),"lead");
 }
 
@@ -2564,7 +2564,7 @@ function tgtAllStatus(B,r){var list=[];
   var cnt={};list.forEach(function(z){cnt[z.t]=(cnt[z.t]||0)+1});h.appendChild(el("small",null,Object.keys(cnt).map(function(k){return k+" "+cnt[k]}).join(" · ")));s.appendChild(h);
   if(!list.length)s.appendChild(el("div","empty","No partner yet"));
   list.sort(function(a,b){return a.o-b.o}).forEach(function(z){var rw=el("div","tgar");rw.appendChild(el("b",null,z.dc||"NEW"));rw.appendChild(el("span",null,z.n||"–"));rw.appendChild(el("em","tgs "+z.c,z.t));
-    if(z.x)obDbl(rw,function(){push();OBS.p=z.x.row;obDraw();window.scrollTo(0,0)});s.appendChild(rw)});
+    if(z.x)obDbl(rw,function(){push();OBS.p=z.x.row;obDraw();window.scrollTo(0,0)});s.appendChild(rw);if(z.x&&z.o>0){var rr=el("div","tgrj");obRejBtn(rr,z.x,true);s.appendChild(rr)}});
   B.appendChild(s)}
 
 // every live centre of this AM (New onboarding sheet) with its first manifest date, grouped by month
