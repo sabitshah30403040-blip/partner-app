@@ -725,7 +725,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .ppch{display:flex;gap:3px;flex-wrap:wrap;margin:5px 0}.ppch span{font-size:9.5px;font-weight:700;border-radius:99px;padding:1px 6px;background:#EEF2F7;color:#33415C}
 .ppln .ppbar span{font-weight:600;line-height:1.3}.ppln{display:grid;grid-template-columns:46px 1fr;gap:6px;border-top:1px dashed #E1E6EE;padding:4px 0;align-items:start;cursor:pointer}.ppln b{font-size:11px}.ppln .ppbar{margin-top:0}
 .ppleg{font-size:9.5px;color:var(--muted);margin-top:6px;line-height:1.35}
-.tgmh{font-size:10.5px;font-weight:700;color:#33415C;background:#F5F8FC;border-radius:6px;padding:3px 6px;margin-top:6px}.tger{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tger .tgedit{flex:none}.tgx{flex:1;min-width:180px;font-size:10px;color:#6B7280;line-height:1.5;margin-top:2px}.tgx b{display:block;font-weight:600;color:#6B7280;font-size:9.5px}.tgx span{display:inline-block;margin-right:10px;color:#33415C;font-weight:600}</style>
+.tgmh{font-size:10.5px;font-weight:700;color:#33415C;background:#F5F8FC;border-radius:6px;padding:3px 6px;margin-top:6px}.tger{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tger .tgedit{flex:none}.tgx{flex:1;min-width:180px;font-size:10px;color:#6B7280;line-height:1.5;margin-top:2px}.tgx b{display:block;font-weight:600;color:#6B7280;font-size:9.5px}.tgx span{display:inline-block;margin-right:10px;color:#33415C;font-weight:600}.spw select.spsel{height:24px!important;min-height:0!important;border:1px solid var(--line);border-radius:8px;font:500 11px var(--f)!important;padding:0 4px!important;background:#fff;max-width:190px;width:auto!important}.spw .sptw{width:auto;padding:0 8px;font-size:10.5px}</style>
 </head>
 <body>
 <header><div class="hin">
@@ -1996,7 +1996,8 @@ function spAms(){return tgtAms().filter(function(a){return !OBS.am||a===OBS.am})
 // one AM, one week -> per day {p,got,dates[],late}
 function spCalc(am,keys,endKey){var slots=[],today=spToday();
   keys.forEach(function(k,i){var p=spGet(am,k);for(var j=0;j<p;j++)slots.push({i:i,k:k,e:null})});
-  var ev=OBD.partners.filter(function(x){return x.am===am&&x.sdf&&x.sdf>=keys[0]&&x.sdf<=endKey}).map(function(x){return{d:x.sdf,x:x}}).sort(function(p,q){return p.d<q.d?-1:p.d>q.d?1:0});
+  var sdD=function(x){return x.sdr||x.sdf||""};   // SD received date (LM sheet "SD_Recevied Date", col AO); if blank, the day the SD form was first seen filled
+  var ev=OBD.partners.filter(function(x){var d=sdD(x);return x.am===am&&d&&d>=keys[0]&&d<=endKey}).map(function(x){return{d:sdD(x),x:x}}).sort(function(p,q){return p.d<q.d?-1:p.d>q.d?1:0});
   var extra=keys.map(function(){return[]});
   ev.forEach(function(v){var d=v.d,s=null;for(var a=0;a<slots.length;a++)if(!slots[a].e&&slots[a].k<=d){s=slots[a];break}
     if(!s)for(var b=0;b<slots.length;b++)if(!slots[b].e){s=slots[b];break}
@@ -2016,7 +2017,12 @@ function spUniq(a){var o={},r=[];a.forEach(function(x){if(!o[x]){o[x]=1;r.push(x
 function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.setDate(sun.getDate()+1);var endKey=spYmd(sun);
   var c=el("div","spc"),h=el("div","sph");h.appendChild(el("b",null,"SD promised vs received"));
   var w=el("div","spw"),pv=el("button",null,"‹"),nx=el("button",null,"›");pv.onclick=function(){SPW.off--;obDraw()};nx.onclick=function(){SPW.off++;obDraw()};
-  w.appendChild(pv);w.appendChild(el("span",null,obFmtD(keys[0])+" – "+obFmtD(keys[5])));w.appendChild(nx);h.appendChild(w);c.appendChild(h);
+  w.appendChild(pv);var wsel=el("select","spsel");for(var o=-12;o<=2;o++){var d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-((d0.getDay()+6)%7)+o*7);var d5=new Date(d0);d5.setDate(d0.getDate()+5);
+    var op=el("option",null,(o===0?"This week · ":o===-1?"Last week · ":"")+obFmtD(spYmd(d0))+" – "+obFmtD(spYmd(d5)));op.value=String(o);if(o===SPW.off)op.selected=true;wsel.appendChild(op)}
+  if(SPW.off<-12||SPW.off>2){var op2=el("option",null,obFmtD(keys[0])+" – "+obFmtD(keys[5]));op2.value=String(SPW.off);op2.selected=true;wsel.appendChild(op2)}
+  wsel.onchange=function(){SPW.off=+this.value;obDraw()};w.appendChild(wsel);w.appendChild(nx);
+  if(SPW.off!==0){var tw=el("button","sptw","This week");tw.onclick=function(){SPW.off=0;obDraw()};w.appendChild(tw)}
+  h.appendChild(w);c.appendChild(h);
   var rows=spAms().map(function(a){return spCalc(a,keys,endKey)});
   var TP=0,TG=0,TPe=0;rows.forEach(function(r){r.days.forEach(function(d){TP+=d.p;TG+=d.got});TPe+=r.pend});
   var k=el("div","spk");[["",TP,"Promised"],["g",TG,"Got SD"],["r",TPe,"Pending"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});c.appendChild(k);
@@ -2043,7 +2049,7 @@ function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.
   if(!rows.length){var e=el("tr"),ec=el("td",null,"No AMs yet");ec.colSpan=8;e.appendChild(ec);t.appendChild(e)}
   else{var tt=el("tr","tt");tt.appendChild(el("td","n","Total"));colP.forEach(function(p,i){tt.appendChild(el("td",null,colG[i]+"/"+p))});tt.appendChild(el("td",null,String(TPe)));t.appendChild(tt)}
   var sw=el("div");sw.style.overflowX="auto";sw.appendChild(t);c.appendChild(sw);
-  c.appendChild(el("div","spn","Type SD promised in the box · Got = Yes in Leads sheet · below: centre + amount (80k = ₹80,000) from SD sheet (✓ verified, ? not verified yet, – not in SD sheet yet) · late = after promised day · red = missed · Pend = past days not received"));
+  c.appendChild(el("div","spn","Type SD promised in the box · Got = SD received date in LM sheet (col AO; if blank, the day SD form was filled) · below: centre + amount (80k = ₹80,000) from SD sheet (✓ verified, ? not verified yet, – not in SD sheet yet) · late = after promised day · red = missed · Pend = past days not received"));
   B.appendChild(c)}
 function spLeadCard(B){OBS.tm=OBS.tm||ymNow();var c=el("div","spc"),h=el("div","sph");h.appendChild(el("b",null,"Lead pending – "+ymLabel(OBS.tm)));h.appendChild(el("span","spw","dates from AM Target"));c.appendChild(h);
   var rows=tgtAms().filter(function(a){return !OBS.am||a===OBS.am}).map(tgtCalc).filter(function(r){return r.t>0||r.need>0}).sort(function(a,b){return b.need-a.need||b.t-a.t});
