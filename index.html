@@ -725,7 +725,7 @@ i.y{background:#E8F6EE;color:#12753D}i.m{background:#FFF4E0;color:#A36400}i.n{ba
 .ppch{display:flex;gap:3px;flex-wrap:wrap;margin:5px 0}.ppch span{font-size:9.5px;font-weight:700;border-radius:99px;padding:1px 6px;background:#EEF2F7;color:#33415C}
 .ppln .ppbar span{font-weight:600;line-height:1.3}.ppln{display:grid;grid-template-columns:46px 1fr;gap:6px;border-top:1px dashed #E1E6EE;padding:4px 0;align-items:start;cursor:pointer}.ppln b{font-size:11px}.ppln .ppbar{margin-top:0}
 .ppleg{font-size:9.5px;color:var(--muted);margin-top:6px;line-height:1.35}
-.tgmh{font-size:10.5px;font-weight:700;color:#33415C;background:#F5F8FC;border-radius:6px;padding:3px 6px;margin-top:6px}</style>
+.tgmh{font-size:10.5px;font-weight:700;color:#33415C;background:#F5F8FC;border-radius:6px;padding:3px 6px;margin-top:6px}.tger{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tger .tgedit{flex:none}.tgx{flex:1;min-width:180px;font-size:10px;color:#6B7280;line-height:1.5;margin-top:2px}.tgx b{display:block;font-weight:600;color:#6B7280;font-size:9.5px}.tgx span{display:inline-block;margin-right:10px;color:#33415C;font-weight:600}</style>
 </head>
 <body>
 <header><div class="hin">
@@ -2493,12 +2493,23 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   var ms=el("div","tmon");var pv=el("button","btn2s","‹");pv.onclick=function(){OBS.tm=ymAdd(OBS.tm,-1);obDraw()};var nx=el("button","btn2s","›");nx.onclick=function(){OBS.tm=ymAdd(OBS.tm,1);obDraw()};
   ms.appendChild(el("small",null,"Target month"));ms.appendChild(pv);ms.appendChild(el("b",null,ymLabel(OBS.tm).replace(/^(\w{3})\w*/,"$1")));ms.appendChild(nx);B.appendChild(ms);
   if(OBS.tam){obTargetDetail(B,tgtCalc(OBS.tam));return}
-  var rows=tgtAms().map(tgtCalc).sort(function(a,b){return b.need-a.need||(b.t?1:0)-(a.t?1:0)||b.t-a.t||(String(a.am)<String(b.am)?-1:1)}),T={t:0,p:0,n:0,cg:0,cgpre:0,cgpost:0,pp:0,ld:0,lv:0};rows.forEach(function(r){T.t+=r.t;T.lv+=r.live.length;T.p+=r.pipe;T.n+=r.need;T.cg+=r.cg.length;T.pp+=r.pre.length+r.post.length;T.ld+=r.leads.length;
+  var rows=tgtAms().map(tgtCalc).sort(function(a,b){return b.need-a.need||(b.t?1:0)-(a.t?1:0)||b.t-a.t||(String(a.am)<String(b.am)?-1:1)}),T={t:0,p:0,n:0,cg:0,cgpre:0,cgpost:0,pp:0,ld:0,lv:0},X={lv:0,cg:0,pp:0,ld:0},XL=[];
+  // top boxes count only what fills each AM's own target: live first, then can go live, then pre/post, then leads.
+  // anything above an AM's target is "extra" (shown small under the boxes), so Target − boxes = New leads needed, always.
+  rows.forEach(function(r){var left=r.t,c=function(n){var k=Math.min(n,Math.max(0,left));left-=k;return k};
+    var a=[["lv",r.live.length,"live"],["cg",r.cg.length,"can go live"],["pp",r.pre.length+r.post.length,"pre/post"],["ld",r.leads.length,"leads"]],ex=[];
+    a.forEach(function(z){var k=c(z[1]);T[z[0]]+=k;X[z[0]]+=z[1]-k;if(z[1]-k>0)ex.push((z[1]-k)+" "+(z[1]-k===1&&z[2]==="leads"?"lead":z[2]))});
+    T.t+=r.t;T.n+=r.need;if(ex.length)XL.push({am:r.am,t:r.t,n:ex.reduce(function(s,e){return s+parseInt(e,10)},0),txt:ex.join(", ")});
     r.cg.forEach(function(z){if(cgP(z,"pre").length)T.cgpre++;else if(cgP(z,"post").length)T.cgpost++})});
+  XL.sort(function(a,b){return b.n-a.n});
   var t=el("div","sec2 full tgw");
   var k=el("div","tgk");[["",T.t,"Target"],["g",T.lv,"Live in "+ymLabel(OBS.tm).slice(0,3)],["t",T.cg,"Can go live","Pre "+T.cgpre+" · Post "+T.cgpost],["p",T.pp,"Pre / Post Onboarding"],["o",T.ld,"Leads"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));if(z[3])d.appendChild(el("small",null,z[3]));k.appendChild(d)});t.appendChild(k);
   t.appendChild(tgtWkStrip(rows.reduce(function(a,r){return a.concat(r.live)},[]),"Live centers by week"));
-  if(isBoss()){var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};t.appendChild(eb)}
+  var er=el("div","tger");
+  if(isBoss()){var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};er.appendChild(eb)}
+  if(XL.length){var xb=el("div","tgx");xb.appendChild(el("b",null,"Extra above target (not counted)"));
+    XL.forEach(function(x){var sp=el("span",null,String(x.am).replace(/\d+$/,"")+" +"+x.n+" "+(x.txt.indexOf(",")<0?x.txt.replace(/^\d+\s*/,""):"")+(x.t?"":" (no target)"));sp.title=x.txt;xb.appendChild(sp)});er.appendChild(xb)}
+  t.appendChild(er);
   var hr=el("div","tgr h");["Area Manager","Target","Live<br>"+ymLabel(OBS.tm).slice(0,3),"Can go<br>live","Pre / Post<br>Onboarding","Leads","Result"].forEach(function(x){var c=el("span");c.innerHTML=x;hr.appendChild(c)});t.appendChild(hr);
   function shortName(n){var w=String(n).replace(/\d+/g,"").trim().split(/\s+/);return w.length>1?w[0]+" "+w[w.length-1].charAt(0)+".":w[0]}
   rows.forEach(function(r){var e=el("div","tgr");var nm=el("span","nm",String(r.am).replace(/\d+$/,""));nm.title=r.am;e.appendChild(nm);
@@ -2507,7 +2518,7 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
     e.onclick=function(){push();OBS.tam=r.am;obDraw();window.scrollTo(0,0)};t.appendChild(e)});
   if(!rows.length)t.appendChild(el("div","empty","No AMs yet"));
 
-  t.appendChild(el("div","obnote","New leads needed = Target − Live this month − Can go live − Pre/Post Onboarding − Leads. Live = centres whose FIRST MANIFEST date (New onboarding sheet) is in "+ymLabel(OBS.tm)+". Centres that went live earlier are not counted here – open an AM to see all live centres with their manifest dates."));
+  t.appendChild(el("div","obnote","New leads needed = Target − Live this month − Can go live − Pre/Post Onboarding − Leads. Anything above an AM's own target is shown as extra and not counted. Live = centres whose FIRST MANIFEST date (New onboarding sheet) is in "+ymLabel(OBS.tm)+". Centres that went live earlier are not counted here – open an AM to see all live centres with their manifest dates."));
   B.appendChild(t)}
 function obTargetDetail(B,r){var s=el("div","sec2 full tgdet");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"Need"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
