@@ -1678,7 +1678,8 @@ function mfYmd(v){v=String(v||"").trim();if(!v)return"";var m,M={jan:1,feb:2,mar
   if((m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return z(m[1],m[2],m[3]);
   if((m=v.match(/^(\d{1,2})[\s\-\/]*([a-z]{3})[a-z]*[\s\-\/,]*(\d{2,4})/i))&&M[m[2].toLowerCase()])return z(m[3],M[m[2].toLowerCase()],m[1]);
   if((m=v.match(/^([a-z]{3})[a-z]*[\s\-\/]*(\d{1,2})[\s,]*(\d{4})/i))&&M[m[1].toLowerCase()])return z(m[3],M[m[1].toLowerCase()],m[2]);
-  if((m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))){var a=+m[1],b=+m[2];if(a>12)return z(m[3],b,a);if(b>12)return z(m[3],a,b);
+  if((m=v.match(/^(\d{1,2})[\-.](\d{1,2})[\-.](\d{2,4})/)))return z(m[3],m[2],m[1]);            // 04-12-2026 = 4 Dec (dd-mm-yyyy)
+  if((m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))){var a=+m[1],b=+m[2];if(a>12)return z(m[3],b,a);if(b>12)return z(m[3],a,b);
     var us=z(m[3],a,b),tm=new Date();tm.setDate(tm.getDate()+1);return us&&us<=spYmd(tm)?us:z(m[3],b,a)}
   return""}
 function mfWeek(d){var t=new Date(d+"T00:00:00");if(isNaN(t))return 0;t.setDate(t.getDate()+3-((t.getDay()+6)%7));var w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7)}
@@ -2510,14 +2511,15 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   B.appendChild(t)}
 function obTargetDetail(B,r){var s=el("div","sec2 full tgdet");var hd=el("div","sthead");var l=el("div");l.appendChild(el("small",null,"AM Target"));l.appendChild(el("b",null,r.am));hd.appendChild(l);s.appendChild(hd);
   var k=el("div","stk");[["",r.t||"–","Target"],["g",r.live.length,"Live in "+ymLabel(OBS.tm).slice(0,3)],["b",r.pipe,"In pipeline"],["r",r.need,"Need"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));k.appendChild(d)});s.appendChild(k);B.appendChild(s);
-  tgtAllStatus(B,r);
+  tgtPrevLive(B,r.am);
+  var __afterLive=function(){tgtAllStatus(B,r)};
   if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(isBoss()?" – use Edit targets":"")));}
-  (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live in "+ymLabel(OBS.tm)+" ("+r.live.length+")"));h2.appendChild(el("small",null,"first manifest in "+ymLabel(OBS.tm)+" · counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
+  (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live centres counted in "+ymLabel(OBS.tm).split(" ")[0]+" ("+r.live.length+")"));h2.appendChild(el("small",null,"first manifest from 1 "+ymLabel(OBS.tm).split(" ")[0].slice(0,3)+" · counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
     if(!r.live.length)s2.appendChild(el("div","empty","No first manifest in "+ymLabel(OBS.tm)+" yet"));
     r.live.slice().sort(function(a,b){return a.mf<b.mf?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
       var c=el("div","tglv");var a=el("span");a.appendChild(el("b",null,y.dc));a.appendChild(document.createTextNode(" "+(p?p.name:"")));c.appendChild(a);c.appendChild(el("em",null,"First manifest "+obFmtD(y.mf)));s2.appendChild(c)});
     B.appendChild(s2)})();
-  tgtAllLive(B,r.am);
+  __afterLive();
   var f=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Pipeline – where the remaining "+r.left+" will come from"));h.appendChild(el("small",null,"closest first"));f.appendChild(h);
   var mx=Math.max(1,r.cg.length,r.pre.length,r.post.length,r.leads.length);
   [["Can go live",r.cg.length,"#0C9A93"],["Pre-Onboarding",r.pre.length,"#7B57D1"],["Post-Onboarding",r.post.length,"#1F6FE0"],["Leads (SD awaited)",r.leads.length,"#D98400"]].forEach(function(z){var d=el("div","fun2r");d.appendChild(el("span",null,z[0]));var bw=el("div","fb"),i=el("i");i.style.width=(z[1]/mx*100)+"%";i.style.background=z[2];bw.appendChild(i);d.appendChild(bw);d.appendChild(el("b",null,String(z[1])));f.appendChild(d)});
@@ -2562,6 +2564,16 @@ function tgtAllLive(B,am){var L=(OBD.live||[]).filter(function(y){return y.am===
   ks.forEach(function(k){s.appendChild(el("div","tgmh",(k==="none"?"No manifest date in sheet":ymLabel(k))+" · "+g[k].length+(k===OBS.tm?" (counted this month)":"")));
     g[k].sort(function(a,b){return(a.mf||"")<(b.mf||"")?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
       var rw=el("div","tgar");rw.appendChild(el("b",null,y.dc));rw.appendChild(el("span",null,p?p.name:""));rw.appendChild(el("em","tgs "+(k===OBS.tm?"lv":"po"),y.mf?obFmtD(y.mf)+" "+y.mf.slice(0,4):"–"));s.appendChild(rw)})});
+  B.appendChild(s)}
+
+// live BEFORE the target month (already onboarded earlier) – shown first, with first manifest date, by month
+function tgtPrevLive(B,am){var m=OBS.tm||ymNow(),L=(OBD.live||[]).filter(function(y){return y.am===am&&(y.isLive||y.mf)&&!(y.mf&&y.mf.slice(0,7)>=m)});
+  var s=el("div","sec2 full tgall"),h=el("div","sth");h.appendChild(el("b",null,"Already live before "+ymLabel(m).split(" ")[0]+" ("+L.length+")"));h.appendChild(el("small",null,"not counted in "+ymLabel(m).split(" ")[0].slice(0,3)+" · first manifest date"));s.appendChild(h);
+  if(!L.length){s.appendChild(el("div","empty","None"));B.appendChild(s);return}
+  var g={};L.forEach(function(y){var k=y.mf?y.mf.slice(0,7):"none";(g[k]=g[k]||[]).push(y)});
+  Object.keys(g).sort(function(a,b){return a==="none"?1:b==="none"?-1:(a<b?1:-1)}).forEach(function(k){s.appendChild(el("div","tgmh",(k==="none"?"No manifest date in sheet":ymLabel(k))+" · "+g[k].length));
+    g[k].sort(function(a,b){return(a.mf||"")<(b.mf||"")?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
+      var rw=el("div","tgar");rw.appendChild(el("b",null,y.dc));rw.appendChild(el("span",null,p?p.name:""));rw.appendChild(el("em","tgs po",y.mf?obFmtD(y.mf)+" "+y.mf.slice(0,4):"no date"));s.appendChild(rw)})});
   B.appendChild(s)}
 function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Set targets – "+ymLabel(OBS.tm)));h.appendChild(el("small",null,"DCs to go live"));s.appendChild(h);
   var cur=(OBD.targets||{})[OBS.tm]||{},inp={};
