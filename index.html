@@ -2061,13 +2061,14 @@ function obSdLeadsPage(B){spSdCard(B);spLeadCard(B);
   if(OBS.oldsd)obSdForecast2(B)}
 
 // ===== Process pending (Can go live + Pre-onboarding): by process (CH) and by AM, with status bar + CSV download =====
-var PP_ST=[[3,"SD form"],[4,"SD confirm"],[5,"SD verify"],[6,"OB form"],[7,"O-paper"],[8,"Training"],[12,"RFQ"],[14,"DML"],[15,"Polygon"],[16,"Pilot lead"],[17,"Capacity"]];
+var PP_ST=[[4,"SD confirm"],[5,"SD verify"],[6,"OB form"],[7,"O-paper"],[8,"Training"],[12,"RFQ"],[14,"DML"],[15,"Polygon"],[16,"Pilot lead"],[17,"Capacity"]];
 var PP_SH={3:"SD<br>form",4:"SD<br>conf",5:"SD<br>ver",6:"OB<br>form",7:"O-<br>paper",8:"Train",12:"RFQ",14:"DML",15:"Poly",16:"Pilot",17:"Cap"};
 var PP_US={5:1,7:1,15:1},PP_VO={4:"sd",5:"sd",6:"ob",7:"esign",8:"train",12:"rfq",15:"poly",17:"cap"};
 function ppName(i){for(var k=0;k<PP_ST.length;k++)if(PP_ST[k][0]===i)return PP_ST[k][1];return OBD.steps[i]||("Step "+i)}
 function ppCentres(){var keep=OBS.am;OBS.am="";var cg=obWaitList();OBS.am=keep;var seen={},L=[];
   cg.forEach(function(z){if(z.p&&!seen[z.p.row]){seen[z.p.row]=1;L.push({x:z.p,stage:"Can go live"})}});
-  OBD.partners.forEach(function(x){if(seen[x.row]||x.stage==="Live"||inNOT(x)||obPart(x)!=="pre")return;seen[x.row]=1;L.push({x:x,stage:"Pre-onboarding"})});
+  OBD.partners.forEach(function(x){if(seen[x.row]||x.stage==="Live"||inNOT(x)||(x.steps||[])[3]!=="done"||obPart(x)==="lead")return;   // only after the SD form is filled (leads are not counted)
+    seen[x.row]=1;L.push({x:x,stage:"Pre-onboarding"})});
   return L}
 // one pending step of one centre -> {i, name, days, lm, ops, clr, note, bad}
 function ppItem(c,i){var x=c.x,st=x.steps||[],k=x.chk||{},vo=k.vo||{};
@@ -2097,7 +2098,7 @@ function obProcPage(B){var all=ppAll(),mode=OBS.ppm||"proc",amSel=OBS.ppam||"";
   if(!OBD.all)mode=OBS.ppm||"am";
   var cnt={};PP_ST.forEach(function(p){cnt[p[0]]=0});all.forEach(function(r){cnt[r.it.i]++});
   var nC={};all.forEach(function(r){nC[r.c.x.row]=1});
-  var top=el("div","ppc"),h=el("div","pph"),hl=el("div");hl.appendChild(el("b",null,"Process pending"));hl.appendChild(el("small",null," · Can go live + Pre-onboarding · "+Object.keys(nC).length+" centres"));h.appendChild(hl);
+  var top=el("div","ppc"),h=el("div","pph"),hl=el("div");hl.appendChild(el("b",null,"Process pending"));hl.appendChild(el("small",null," · Can go live + SD form filled · "+Object.keys(nC).length+" centres"));h.appendChild(hl);
   var bt=el("div","ppbt");[["proc","By process"],["am","By AM"]].forEach(function(m){var b=el("button",mode===m[0]?"on":"",m[1]);b.onclick=function(){OBS.ppm=m[0];obDraw()};bt.appendChild(b)});
   var dl=el("button","dl","⬇ Download Excel");bt.appendChild(dl);h.appendChild(bt);top.appendChild(h);
   if(mode==="proc"){var sel=OBS.ppi!=null?OBS.ppi:-1;
