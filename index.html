@@ -1686,7 +1686,7 @@ function mfYmd(v){v=String(v||"").trim();if(!v)return"";var m,M={jan:1,feb:2,mar
   return""}
 function mfWeek(d){var t=new Date(d+"T00:00:00");if(isNaN(t))return 0;t.setDate(t.getDate()+3-((t.getDay()+6)%7));var w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7)}
 function obFixLive(d){obApplyRej(d);obSameAm(d);obFixTargets(d);
-  (d.partners||[]).forEach(function(x){if(obAmt(x.sdv)>0&&x.steps)x.steps[5]="done"});var wk={};(d.live||[]).forEach(function(x){cgNote(x);var w=x.notLive?"":obWeek(x.liveWk);x.isLive=!!w;x.wk=w;x.mf=mfYmd(x.firstManif);x.mwk=x.mf?mfWeek(x.mf):0;if(w)wk[String(x.dc).trim().toUpperCase()]=w});
+  (d.partners||[]).forEach(function(x){if(obAmt(x.sdv)>0&&x.steps)x.steps[5]="done"});var wk={};(d.live||[]).forEach(function(x){cgNote(x);var w=x.notLive?"":obWeek(x.liveWk);x.isLive=!!w;x.wk=w;x.mf=mfYmd(x.firstManif);x.mwk=x.mf?mfWeek(x.mf):0;x.lm=x.mf?x.mf.slice(0,7):(w?weekMonth(w):"");if(w)wk[String(x.dc).trim().toUpperCase()]=w});
   (d.partners||[]).forEach(function(x){var w=wk[String(x.dc||"").trim().toUpperCase()];
     if(w){x.stage="Live";x.liveWk=w}else if(x.stage==="Live"){x.stage=/complete/i.test(String(x.pend||""))?"Ready":"In process";x.liveWk=""}});
   return d}
@@ -2494,8 +2494,8 @@ function tgtAms(){var s={};OBD.partners.forEach(function(x){if(x.am)s[x.am]=1});
   return Object.keys(s).filter(function(a){return OBD.all||!OBS.amOnly||a===OBS.amOnly}).sort()}
 function tgtCalc(am){var t=((OBD.targets||{})[OBS.tm]||{})[am]||0;
   var L=OBD.partners.filter(function(x){return x.am===am&&x.stage!=="Live"});
-  var live=(OBD.live||[]).filter(function(y){return y.am===am&&y.mf&&y.mf.slice(0,7)===OBS.tm});      // live = FIRST MANIFEST in this month
-  var sv=OBS.am;OBS.am=am;var cg=obWaitList().filter(function(z){return !z.x.mf});OBS.am=sv;                // manifest started = already live, not "can go live"
+  var live=(OBD.live||[]).filter(function(y){return y.am===am&&y.lm===OBS.tm});      // live = first manifest in this month, or live week in this month when manifest not started
+  var sv=OBS.am;OBS.am=am;var cg=obWaitList().filter(function(z){return !z.x.lm});OBS.am=sv;                // manifest started = already live, not "can go live"
   var pre=L.filter(function(x){return stIn(x,"pre")}),post=L.filter(function(x){return stIn(x,"post")&&!stIn(x,"pre")}),leads=L.filter(function(x){return stIn(x,"sel")});
   // centers already LIVE in a week of this month stay counted in the target
   var left=Math.max(0,t-live.length),pipe=cg.length+pre.length+post.length+leads.length,need=Math.max(0,left-pipe);
@@ -2550,7 +2550,7 @@ function obTargetDetail(B,r){var s=el("div","sec2 full tgdet");var hd=el("div","
   (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live centres counted in "+ymLabel(OBS.tm).split(" ")[0]+" ("+r.live.length+")"));h2.appendChild(el("small",null,"first manifest from 1 "+ymLabel(OBS.tm).split(" ")[0].slice(0,3)+" · counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
     if(!r.live.length)s2.appendChild(el("div","empty","No first manifest in "+ymLabel(OBS.tm)+" yet"));
     r.live.slice().sort(function(a,b){return a.mf<b.mf?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
-      var c=el("div","tglv");var a=el("span");a.appendChild(el("b",null,y.dc));a.appendChild(document.createTextNode(" "+(p?p.name:"")));c.appendChild(a);c.appendChild(el("em",null,"First manifest "+obFmtD(y.mf)));s2.appendChild(c)});
+      var c=el("div","tglv");var a=el("span");a.appendChild(el("b",null,y.dc));a.appendChild(document.createTextNode(" "+(p?p.name:"")));c.appendChild(a);c.appendChild(el("em",null,y.mf?"First manifest "+obFmtD(y.mf):"Live week "+y.wk+" · manifest not started"));s2.appendChild(c)});
     B.appendChild(s2)})();
   __afterLive();
   var f=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Pipeline – where the remaining "+r.left+" will come from"));h.appendChild(el("small",null,"closest first"));f.appendChild(h);
@@ -2591,22 +2591,22 @@ function tgtAllStatus(B,r){var list=[];
 function tgtAllLive(B,am){var L=(OBD.live||[]).filter(function(y){return y.am===am&&(y.isLive||y.mf)});
   var s=el("div","sec2 full tgall"),h=el("div","sth");h.appendChild(el("b",null,"All live centres ("+L.length+")"));h.appendChild(el("small",null,"New onboarding sheet · first manifest date"));s.appendChild(h);
   if(!L.length){s.appendChild(el("div","empty","No live centre yet"));B.appendChild(s);return}
-  var g={};L.forEach(function(y){var k=y.mf?y.mf.slice(0,7):"none";(g[k]=g[k]||[]).push(y)});
+  var g={};L.forEach(function(y){var k=y.lm||"none";(g[k]=g[k]||[]).push(y)});
   var ks=Object.keys(g).sort(function(a,b){return a==="none"?1:b==="none"?-1:(a<b?1:-1)});
   var ch=el("div","ppch");ks.forEach(function(k){var sp=el("span",null,(k==="none"?"No date":ymLabel(k).replace(/(\w{3})\w*/,"$1"))+" "+g[k].length);if(k===OBS.tm){sp.style.background="#DDF3E4";sp.style.color="#12753C"}ch.appendChild(sp)});s.appendChild(ch);
   ks.forEach(function(k){s.appendChild(el("div","tgmh",(k==="none"?"No manifest date in sheet":ymLabel(k))+" · "+g[k].length+(k===OBS.tm?" (counted this month)":"")));
     g[k].sort(function(a,b){return(a.mf||"")<(b.mf||"")?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
-      var rw=el("div","tgar");rw.appendChild(el("b",null,y.dc));rw.appendChild(el("span",null,p?p.name:""));rw.appendChild(el("em","tgs "+(k===OBS.tm?"lv":"po"),y.mf?obFmtD(y.mf)+" "+y.mf.slice(0,4):"–"));s.appendChild(rw)})});
+      var rw=el("div","tgar");rw.appendChild(el("b",null,y.dc));rw.appendChild(el("span",null,p?p.name:""));rw.appendChild(el("em","tgs "+(k===OBS.tm?"lv":"po"),y.mf?obFmtD(y.mf)+" "+y.mf.slice(0,4):(y.wk?"Wk "+y.wk:"–")));s.appendChild(rw)})});
   B.appendChild(s)}
 
 // live BEFORE the target month (already onboarded earlier) – shown first, with first manifest date, by month
-function tgtPrevLive(B,am){var m=OBS.tm||ymNow(),L=(OBD.live||[]).filter(function(y){return y.am===am&&(y.isLive||y.mf)&&!(y.mf&&y.mf.slice(0,7)>=m)});
+function tgtPrevLive(B,am){var m=OBS.tm||ymNow(),L=(OBD.live||[]).filter(function(y){return y.am===am&&(y.isLive||y.mf)&&!(y.lm&&y.lm>=m)});
   var s=el("div","sec2 full tgall"),h=el("div","sth");h.appendChild(el("b",null,"Already live before "+ymLabel(m).split(" ")[0]+" ("+L.length+")"));h.appendChild(el("small",null,"not counted in "+ymLabel(m).split(" ")[0].slice(0,3)+" · first manifest date"));s.appendChild(h);
   if(!L.length){s.appendChild(el("div","empty","None"));B.appendChild(s);return}
-  var g={};L.forEach(function(y){var k=y.mf?y.mf.slice(0,7):"none";(g[k]=g[k]||[]).push(y)});
+  var g={};L.forEach(function(y){var k=y.lm||"none";(g[k]=g[k]||[]).push(y)});
   Object.keys(g).sort(function(a,b){return a==="none"?1:b==="none"?-1:(a<b?1:-1)}).forEach(function(k){s.appendChild(el("div","tgmh",(k==="none"?"No manifest date in sheet":ymLabel(k))+" · "+g[k].length));
     g[k].sort(function(a,b){return(a.mf||"")<(b.mf||"")?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
-      var rw=el("div","tgar");rw.appendChild(el("b",null,y.dc));rw.appendChild(el("span",null,p?p.name:""));rw.appendChild(el("em","tgs po",y.mf?obFmtD(y.mf)+" "+y.mf.slice(0,4):"no date"));s.appendChild(rw)})});
+      var rw=el("div","tgar");rw.appendChild(el("b",null,y.dc));rw.appendChild(el("span",null,p?p.name:""));rw.appendChild(el("em","tgs po",y.mf?obFmtD(y.mf)+" "+y.mf.slice(0,4):(y.wk?"Wk "+y.wk:"no date")));s.appendChild(rw)})});
   B.appendChild(s)}
 function obTargetEdit(B){var s=el("div","sec2 full");var h=el("div","sth");h.appendChild(el("b",null,"Set targets – "+ymLabel(OBS.tm)));h.appendChild(el("small",null,"DCs to go live"));s.appendChild(h);
   var cur=(OBD.targets||{})[OBS.tm]||{},inp={};
