@@ -576,6 +576,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stc1 em.cgtag{flex:0 0 auto;font-style:normal;font-size:10.5px;font-weight:500;border-radius:3px;padding:1px 5px}.cgtag.pre{background:#F1ECFC;color:#5B3BB0}.cgtag.post{background:#E6EFFC;color:#1F5BB8}.cgtag.rdy{background:#E8F6EE;color:#12753D}.cgtag.na{display:none}
 .stc1 em.cgtag+em.sdamt{margin-left:0}
 .stc1 em.dd{flex:0 0 auto;font-style:normal;font-size:11px;color:var(--muted)}.stc1 em.dd.r{color:var(--red);font-weight:500}
+.tgact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}.tgactt{font-size:13px;font-weight:600;color:#5B6472;margin-right:4px}.tgactb{display:inline-flex;align-items:baseline;gap:6px;border:1px solid #DDE3EA;background:#fff;border-radius:8px;padding:5px 10px}.tgactb b{font-size:17px}.tgactb small{font-size:12px;color:#444}.tgactb.g b{color:#14813F}.tgactb.b b{color:#0C6FB8}.tgactb.o b{color:#C77700}
 .cgnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 2px;font-size:12px}.cgnt b{padding:2px 9px;border-radius:10px;font-weight:600;background:#FFF4DC;color:#9A6200}.cgnt.g b{background:#E3F5EA;color:#14813F}.cgnt.r b{background:#FDE7E7;color:#C0322B}.cgnt span{color:#5B6472}.cgnt span.late{color:#C0322B;font-weight:600}
 .cgchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.cgchips button{border:1px solid #D9DEE5;background:#fff;border-radius:14px;padding:4px 10px;font-size:12px;cursor:pointer;color:#333}.cgchips button b{margin-right:4px}.cgchips button.on{background:#0C9A93;color:#fff;border-color:#0C9A93}.cgchips button.g b{color:#14813F}.cgchips button.r b{color:#C0322B}.cgchips button.y b{color:#9A6200}.cgchips button.on b{color:#fff}
 .tsec{border-left:4px solid;border-radius:0}.tsec .sth{margin:-4px -16px 8px -16px;padding:9px 16px 9px 12px;border-radius:0}.tsec.cgl{border-color:#0C9A93}.tsec.cgl .sth{background:#E6F6F4}.tsec.pre{border-color:#7B57D1}.tsec.pre .sth{background:#F1ECFC}
@@ -1696,6 +1697,7 @@ function obFixLive(d){obApplyRej(d);obSameAm(d);obFixTargets(d);
 function cgNote(x){var st=String(x.status||"").trim(),lw=String(x.liveWk||"").trim(),fm=String(x.firstManif||"").trim();
   var wkOnly=/^\d{1,2}(\.0)?$/.test(lw),fmDate=!!mfYmd(fm)&&/\d/.test(fm);
   x.notLive=st?!/^yes/i.test(st):!wkOnly;
+  if(!x.notLive&&!wkOnly&&cgYmd(lw)){x.liveWk=String(mfWeek(cgYmd(lw)));wkOnly=true}   // live, but a date was typed in Live Week -> use that date's week
   if(x.notLive){x.eta=wkOnly?"":cgYmd(lw);x.note=fmDate?"":fm;x.liveWk="";if(!fmDate)x.firstManif=""}else{x.eta="";x.note=""}}
 function cgYmd(v){v=String(v||"").trim();var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
   m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);if(m)return m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);return mfYmd(v)||""}   // sheet dates are day/month
@@ -2505,7 +2507,7 @@ function wkRange(w){w=+w;if(!w)return"";var y=new Date().getFullYear();if(w>isoW
   var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return mon.getDate()+(mon.getMonth()!==sun.getMonth()?" "+M[mon.getMonth()]:"")+"–"+sun.getDate()+" "+M[sun.getMonth()]}
 // week-wise live count strip: [{w, n}] for this month
 function tgtWkStrip(live,title){var c={};live.forEach(function(y){var w=+(y.mwk||y.wk);c[w]=(c[w]||0)+1});var ws=Object.keys(c).map(Number).sort(function(a,b){return a-b});
-  var d=el("div","tgwk");d.appendChild(el("span","tgwkt",title));if(!ws.length)d.appendChild(el("span","tgwke","No first manifest in "+ymLabel(OBS.tm)+" yet"));
+  var d=el("div","tgwk");d.appendChild(el("span","tgwkt",title));if(!ws.length)d.appendChild(el("span","tgwke","No centre live in "+ymLabel(OBS.tm)+" yet"));
   ws.forEach(function(w){var b=el("span","tgwkb");b.appendChild(el("b",null,String(c[w])));b.appendChild(el("small",null,"Week "+w+" · "+wkRange(w)));d.appendChild(b)});return d}
 function tgtCame(am){var m=OBS.tm||ymNow();return OBD.partners.filter(function(x){return x.am===am&&String(x.date||"").slice(0,7)===m})}
 function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
@@ -2526,6 +2528,10 @@ function obTargetView(B){B.className="one";OBS.tm=OBS.tm||ymNow();
   XL.sort(function(a,b){return b.n-a.n});
   var t=el("div","sec2 full tgw");
   var k=el("div","tgk");[["",T.t,"Target"],["g",T.lv,"Live in "+ymLabel(OBS.tm).slice(0,3)],["t",T.cg,"Can go live","Pre "+T.cgpre+" · Post "+T.cgpost],["p",T.pp,"Pre / Post Onboarding"],["o",T.ld,"Leads"],["r",T.n,"New leads needed"]].forEach(function(z){var d=el("div",z[0]);d.appendChild(el("b",null,String(z[1])));d.appendChild(el("span",null,z[2]));if(z[3])d.appendChild(el("small",null,z[3]));k.appendChild(d)});t.appendChild(k);
+  (function(){var A={lv:0,cg:0,pp:0,ld:0};rows.forEach(function(r){A.lv+=r.live.length;A.cg+=r.cg.length;A.pp+=r.pre.length+r.post.length;A.ld+=r.leads.length});
+    var m=ymLabel(OBS.tm).split(" ")[0].slice(0,3),d=el("div","tgact");d.appendChild(el("span","tgactt",m+" actual (all AMs, not capped)"));
+    [["g",A.lv,"Live"],["b",A.cg+A.pp,"SD form filled",A.cg+" can go live + "+A.pp+" pre/post"],["o",A.ld,"Leads"]].forEach(function(z){var b=el("span","tgactb "+z[0]);b.appendChild(el("b",null,String(z[1])));b.appendChild(el("small",null,z[2]+(z[3]?" ("+z[3]+")":"")));d.appendChild(b)});
+    t.appendChild(d)})();
   t.appendChild(tgtWkStrip(rows.reduce(function(a,r){return a.concat(r.live)},[]),"Live centers by week"));
   var er=el("div","tger");
   if(isBoss()){var eb=el("button","tgedit","✎ Edit targets");eb.onclick=function(){push();OBS.tedit=true;obDraw();window.scrollTo(0,0)};er.appendChild(eb)}
@@ -2547,8 +2553,8 @@ function obTargetDetail(B,r){var s=el("div","sec2 full tgdet");var hd=el("div","
   tgtPrevLive(B,r.am);
   var __afterLive=function(){tgtAllStatus(B,r)};
   if(!r.t){B.appendChild(el("div","sec2 full empty","No target set for "+ymLabel(OBS.tm)+(isBoss()?" – use Edit targets":"")));}
-  (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live centres counted in "+ymLabel(OBS.tm).split(" ")[0]+" ("+r.live.length+")"));h2.appendChild(el("small",null,"first manifest from 1 "+ymLabel(OBS.tm).split(" ")[0].slice(0,3)+" · counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
-    if(!r.live.length)s2.appendChild(el("div","empty","No first manifest in "+ymLabel(OBS.tm)+" yet"));
+  (function(){var s2=el("div","sec2 full tsec tglive");var h2=el("div","sth");h2.appendChild(el("b",null,"✓ Live centres counted in "+ymLabel(OBS.tm).split(" ")[0]+" ("+r.live.length+")"));h2.appendChild(el("small",null,"Live_Status Yes · live week in "+ymLabel(OBS.tm).split(" ")[0].slice(0,3)+" · counted in the target"));s2.appendChild(h2);if(r.live.length)s2.appendChild(tgtWkStrip(r.live,"By week"));
+    if(!r.live.length)s2.appendChild(el("div","empty","No centre live in "+ymLabel(OBS.tm)+" yet"));
     r.live.slice().sort(function(a,b){return a.mf<b.mf?-1:1}).forEach(function(y){var p=OBD.partners.filter(function(x){return String(x.dc||"").trim().toUpperCase()===String(y.dc||"").trim().toUpperCase()})[0];
       var c=el("div","tglv");var a=el("span");a.appendChild(el("b",null,y.dc));a.appendChild(document.createTextNode(" "+(p?p.name:"")));c.appendChild(a);c.appendChild(el("em",null,y.mf?"First manifest "+obFmtD(y.mf):"Live week "+y.wk+" · manifest not started"));s2.appendChild(c)});
     B.appendChild(s2)})();
