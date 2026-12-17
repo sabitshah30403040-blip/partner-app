@@ -1704,7 +1704,11 @@ function cgNote(x){var st=String(x.status||"").trim(),lw=String(x.liveWk||"").tr
   if(!x.notLive&&!wkOnly&&cgYmd(lw)){x.liveWk=String(mfWeek(cgYmd(lw)));wkOnly=true}   // live, but a date was typed in Live Week -> use that date's week
   if(x.notLive){x.eta=wkOnly?"":cgYmd(lw);x.note=fmDate?"":fm;x.liveWk="";if(!fmDate)x.firstManif=""}else{x.eta="";x.note=""}}
 function cgYmd(v){v=String(v||"").trim();var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
-  m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);if(m)return m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);return mfYmd(v)||""}   // sheet dates are day/month
+  m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);if(m){var a=+m[1],b=+m[2],y=m[3],f=function(mo,d){return y+"-"+("0"+mo).slice(-2)+"-"+("0"+d).slice(-2)};
+    if(a>12)return f(b,a);if(b>12)return f(a,b);
+    // both could be the month (12/8 = 8 Dec or 12 Aug): take the one nearer to today (go-live dates are close to today)
+    var t=Date.now(),x1=f(b,a),x2=f(a,b),d1=Math.abs(new Date(x1)-t),d2=Math.abs(new Date(x2)-t);return d1<=d2?x1:x2}
+  return mfYmd(v)||""}
 function cgNoteCls(t){t=String(t||"");if(/today/i.test(t))return"g";if(/fail|issue|change|reject|hold|stuck/i.test(t))return"r";return t?"y":""}
 function cgEta(z){var e=z.x.eta;if(!e)return"";var p=e.split("-");return +p[2]+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]}
 function cgNoteTag(c,z){var n=z.x.note,e=cgEta(z);if(!n&&!e)return;var w=el("div","cgnt "+cgNoteCls(n));
