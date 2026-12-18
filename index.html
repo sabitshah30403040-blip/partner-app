@@ -578,6 +578,7 @@ nav.tabs button.on::before{display:none}nav.tabs button.on .svg{stroke-width:2.4
 .stc1 em.dd{flex:0 0 auto;font-style:normal;font-size:11px;color:var(--muted)}.stc1 em.dd.r{color:var(--red);font-weight:500}
 .stk7{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important}.stk .t b{color:#0C9A93}.stk .p b{color:#7B57D1}.stk .o b{color:#C77700}
 .tgw .tgk{display:grid!important;grid-template-columns:repeat(7,1fr);gap:8px}@media(max-width:700px){.tgw .tgk{grid-template-columns:repeat(4,1fr)}}
+.sdamt.wait{background:#FFF4DC!important;color:#9A6200!important}
 .tgsdl{margin:10px 0 2px;font-size:13px;color:#334;font-weight:600}
 .tgwb{margin:10px 0 4px;border:1px solid #E3E8EE;border-radius:10px;background:#fff;overflow-x:auto}.tgwr{display:grid;grid-template-columns:150px repeat(auto-fit,minmax(90px,1fr));align-items:center;border-top:1px solid #EEF1F4;min-width:520px}.tgwr.h{border-top:0;background:#F6F8FA}.tgwr>*{padding:7px 8px;text-align:center}.tgwr>.k{text-align:left;font-weight:600;font-size:13px;color:#334}.tgwr.h span{display:flex;flex-direction:column;align-items:center;font-size:12px}.tgwr.h small{color:#6B7380;font-size:11px}.tgwr b{font-size:16px}.tgwr b.g{color:#14813F}.tgwr b.b{color:#0C6FB8}.tgwr b.tot{background:#F6F8FA}.tgwr .prev{display:flex;flex-direction:column;color:#98A0AA}.tgwr .prev small{font-size:10px}.tgwn{display:block;padding:6px 10px;color:#6B7380;font-size:11px}
 .tgact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}.tgactt{font-size:13px;font-weight:600;color:#5B6472;margin-right:4px}.tgactb{display:inline-flex;align-items:baseline;gap:6px;border:1px solid #DDE3EA;background:#fff;border-radius:8px;padding:5px 10px}.tgactb b{font-size:17px}.tgactb small{font-size:12px;color:#444}.tgactb.g b{color:#14813F}.tgactb.b b{color:#0C6FB8}.tgactb.o b{color:#C77700}
@@ -1690,7 +1691,9 @@ function mfYmd(v){v=String(v||"").trim();if(!v)return"";var m,M={jan:1,feb:2,mar
     var us=z(m[3],a,b),tm=new Date();tm.setDate(tm.getDate()+1);return us&&us<=spYmd(tm)?us:z(m[3],b,a)}
   return""}
 function mfWeek(d){var t=new Date(d+"T00:00:00");if(isNaN(t))return 0;t.setDate(t.getDate()+3-((t.getDay()+6)%7));var w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7)}
-function obFixLive(d){obApplyRej(d);obSameAm(d);obFixTargets(d);
+function obSdByAo(d){(d.partners||[]).forEach(function(x){   // SD received date in LM col AO = SD form filled, even if col W is not "Yes" yet
+  if(x.sdr&&x.steps&&x.steps.length>3&&x.steps[3]!=="done"){x.steps=x.steps.slice();x.steps[3]="done";x.sdAo=true}})}
+function obFixLive(d){obSdByAo(d);obApplyRej(d);obSameAm(d);obFixTargets(d);
   (d.partners||[]).forEach(function(x){if(obAmt(x.sdv)>0&&x.steps)x.steps[5]="done"});var wk={};(d.live||[]).forEach(function(x){cgNote(x);var w=x.notLive?"":obWeek(x.liveWk);x.isLive=!!w;x.wk=w;x.mf=mfYmd(x.firstManif);x.mwk=x.mf?mfWeek(x.mf):0;x.lm=x.mf?x.mf.slice(0,7):(w?weekMonth(w):"");if(w)wk[String(x.dc).trim().toUpperCase()]=w});
   (d.partners||[]).forEach(function(x){var w=wk[String(x.dc||"").trim().toUpperCase()];
     if(w){x.stage="Live";x.liveWk=w}else if(x.stage==="Live"){x.stage=/complete/i.test(String(x.pend||""))?"Ready":"In process";x.liveWk=""}});
@@ -2033,6 +2036,7 @@ function spK(n){n=Math.round(n||0);return n>=1000?(Math.round(n/100)/10)+"k":Str
 function spLine(v){var x=v.x,dc=String(x.dc||"").trim().toUpperCase()||"NEW",sd=String(x.sds||"");
   if(sd==="yes")return{t:dc+" "+spK(obAmt(x.sdv))+" ✓",c:"v"};
   if(sd.indexOf("no|")===0)return{t:dc+" "+spK(+sd.split("|")[1])+" ?",c:"q"};
+  if(sd.indexOf("form|")===0)return{t:dc+" "+spK(+sd.split("|")[1])+" ?",c:"q"};
   var a=obAmt(x.sdv)||obAmt(x.sdc);return{t:dc+(a?" "+spK(a):"")+" –",c:"x"}}
 function spUniq(a){var o={},r=[];a.forEach(function(x){if(!o[x]){o[x]=1;r.push(x)}});return r}
 function spSdCard(B){var wk=spWeek(),keys=wk.map(spYmd),sun=new Date(wk[5]);sun.setDate(sun.getDate()+1);var endKey=spYmd(sun);
@@ -2451,7 +2455,13 @@ function obCsRow(c,x){var k=x&&x.chk||{};if(!k.cs&&!k.op&&!k.ob2&&!k.vo&&!k.pg)r
     c.appendChild(t2)}}
 function pendTags(c,ix,x,hit){ix=ix.filter(function(i){return i!==5});var p=ix.filter(function(i){return x.steps[i]!=="done"});var t=el("div","ptag");t.appendChild(el("em",null,"Pending:"));
   if(p.length){p.forEach(function(i){t.appendChild(el("span",(hit===i?"hit":"")+(obClrOn(x,OBD.steps[i])?" clr":""),OBD.steps[i]))});obClrBox(t,p,x)}else t.appendChild(el("i","ok","nothing pending ✓"));c.appendChild(t)}
-function amtEm(t1,x){var a=x?obAmt(x.sdv):0;var w=el("em","sdbox");w.appendChild(el("b","sdamt"+(a?"":" none"),a?obRs(a):"SD –"));w.appendChild(el("small",a?"ok":"",a?"SD amount verified":"SD not verified"));t1.appendChild(w)}
+function amtEm(t1,x){var sd=x?String(x.sds||""):"",a=0,lbl="SD not verified",cls="",c2="";
+  if(x&&sd==="yes"){a=obAmt(x.sdv);lbl="SD amount verified";cls="ok"}
+  else if(x&&sd.indexOf("no|")===0&&+sd.split("|")[1]){a=+sd.split("|")[1];lbl="In SD sheet · not confirmed yet";c2=" wait"}
+  else if(x&&sd.indexOf("form|")===0&&+sd.split("|")[1]){a=+sd.split("|")[1];lbl="From SD form · not in SD sheet yet";c2=" wait"}
+  else if(x&&obAmt(x.sdv)){a=obAmt(x.sdv);lbl="SD amount verified";cls="ok"}
+  else if(x&&obAmt(x.sdc)){a=obAmt(x.sdc);lbl="Committed · not in SD sheet yet";c2=" wait"}
+  var w=el("em","sdbox");w.appendChild(el("b","sdamt"+(a?c2:" none"),a?obRs(a):"SD –"));w.appendChild(el("small",cls,lbl));t1.appendChild(w)}
 function dayEm(t1,x){var d=x?obDays(x):null;if(d!=null)t1.appendChild(el("em","dd"+(d>10?" r":""),d+"d"))}
 function cgP(z,g){return z.pend?CG_GROUPS[g].ix.filter(function(i){return z.pend.indexOf(i)>-1}):[]}
 function obWaitSec(B){var L=obWaitList();OBS.cg=OBS.cg||"pre";if(OBS.cgs==null)OBS.cgs=-1;
